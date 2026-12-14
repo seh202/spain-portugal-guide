@@ -176,6 +176,20 @@ ul.menu .pr { white-space: nowrap; font-weight: 700; color: var(--sun); font-var
 @media (max-width: 420px) { ul.menu li { grid-template-columns: 30px 1fr; } ul.menu .pr { grid-column: 2; text-align: left; } }
 @media print { .rest, ul.menu li, .map svg { break-inside: avoid; } .mbtn { border-color: var(--line); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.wx { margin: 10px 0 6px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--accent-soft); }
+.wx-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 6px; font-size: 12.5px; color: var(--muted); }
+.wx-top b { color: var(--ink); font-size: 13.5px; }
+.wx-badge { padding: 1px 8px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 11.5px; }
+.wx-badge.now { background: var(--accent); color: #fff; border-color: var(--accent); }
+.wx-cities { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.wx-c { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+.wx-c .nm { font-size: 12px; color: var(--muted); }
+.wx-c .big { font-size: 15px; font-weight: 700; margin: 2px 0; font-variant-numeric: tabular-nums; }
+.wx-c .sm { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.wx-tip { margin: 8px 0 0; font-size: 13.5px; line-height: 1.55; }
+.wx-note { margin: 4px 0 0; font-size: 11.5px; color: var(--muted); }
+@media print { .wx { break-inside: avoid; } }
 </style>
 </head>
 <body>
@@ -299,6 +313,7 @@ ul.menu .pr { white-space: nowrap; font-weight: 700; color: var(--sun); font-var
     <div class="day-head">
       <div class="dnum"><small>DAY</small><strong>1</strong></div>
       <div><h3>포르투, 파티마</h3><div class="date">12/21(월) · 밤샘 비행 직후 도착</div></div>
+    <div class="wx" data-date="2026-12-21" data-cities="porto,fatima"><div class="wx-top"><b>날씨 브리핑</b><span>포르투·파티마</span></div><div class="wx-body"><p class="wx-tip">예보를 불러오는 중이에요…</p></div></div>
     </div>
     <div class="meta" style="margin:0 0 4px"><span class="chip">버스 약 2시간</span><span class="chip">중식 현지식 · 석식 호텔식</span></div>
 
@@ -356,6 +371,7 @@ ul.menu .pr { white-space: nowrap; font-weight: 700; color: var(--sun); font-var
     <div class="day-head">
       <div class="dnum"><small>DAY</small><strong>2</strong></div>
       <div><h3>오비두스, 리스본</h3><div class="date">12/22(화) · 리스본 자유시간 있음</div></div>
+    <div class="wx" data-date="2026-12-22" data-cities="fatima,lisboa"><div class="wx-top"><b>날씨 브리핑</b><span>파티마·리스본</span></div><div class="wx-body"><p class="wx-tip">예보를 불러오는 중이에요…</p></div></div>
     </div>
     <div class="meta" style="margin:0 0 4px"><span class="chip">버스 약 2시간</span><span class="chip">조식 호텔 · 중식 바깔라우 · 석식 현지식</span></div>
 
@@ -424,6 +440,7 @@ ul.menu .pr { white-space: nowrap; font-weight: 700; color: var(--sun); font-var
     <div class="day-head">
       <div class="dnum"><small>DAY</small><strong>3</strong></div>
       <div><h3>바다호스, 세비야</h3><div class="date">12/23(수) · 이동이 가장 긴 날 중 하나</div></div>
+    <div class="wx" data-date="2026-12-23" data-cities="lisboa,sevilla"><div class="wx-top"><b>날씨 브리핑</b><span>리스본·세비야</span></div><div class="wx-body"><p class="wx-tip">예보를 불러오는 중이에요…</p></div></div>
     </div>
     <div class="meta" style="margin:0 0 4px"><span class="chip warn">버스 약 5시간 15분</span><span class="chip">중식 현지식 · 석식 한식 · 플라멩코 포함</span></div>
 
@@ -482,6 +499,7 @@ ul.menu .pr { white-space: nowrap; font-weight: 700; color: var(--sun); font-var
     <div class="day-head">
       <div class="dnum"><small>DAY</small><strong>4</strong></div>
       <div><h3>론다, 그라나다</h3><div class="date">12/24(목) · 크리스마스이브</div></div>
+    <div class="wx" data-date="2026-12-24" data-cities="sevilla,granada"><div class="wx-top"><b>날씨 브리핑</b><span>세비야·그라나다</span></div><div class="wx-body"><p class="wx-tip">예보를 불러오는 중이에요…</p></div></div>
     </div>
     <div class="meta" style="margin:0 0 4px"><span class="chip">버스 약 4시간 30분</span><span class="chip">중식 라보 데 토로 · 석식 하몽 특식</span></div>
 
@@ -543,6 +561,7 @@ ul.menu .pr { white-space: nowrap; font-weight: 700; color: var(--sun); font-var
     <div class="day-head">
       <div class="dnum"><small>DAY</small><strong>5</strong></div>
       <div><h3>콘수에그라, 톨레도, 마드리드</h3><div class="date">12/25(금) · 크리스마스 당일</div></div>
+    <div class="wx" data-date="2026-12-25" data-cities="granada,madrid"><div class="wx-top"><b>날씨 브리핑</b><span>그라나다·마드리드</span></div><div class="wx-body"><p class="wx-tip">예보를 불러오는 중이에요…</p></div></div>
     </div>
     <div class="meta" style="margin:0 0 4px"><span class="chip warn">버스 약 5시간 30분</span><span class="chip">중식 현지식 · 석식 뽈뽀</span></div>
 
@@ -599,6 +618,7 @@ ul.menu .pr { white-space: nowrap; font-weight: 700; color: var(--sun); font-var
     <div class="day-head">
       <div class="dnum"><small>DAY</small><strong>6</strong></div>
       <div><h3>마드리드, 사라고사</h3><div class="date">12/26(토)</div></div>
+    <div class="wx" data-date="2026-12-26" data-cities="madrid,zaragoza"><div class="wx-top"><b>날씨 브리핑</b><span>마드리드·사라고사</span></div><div class="wx-body"><p class="wx-tip">예보를 불러오는 중이에요…</p></div></div>
     </div>
     <div class="meta" style="margin:0 0 4px"><span class="chip">버스 약 4시간</span><span class="chip">중식 루프탑 · 석식 크레마 카탈라냐</span></div>
 
@@ -655,6 +675,7 @@ ul.menu .pr { white-space: nowrap; font-weight: 700; color: var(--sun); font-var
     <div class="day-head">
       <div class="dnum"><small>DAY</small><strong>7</strong></div>
       <div><h3>몬세라트, 바르셀로나</h3><div class="date">12/27(일)</div></div>
+    <div class="wx" data-date="2026-12-27" data-cities="zaragoza,barcelona"><div class="wx-top"><b>날씨 브리핑</b><span>사라고사·바르셀로나</span></div><div class="wx-body"><p class="wx-tip">예보를 불러오는 중이에요…</p></div></div>
     </div>
     <div class="meta" style="margin:0 0 4px"><span class="chip">버스 약 4시간 15분</span><span class="chip">중식 감바스 · 석식 해물 빠에야</span></div>
 
@@ -706,6 +727,7 @@ ul.menu .pr { white-space: nowrap; font-weight: 700; color: var(--sun); font-var
     <div class="day-head">
       <div class="dnum"><small>DAY</small><strong>8</strong></div>
       <div><h3>바르셀로나, 귀국</h3><div class="date">12/28(월) · 18:30 출발</div></div>
+    <div class="wx" data-date="2026-12-28" data-cities="barcelona"><div class="wx-top"><b>날씨 브리핑</b><span>바르셀로나</span></div><div class="wx-body"><p class="wx-tip">예보를 불러오는 중이에요…</p></div></div>
     </div>
     <div class="meta" style="margin:0 0 4px"><span class="chip">중식 한식</span><span class="chip warn">자유시간 시간대 변동</span></div>
 
@@ -849,5 +871,95 @@ ul.menu .pr { white-space: nowrap; font-weight: 700; color: var(--sun); font-var
   </div>
 </footer>
 
+
+<script>
+(function () {
+  var CITIES = {'porto':['포르투',41.15,-8.61],'fatima':['파티마',39.63,-8.67],'lisboa':['리스본',38.72,-9.14],'sevilla':['세비야',37.39,-5.99],'granada':['그라나다',37.18,-3.6],'madrid':['마드리드',40.42,-3.7],'zaragoza':['사라고사',41.65,-0.89],'barcelona':['바르셀로나',41.39,2.17]};
+  var WMO = function (c) {
+    if (c === 0) return ['☀️', '맑음'];
+    if (c <= 2) return ['🌤️', '구름 조금'];
+    if (c === 3) return ['☁️', '흐림'];
+    if (c === 45 || c === 48) return ['🌫️', '안개'];
+    if (c >= 51 && c <= 57) return ['🌦️', '이슬비'];
+    if (c >= 61 && c <= 67) return ['🌧️', '비'];
+    if (c >= 71 && c <= 77) return ['🌨️', '눈'];
+    if (c >= 80 && c <= 82) return ['🌦️', '소나기'];
+    if (c >= 85 && c <= 86) return ['🌨️', '눈 소나기'];
+    if (c >= 95) return ['⛈️', '뇌우'];
+    return ['🌡️', '날씨'];
+  };
+  var keys = Object.keys(CITIES);
+  var els = document.querySelectorAll('.wx[data-date]');
+  if (!els.length) return;
+  function dayDiff(dateStr) {
+    var t = new Date(dateStr + 'T00:00:00+01:00').getTime();
+    var n = Date.now();
+    return Math.ceil((t - n) / 86400000);
+  }
+  var lat = keys.map(function (k) { return CITIES[k][1]; }).join(',');
+  var lon = keys.map(function (k) { return CITIES[k][2]; }).join(',');
+  var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
+    '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_gusts_10m_max' +
+    '&timezone=auto&past_days=2&forecast_days=16';
+  function fmt(x) { return (x === null || x === undefined) ? '-' : Math.round(x); }
+  function tip(list) {
+    var t = [];
+    var rain = Math.max.apply(null, list.map(function (d) { return d.rain || 0; }));
+    var gust = Math.max.apply(null, list.map(function (d) { return d.gust || 0; }));
+    var lo = Math.min.apply(null, list.map(function (d) { return d.lo; }));
+    var hi = Math.max.apply(null, list.map(function (d) { return d.hi; }));
+    if (rain >= 50) t.push('비 가능성이 높아요. 모자 달린 방수 재킷과 방수 신발을 챙기세요.');
+    else if (rain >= 30) t.push('비가 올 수 있으니 방수 재킷을 손 닿는 곳에 두세요.');
+    if (gust >= 50) t.push('돌풍이 강해요(시속 ' + Math.round(gust) + 'km). 우산은 뒤집어지기 쉬우니 방풍 재킷이 낫습니다.');
+    if (lo <= 2) t.push('아침 기온이 ' + Math.round(lo) + '℃까지 내려가요. 목도리, 장갑, 경량 패딩을 겹쳐 입으세요.');
+    else if (lo <= 7) t.push('아침저녁은 ' + Math.round(lo) + '℃ 안팎이라 겉옷이 필요해요.');
+    if (hi >= 17) t.push('낮에는 ' + Math.round(hi) + '℃까지 올라가 벗기 쉬운 겹 옷차림이 좋아요.');
+    if (!t.length) t.push('무난한 날씨예요. 가벼운 겉옷 하나면 충분합니다.');
+    return t.join(' ');
+  }
+  function render(data) {
+    var now = new Date();
+    var stamp = now.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    els.forEach(function (el) {
+      var date = el.getAttribute('data-date');
+      var cs = el.getAttribute('data-cities').split(',');
+      var diff = dayDiff(date);
+      var items = [], cards = '';
+      cs.forEach(function (ck) {
+        var idx = keys.indexOf(ck);
+        var loc = data[idx];
+        if (!loc || !loc.daily) return;
+        var i = loc.daily.time.indexOf(date);
+        if (i < 0) return;
+        var d = loc.daily;
+        var w = WMO(d.weather_code[i]);
+        var it = { hi: d.temperature_2m_max[i], lo: d.temperature_2m_min[i], rain: d.precipitation_probability_max[i], gust: d.wind_gusts_10m_max[i] };
+        items.push(it);
+        cards += '<div class="wx-c"><div class="nm">' + CITIES[ck][0] + '</div><div class="big">' + w[0] + ' ' + w[1] + ' · ' + fmt(it.hi) + '° / ' + fmt(it.lo) + '°</div><div class="sm">비 ' + fmt(it.rain) + '% · 돌풍 ' + fmt(it.gust) + 'km/h</div></div>';
+      });
+      var badge, conf;
+      if (diff <= 0 && diff > -9) { badge = '<span class="wx-badge now">여행 중</span>'; conf = '오늘의 예보로 매일 갱신됩니다.'; }
+      else if (diff <= 1) { badge = '<span class="wx-badge">D-' + diff + '</span>'; conf = '하루 전 예보라 정확도가 높습니다.'; }
+      else if (diff <= 3) { badge = '<span class="wx-badge">D-' + diff + '</span>'; conf = '정확도가 높은 편입니다.'; }
+      else if (diff <= 5) { badge = '<span class="wx-badge">D-' + diff + '</span>'; conf = '꽤 믿을 만하지만 변동 가능합니다.'; }
+      else { badge = '<span class="wx-badge">D-' + diff + '</span>'; conf = '아직 멀어 참고용입니다.'; }
+      if (!items.length) {
+        el.querySelector('.wx-body').innerHTML = '<p class="wx-tip">이 날짜의 예보가 아직 제공되지 않아요. 가까워지면 자동으로 채워집니다.</p>';
+        el.querySelector('.wx-top').insertAdjacentHTML('beforeend', badge);
+        return;
+      }
+      el.querySelector('.wx-top').innerHTML = '<b>날씨 브리핑</b>' + badge + '<span>' + conf + '</span>';
+      el.querySelector('.wx-body').innerHTML = '<div class="wx-cities">' + cards + '</div><p class="wx-tip">' + tip(items) + '</p><p class="wx-note">' + stamp + ' 조회 · Open-Meteo 예보. 페이지를 열 때마다 최신 예보로 갱신됩니다.</p>';
+    });
+  }
+  fetch(url).then(function (r) { return r.json(); }).then(function (j) {
+    render(Array.isArray(j) ? j : [j]);
+  }).catch(function () {
+    els.forEach(function (el) {
+      el.querySelector('.wx-body').innerHTML = '<p class="wx-tip">예보를 불러오지 못했어요. 인터넷에 연결되어 있는지 확인하고 새로고침하세요.</p>';
+    });
+  });
+})();
+</script>
 </body>
 </html>
