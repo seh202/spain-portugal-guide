@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스페인 포르투갈 일정 가이드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: azulejo-blue guide, sticky day index, one card per day, every block visible */
+:root {
+  --bg: #f2f5f9;
+  --card: #ffffff;
+  --ink: #16212e;
+  --muted: #5a6b7c;
+  --line: #d8e0e9;
+  --accent: #1d4f91;
+  --accent-soft: #e2ecf8;
+  --sun: #9a5f0c;
+  --sun-soft: #fbeed6;
+  --warn: #a8281f;
+  --warn-soft: #fde7e4;
+  --ok: #2b7a4b;
+  --font-display: "Gowun Batang", "Noto Serif KR", serif;
+  --font-body: "Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e151e;
+    --card: #162130;
+    --ink: #e8eef5;
+    --muted: #9fb1c4;
+    --line: #293a4c;
+    --accent: #86b4ef;
+    --accent-soft: #1b2e47;
+    --sun: #f0b25a;
+    --sun-soft: #382b14;
+    --warn: #ff9f97;
+    --warn-soft: #3a1b19;
+    --ok: #6fc592;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e151e;
+  --card: #162130;
+  --ink: #e8eef5;
+  --muted: #9fb1c4;
+  --line: #293a4c;
+  --accent: #86b4ef;
+  --accent-soft: #1b2e47;
+  --sun: #f0b25a;
+  --sun-soft: #382b14;
+  --warn: #ff9f97;
+  --warn-soft: #3a1b19;
+  --ok: #6fc592;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: var(--accent); }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.3; margin: 0; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+header.top { padding: 28px 0 18px; }
+.eyebrow { font-size: 12.5px; color: var(--muted); letter-spacing: .04em; }
+h1 { font-size: 28px; margin: 6px 0 10px; }
+.lede { color: var(--muted); margin: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.chip.sun { background: var(--sun-soft); color: var(--sun); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+nav.idx { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+nav.idx .wrap { display: flex; gap: 6px; overflow-x: auto; padding-top: 8px; padding-bottom: 8px; scrollbar-width: none; }
+nav.idx a { flex: 0 0 auto; text-decoration: none; font-size: 13.5px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+nav.idx a:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+section.block { padding: 26px 0 4px; scroll-margin-top: 54px; }
+section.block > h2 { font-size: 21px; margin-bottom: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+.note { border-left: 4px solid var(--sun); background: var(--sun-soft); color: var(--ink); border-radius: 6px; padding: 10px 14px; margin: 12px 0; font-size: 14.5px; }
+.note.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+.note b { color: inherit; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12.5px; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.bar { height: 8px; border-radius: 4px; background: var(--accent); min-width: 2px; }
+.bar.hi { background: var(--warn); }
+.barcell { min-width: 90px; }
+.day { scroll-margin-top: 54px; }
+.day-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 8px; }
+.dnum { flex: 0 0 auto; width: 46px; text-align: center; border-radius: 10px; background: var(--accent); color: #fff; padding: 6px 0 5px; }
+:root[data-theme="dark"] .dnum { color: #0e151e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .dnum { color: #0e151e; } }
+.dnum small { display: block; font-size: 10.5px; opacity: .85; letter-spacing: .06em; }
+.dnum strong { font-size: 20px; font-family: var(--font-display); line-height: 1.1; }
+.day-head h3 { font-size: 18.5px; }
+.day-head .date { color: var(--muted); font-size: 13.5px; }
+.sub { margin: 16px 0 6px; font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .02em; }
+ul.l { margin: 0; padding-left: 18px; }
+ul.l li { margin: 3px 0; }
+.legs { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.legs li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; }
+.legs .t { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
+.food { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.food li { padding: 8px 10px; border-radius: 8px; background: var(--accent-soft); font-size: 14.5px; }
+.food b { color: var(--accent); }
+.tag { font-size: 11.5px; color: var(--muted); }
+.hotel { border: 1px dashed var(--line); border-radius: 8px; padding: 8px 12px; font-size: 14.5px; }
+.small { font-size: 13px; color: var(--muted); }
+.two { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .two { grid-template-columns: 1fr 1fr; } }
+.check { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.check li::before { content: "☐"; margin-right: 8px; color: var(--accent); }
+footer { padding: 26px 0 60px; font-size: 13px; color: var(--muted); }
+footer a { word-break: break-all; }
+.hero { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 16px; }
+.hero figure { margin: 0; position: relative; }
+.hero img { display: block; width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; border-radius: 8px; }
+.hero figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 6px 5px; font-size: 11.5px; line-height: 1.3; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.65)); border-radius: 0 0 8px 8px; }
+@media (max-width: 520px) { .hero { grid-template-columns: repeat(2, 1fr); } .hero img { aspect-ratio: 4/3; } }
+.gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.gal figure { margin: 0; }
+.gal img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; background: var(--accent-soft); }
+.gal figcaption { font-size: 12.5px; color: var(--muted); padding: 4px 2px 0; line-height: 1.4; }
+
+.sights { display: grid; gap: 10px; }
+.sight { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 10px 12px; background: var(--card); }
+.sight h4 { margin: 0 0 4px; font-family: var(--font-display); font-size: 16px; line-height: 1.35; }
+.sight h4 .en { display: block; font-family: var(--font-body); font-size: 12px; font-weight: 400; color: var(--muted); letter-spacing: .02em; }
+.sight p { margin: 4px 0 0; font-size: 14.5px; }
+.sight p.tip, .sight p.hist { font-size: 14px; }
+.sight p b { display: inline-block; margin-right: 6px; padding: 0 7px; border-radius: 999px; font-size: 11.5px; font-weight: 700; line-height: 1.7; }
+.sight p.tip b { background: var(--sun-soft); color: var(--sun); }
+.sight p.hist b { background: var(--accent-soft); color: var(--accent); }
+@media print { .sight { break-inside: avoid; } }
+
+.maps { margin: 0 0 6px; }
+.map svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.map .land { fill: var(--accent-soft); stroke: var(--line); stroke-width: 1; }
+.map .route { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 7 5; stroke-linecap: round; stroke-linejoin: round; }
+.map .dot { fill: var(--accent); stroke: var(--card); stroke-width: 1.5; }
+.map .num { fill: #fff; font-family: var(--font-body); font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+:root[data-theme="dark"] .map .num { fill: #0e151e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .map .num { fill: #0e151e; } }
+.map .lbl { fill: var(--ink); font-family: var(--font-body); font-weight: 700; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+.map .cap { margin: 4px 2px 0; font-size: 12px; color: var(--muted); }
+.mbtns { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+.mbtn { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; line-height: 1.35; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); background: var(--card); text-decoration: none; }
+.mbtn:hover { background: var(--accent-soft); }
+.rests { display: grid; gap: 10px; }
+.rest { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--card); }
+.rest-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.rest-h h4 { margin: 0; font-family: var(--font-display); font-size: 16px; line-height: 1.35; }
+.rest-h .area { font-size: 12px; color: var(--muted); }
+.rest p { margin: 4px 0 0; font-size: 14px; }
+.rest img { display: block; width: 100%; max-width: 280px; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; margin: 8px 0 0; background: var(--accent-soft); }
+ul.menu { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+ul.menu li { display: grid; grid-template-columns: 34px 1fr auto; gap: 4px 8px; align-items: center; padding: 6px 8px; border-radius: 8px; background: var(--accent-soft); font-size: 14px; }
+ul.menu .ico { font-size: 24px; line-height: 1; text-align: center; font-family: "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif; }
+ul.menu .nm b { font-weight: 700; }
+ul.menu .nm small { display: block; font-size: 12px; color: var(--muted); line-height: 1.4; }
+ul.menu .pr { white-space: nowrap; font-weight: 700; color: var(--sun); font-variant-numeric: tabular-nums; font-size: 13.5px; text-align: right; }
+.rest-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.rest-links a { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--accent); text-decoration: none; background: var(--card); }
+@media (max-width: 420px) { ul.menu li { grid-template-columns: 30px 1fr; } ul.menu .pr { grid-column: 2; text-align: left; } }
+@media print { .rest, ul.menu li, .map svg { break-inside: avoid; } .mbtn { border-color: var(--line); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">하나투어 · 상품코드 ESP132261221TKA · 노쇼핑</div>
+    <h1>스페인·포르투갈 9일 일정 가이드</h1>
+    <p class="lede">포르투로 들어가 바르셀로나로 나오는 8일 육로 일주. 날짜별 장소, 이동 시간, 구글지도 동선, 대표 메뉴와 가격이 있는 먹을 곳, 호텔에 더해 방문지마다 짧은 설명, 알면 좋은 팁, 재미있는 역사를 정리했습니다.</p>
+    <div class="meta">
+      <span class="chip">12/21(월) ~ 12/29(화)</span>
+      <span class="chip">터키항공 이스탄불 경유</span>
+      <span class="chip">전일정 4성급 호텔</span>
+      <span class="chip sun">1인 4,099,000원</span>
+      <span class="chip warn">크리스마스 일정 포함</span>
+    </div>
+    <div class="hero"><figure><img src="img/8.jpg" alt="포르투" width="720" height="540"><figcaption>포르투</figcaption></figure><figure><img src="img/18.jpg" alt="알함브라" width="720" height="372"><figcaption>알함브라</figcaption></figure><figure><img src="img/20.jpg" alt="세비야 스페인 광장" width="720" height="486"><figcaption>세비야 스페인 광장</figcaption></figure><figure><img src="img/13.jpg" alt="바르셀로나 성 가족 성당" width="720" height="481"><figcaption>바르셀로나 성 가족 성당</figcaption></figure></div>
+  </div>
+</header>
+
+<nav class="idx" aria-label="일정 바로가기">
+  <div class="wrap">
+    <a href="#flight">항공</a>
+    <a href="#overview">한눈에</a>
+    <a href="#day1">1일</a>
+    <a href="#day2">2일</a>
+    <a href="#day3">3일</a>
+    <a href="#day4">4일</a>
+    <a href="#day5">5일</a>
+    <a href="#day6">6일</a>
+    <a href="#day7">7일</a>
+    <a href="#day8">8일</a>
+    <a href="#prep">준비·팁</a>
+    <a href="#src">출처</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section class="block" id="flight">
+  <h2>✈️ 항공·환승 요약</h2>
+  <div class="card tbl">
+    <table>
+      <thead><tr><th>구간</th><th>출발 → 도착 (현지시각)</th><th>시간</th></tr></thead>
+      <tbody>
+        <tr><td>가는 편 ① TK0091</td><td>12/21 00:05 인천 → 05:55 이스탄불</td><td>약 11시간 50분</td></tr>
+        <tr><td>환승 대기</td><td>이스탄불 05:55 → 07:55</td><td>2시간</td></tr>
+        <tr><td>가는 편 ② TK1449</td><td>07:55 이스탄불 → 09:55 포르투</td><td>약 5시간</td></tr>
+        <tr><td>오는 편 ① TK1856</td><td>12/28 18:30 바르셀로나 → 23:55 이스탄불</td><td>약 3시간 25분</td></tr>
+        <tr><td>환승 대기</td><td>이스탄불 23:55 → 12/29 02:20</td><td>2시간 25분</td></tr>
+        <tr><td>오는 편 ② TK0090</td><td>02:20 이스탄불 → 18:20 인천</td><td>약 10시간</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <ul>
+      <li><b>집합</b> 12/20(일) 21:05 인천공항 제1터미널 3층 1번 출입문</li>
+      <li><b>총 소요</b> 가는 편 약 19시간(인천→포르투), 오는 편 약 16시간(바르셀로나→인천)</li>
+      <li><b>시차</b> 포르투갈 -9시간, 스페인 -8시간, 튀르키예 -6시간 (12월 기준, 한국이 빠름)</li>
+      <li><b>기내 수하물</b> 1개 55×40×23cm 8kg 이내 + 개인 소지품 40×30×15cm 4kg 이내</li>
+      <li><b>위탁 수하물</b> 1개당 23kg 이내, 세 변 합계 158cm 이내. 무료 개수는 항공권 수하물 항목이나 하나투어 안내로 확인하세요. 보조배터리는 기내에만 넣고, 액체는 100ml 이하입니다.</li>
+      <li><b>환승</b> 위탁 짐은 최종 목적지(포르투·인천)까지 자동 이송되어 이스탄불에서 찾지 않습니다. 기내 가방만 들고 내려 "Transfer" 표지를 따라 환승 보안검색 후 게이트로 가며, 입국심사는 없습니다. 게이트까지 걸어서 15~25분 걸릴 수 있으니 내리자마자 모니터로 다음 편 게이트부터 확인하세요.</li>
+      <li><b>대기 장소</b> 다음 편 게이트 근처 좌석(충전 콘센트 확인)이 가장 안전합니다. 오는 편은 한밤이라 일부 매장이 닫을 수 있고, 이코노미는 터키항공 라운지를 쓸 수 없습니다. 인천 출발이 늦어지면 환승이 빠듯해지므로 인솔자에게 바로 알리세요.</li>
+      <li><b>12/28 주의</b> 새벽 02:20 비행이라 바르셀로나 공항 이동 시간을 미리 정해 두세요.</li>
+    </ul>
+    <p class="small">시각은 일정표 기준이며 항공사 사정으로 바뀔 수 있습니다. 수하물과 환승 안내는 터키항공 공식 안내 기준입니다.</p>
+  </div>
+</section>
+
+<section class="block" id="overview">
+  <h2>한눈에 보기</h2>
+
+  <div class="card tbl">
+    <table>
+      <thead><tr><th>일</th><th>날짜</th><th>루트</th><th>버스</th><th class="barcell"></th><th>숙박</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>12/21 월</td><td>포르투 → 파티마</td><td>약 2시간</td><td class="barcell"><div class="bar" style="width:36%"></div></td><td>파티마</td></tr>
+        <tr><td>2</td><td>12/22 화</td><td>오비두스 → 리스본</td><td>약 2시간</td><td class="barcell"><div class="bar" style="width:36%"></div></td><td>리스본(알마다)</td></tr>
+        <tr><td>3</td><td>12/23 수</td><td>바다호스 → 세비야</td><td>약 5시간 15분</td><td class="barcell"><div class="bar hi" style="width:95%"></div></td><td>세비야</td></tr>
+        <tr><td>4</td><td>12/24 목</td><td>론다 → 그라나다</td><td>약 4시간 30분</td><td class="barcell"><div class="bar" style="width:82%"></div></td><td>그라나다</td></tr>
+        <tr><td>5</td><td>12/25 금</td><td>콘수에그라 → 톨레도 → 마드리드</td><td>약 5시간 30분</td><td class="barcell"><div class="bar hi" style="width:100%"></div></td><td>마드리드</td></tr>
+        <tr><td>6</td><td>12/26 토</td><td>마드리드 → 사라고사</td><td>약 4시간</td><td class="barcell"><div class="bar" style="width:73%"></div></td><td>사라고사</td></tr>
+        <tr><td>7</td><td>12/27 일</td><td>몬세라트 → 바르셀로나</td><td>약 4시간 15분</td><td class="barcell"><div class="bar" style="width:77%"></div></td><td>바르셀로나 시내</td></tr>
+        <tr><td>8</td><td>12/28 월</td><td>바르셀로나 → 귀국편</td><td>공항 이동</td><td class="barcell"></td><td>기내</td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin:10px 0 0">버스 시간은 상품 일정표 기준이고, 합계는 약 27시간 30분입니다. 도시 안 이동과 휴게소 정차는 포함하지 않았습니다.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:17px;margin-bottom:8px">전체 이동 경로 지도</h3>
+    <div class="map"><svg viewBox="0 0 1000 565" role="img" aria-label="이동 경로 도식 지도" xmlns="http://www.w3.org/2000/svg"><polygon class="land" points="171.4,-2.0 202.5,-24.2 222.3,-25.7 263.1,-56.0 307.2,-40.4 377.4,-39.0 482.7,-32.3 528.0,-27.9 585.7,-22.0 597.0,-25.7 618.5,1.7 737.4,16.5 794.0,38.6 877.2,43.1 885.7,51.9 874.9,86.6 821.7,122.1 768.5,142.1 748.7,170.1 720.4,196.7 699.5,224.8 679.6,264.0 683.6,284.6 710.8,317.2 670.6,346.0 659.3,373.3 642.3,402.9 608.3,415.4 593.0,434.6 573.8,465.7 558.5,457.5 498.5,464.2 447.6,465.7 421.6,481.9 395.0,508.5 380.8,518.9 341.8,479.7 304.4,430.2 278.9,430.2 250.6,445.0 191.2,445.0 195.7,374.8 194.0,334.1 175.9,340.1 160.1,313.5 166.9,271.3 184.4,252.9 195.7,212.2 202.5,175.3 205.4,138.4 196.9,97.7 202.5,60.8 185.5,17.9 173.1,9.1"/><polyline class="route" points="210.4,138.4 207.1,250.6 179.5,270.5 180.5,317.7 303.2,306.1 359.0,416.2 405.3,464.0 494.1,431.9 493.7,263.3 469.8,233.4 488.1,192.5 647.4,101.5 801.8,105.6 820.5,120.8"/><circle class="dot" cx="210.4" cy="138.4" r="13"/><text class="num" x="210.4" y="139.4" font-size="16">1</text><text class="lbl" x="231.4" y="139.4" font-size="22" text-anchor="start" dominant-baseline="central">포르투</text><circle class="dot" cx="207.1" cy="250.6" r="13"/><text class="num" x="207.1" y="251.6" font-size="16">2</text><text class="lbl" x="228.1" y="251.6" font-size="22" text-anchor="start" dominant-baseline="central">파티마</text><circle class="dot" cx="179.5" cy="270.5" r="13"/><text class="num" x="179.5" y="271.5" font-size="16">3</text><text class="lbl" x="200.5" y="271.5" font-size="22" text-anchor="start" dominant-baseline="central">오비두스</text><circle class="dot" cx="180.5" cy="317.7" r="13"/><text class="num" x="180.5" y="318.7" font-size="16">4</text><text class="lbl" x="201.5" y="318.7" font-size="22" text-anchor="start" dominant-baseline="central">리스본</text><circle class="dot" cx="303.2" cy="306.1" r="13"/><text class="num" x="303.2" y="307.1" font-size="16">5</text><text class="lbl" x="324.2" y="307.1" font-size="22" text-anchor="start" dominant-baseline="central">바다호스</text><circle class="dot" cx="359.0" cy="416.2" r="13"/><text class="num" x="359.0" y="417.2" font-size="16">6</text><text class="lbl" x="380.0" y="417.2" font-size="22" text-anchor="start" dominant-baseline="central">세비야</text><circle class="dot" cx="405.3" cy="464.0" r="13"/><text class="num" x="405.3" y="465.0" font-size="16">7</text><text class="lbl" x="426.3" y="465.0" font-size="22" text-anchor="start" dominant-baseline="central">론다</text><circle class="dot" cx="494.1" cy="431.9" r="13"/><text class="num" x="494.1" y="432.9" font-size="16">8</text><text class="lbl" x="515.1" y="432.9" font-size="22" text-anchor="start" dominant-baseline="central">그라나다</text><circle class="dot" cx="493.7" cy="263.3" r="13"/><text class="num" x="493.7" y="264.3" font-size="16">9</text><text class="lbl" x="514.7" y="264.3" font-size="22" text-anchor="start" dominant-baseline="central">콘수에그라</text><circle class="dot" cx="469.8" cy="233.4" r="13"/><text class="num" x="469.8" y="234.4" font-size="16">10</text><text class="lbl" x="490.8" y="234.4" font-size="22" text-anchor="start" dominant-baseline="central">톨레도</text><circle class="dot" cx="488.1" cy="192.5" r="13"/><text class="num" x="488.1" y="193.5" font-size="16">11</text><text class="lbl" x="509.1" y="193.5" font-size="22" text-anchor="start" dominant-baseline="central">마드리드</text><circle class="dot" cx="647.4" cy="101.5" r="13"/><text class="num" x="647.4" y="102.5" font-size="16">12</text><text class="lbl" x="626.4" y="97.5" font-size="22" text-anchor="end" dominant-baseline="central">사라고사</text><circle class="dot" cx="801.8" cy="105.6" r="13"/><text class="num" x="801.8" y="106.6" font-size="16">13</text><text class="lbl" x="801.8" y="78.6" font-size="22" text-anchor="middle" dominant-baseline="central">몬세라트</text><circle class="dot" cx="820.5" cy="120.8" r="13"/><text class="num" x="820.5" y="121.8" font-size="16">14</text><text class="lbl" x="841.5" y="145.8" font-size="22" text-anchor="start" dominant-baseline="central">바르셀로나</text></svg><div class="cap">포르투에서 바르셀로나까지 8일간 버스 이동 순서입니다. 도식이라 실제 도로와 다릅니다.</div></div>
+    <div class="mbtns"><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Porto%2C%20Portugal&amp;destination=Barcelona%2C%20Spain&amp;travelmode=driving&amp;waypoints=F%C3%A1tima%2C%20Portugal%7CLisboa%2C%20Portugal%7CSevilla%2C%20Spain%7CGranada%2C%20Spain%7CMadrid%2C%20Spain%7CZaragoza%2C%20Spain" target="_blank" rel="noopener">🗺 전체 육로 구간 보기 (주요 도시만)</a></div>
+  </div>
+
+  <div class="note warn"><b>크리스마스 주의.</b> 12/24 밤과 12/25에는 스페인 대부분의 상점·식당이 문을 닫고, 일부 관광지는 휴관합니다. 알함브라는 12/25 휴관으로 안내되고, 톨레도 대성당은 일정표에 "당일 관광객 불가"라고 적혀 있습니다. 12/24 저녁과 12/25에 따로 외출할 계획은 세우지 않는 편이 좋습니다.</div>
+
+  <div class="card">
+    <h3 style="font-size:17px;margin-bottom:8px">항공과 집합</h3>
+    <ul class="l">
+      <li><b>집합</b> 12/20(일) 21:05, 인천공항 제1터미널 3층 1번 출입문(A카운터 옆) 하나투어 21~24 테이블. 자정 이후 출발이라 전날 저녁에 모입니다.</li>
+      <li><b>가는 편</b> 12/21 00:05 TK0091 인천 출발 → 05:55 이스탄불 도착, 대기 2시간 → 07:55 TK1449 출발 → 09:55 포르투 도착</li>
+      <li><b>오는 편</b> 12/28 18:30 TK1856 바르셀로나 출발 → 23:55 이스탄불 도착, 대기 2시간 25분 → 12/29 02:20 TK0090 출발 → 18:20 인천 도착</li>
+      <li>짐은 최종 목적지(포르투)까지 연결되고, 인솔자가 한국에서부터 함께 환승한다고 안내받았습니다.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:17px;margin-bottom:8px">포함과 불포함</h3>
+    <ul class="l">
+      <li><b>포함</b> 항공, 4성급 호텔, 식사(특식 10가지 포함), 가이드·기사 경비, 플라멩코 공연, 몬세라트 케이블카, 포르투 케이블카(편도)</li>
+      <li><b>불포함</b> 선택관광 비용, 매너팁 등 개인 경비</li>
+      <li><b>선택관광</b> 리스본 툭툭 50유로(약 50분), 그라나다 연장 투어 45유로(약 1시간 20분). 둘 다 최소 10명, 출발 7일 전까지 신청, 안 해도 불이익 없음</li>
+    </ul>
+  </div>
+</section>
+
+<!-- DAY 1 -->
+<section class="block day" id="day1">
+  <div class="card">
+    <div class="day-head">
+      <div class="dnum"><small>DAY</small><strong>1</strong></div>
+      <div><h3>포르투, 파티마</h3><div class="date">12/21(월) · 밤샘 비행 직후 도착</div></div>
+    </div>
+    <div class="meta" style="margin:0 0 4px"><span class="chip">버스 약 2시간</span><span class="chip">중식 현지식 · 석식 호텔식</span></div>
+
+    <div class="sub">이동 동선 지도</div>
+    <div class="maps"><div class="map"><svg viewBox="0 0 1000 667" role="img" aria-label="이동 경로 도식 지도" xmlns="http://www.w3.org/2000/svg"><polygon class="land" points="384.6,-274.1 480.8,-342.6 542.1,-347.2 668.0,-440.8 804.5,-392.8 1021.5,-388.3 1346.9,-367.7 1486.8,-354.0 1665.3,-335.7 1700.3,-347.2 1766.8,-262.6 2134.2,-217.0 2309.1,-148.5 2566.3,-134.7 2592.6,-107.3 2559.3,0.0 2394.9,109.6 2230.4,171.3 2169.2,258.1 2081.7,340.3 2017.0,427.1 1955.7,548.1 1968.0,612.1 2051.9,712.6 1927.7,801.6 1892.7,886.1 1840.2,977.5 1735.3,1016.3 1688.0,1075.7 1628.6,1171.6 1581.3,1146.5 1395.9,1167.1 1238.4,1171.6 1157.9,1221.9 1075.7,1304.1 1032.0,1336.1 911.2,1215.0 795.8,1062.0 717.0,1062.0 629.6,1107.7 445.9,1107.7 459.8,890.7 454.6,765.1 398.6,783.4 349.6,701.2 370.6,571.0 424.9,513.9 459.8,388.3 480.8,274.1 489.6,159.9 463.3,34.3 480.8,-79.9 428.4,-212.4 389.9,-239.8"/><polyline class="route" points="505.2,159.9 494.8,506.8"/><circle class="dot" cx="505.2" cy="159.9" r="15"/><text class="num" x="505.2" y="160.9" font-size="18">1</text><text class="lbl" x="528.2" y="160.9" font-size="24" text-anchor="start" dominant-baseline="central">포르투</text><circle class="dot" cx="494.8" cy="506.8" r="15"/><text class="num" x="494.8" y="507.8" font-size="18">2</text><text class="lbl" x="517.8" y="507.8" font-size="24" text-anchor="start" dominant-baseline="central">파티마</text></svg><div class="cap">버스 이동 도식입니다. 해안선과 위치는 개략이고 실제 도로와 다릅니다. 아래 버튼으로 구글지도에서 실제 경로를 보세요.</div></div><div class="mbtns"><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Porto%2C%20Portugal&amp;destination=Santu%C3%A1rio%20de%20F%C3%A1tima%2C%20Portugal&amp;travelmode=driving" target="_blank" rel="noopener">🚌 포르투 → 파티마</a><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Esta%C3%A7%C3%A3o%20de%20S%C3%A3o%20Bento%2C%20Porto&amp;destination=Ponte%20Lu%C3%ADs%20I%2C%20Porto&amp;travelmode=walking&amp;waypoints=S%C3%A9%20do%20Porto" target="_blank" rel="noopener">🚶 포르투 도보: 상 벤투 역 → 대성당 → 동 루이스 1세 다리</a></div></div>
+    
+    <div class="sub">사진</div><div class="gal"><figure><img src="img/55.jpg" alt="동 루이스 1세 다리" width="400" height="300" loading="lazy"><figcaption>동 루이스 1세 다리</figcaption></figure><figure><img src="img/59.jpg" alt="포르투 케이블카" width="400" height="300" loading="lazy"><figcaption>포르투 케이블카</figcaption></figure><figure><img src="img/60.jpg" alt="케이블카에서 본 도루 강변" width="400" height="300" loading="lazy"><figcaption>케이블카에서 본 도루 강변</figcaption></figure><figure><img src="img/64.jpg" alt="상 벤투 역 아줄레주" width="400" height="300" loading="lazy"><figcaption>상 벤투 역 아줄레주</figcaption></figure><figure><img src="img/66.jpg" alt="포르투 대성당" width="400" height="266" loading="lazy"><figcaption>포르투 대성당</figcaption></figure><figure><img src="img/68.jpg" alt="클레리구스 탑" width="400" height="267" loading="lazy"><figcaption>클레리구스 탑</figcaption></figure><figure><img src="img/53.jpg" alt="도루 강변 야경" width="400" height="300" loading="lazy"><figcaption>도루 강변 야경</figcaption></figure><figure><img src="img/30.jpg" alt="도루강의 라벨로 보트" width="800" height="530" loading="lazy"><figcaption>도루강의 라벨로 보트</figcaption></figure><figure><img src="img/31.jpg" alt="동 루이스 1세 다리와 일몰" width="800" height="600" loading="lazy"><figcaption>동 루이스 1세 다리와 일몰</figcaption></figure><figure><img src="img/54.jpg" alt="포르투 구시가 지붕과 아줄레주" width="400" height="269" loading="lazy"><figcaption>포르투 구시가 지붕과 아줄레주</figcaption></figure><figure><img src="img/65.jpg" alt="상 벤투 역 대합실의 타일 그림" width="400" height="300" loading="lazy"><figcaption>상 벤투 역 대합실의 타일 그림</figcaption></figure></div><div class="sub">일정표 방문지</div>
+    <ul class="l">
+      <li>동 루이스 1세 다리, 포르투 케이블카(편도 탑승), 상 벤투 역(아줄레주), 포르투 대성당, 클레리구스 성당·종탑</li>
+      <li>포르투 → 파티마 이동 후 호텔 투숙</li>
+    </ul>
+
+    <div class="sub">방문지 이야기</div>
+    <div class="sights">
+    <article class="sight"><h4>동 루이스 1세 다리<span class="en">Ponte Luís I</span></h4><p>도루강 위에 놓인 2층 철제 아치 다리입니다. 위층은 도보·트램, 아래층은 차도로 쓰이고, 포르투 사진의 단골 배경입니다.</p><p class="tip"><b>팁</b>위층 보행로는 바람이 세고 난간 너머가 훤히 트여 있습니다. 고소공포가 있으면 아래층 강변길에서 올려다보는 쪽이 편합니다. 해 질 녘 맞은편 가이아 쪽에서 보는 모습이 가장 예쁘다고 알려져 있습니다.</p><p class="hist"><b>역사</b>1886년에 개통했고, 에펠과 함께 일했던 테오필 세이리그가 설계했습니다. 당시 세계에서 가장 긴 철제 아치 경간으로 알려졌습니다.</p></article>
+    <article class="sight"><h4>포르투 케이블카<span class="en">Teleférico de Gaia</span></h4><p>강변과 다리 위쪽 구간을 잇는 곤돌라입니다. 일정에는 편도 탑승이 포함되어 있고, 짧은 시간에 도루강과 붉은 지붕을 내려다볼 수 있습니다.</p><p class="tip"><b>팁</b>창가 쪽 칸에 서면 강과 다리가 한눈에 들어옵니다. 강 건너 가이아 지구에는 포트와인 저장고가 줄지어 있습니다. 바람이 센 날이나 점검 때는 운행이 멈출 수 있습니다.</p><p class="hist"><b>역사</b>포트와인은 도루 상류에서 만든 뒤 강을 따라 이곳 저장고로 옮겨 숙성했습니다. 1756년 폼발 후작이 도루 와인 산지를 법으로 정했고, 이는 세계에서 가장 오래된 원산지 지정 사례 중 하나로 꼽힙니다.</p></article>
+    <article class="sight"><h4>상 벤투 역<span class="en">Estação de São Bento</span></h4><p>기차를 타지 않아도 구경하는 사람이 많은 역입니다. 대합실 벽 전체가 파란 타일(아줄레주) 그림으로 덮여 있고, 포르투갈의 전투와 왕실 행렬, 농촌 풍경이 그려져 있습니다.</p><p class="tip"><b>팁</b>아침 일찍이나 단체가 몰리기 전이 사진 찍기 좋습니다. 그림이 높은 곳까지 이어지니 위쪽도 올려다보세요. 소매치기는 붐비는 시간에 조심하세요.</p><p class="hist"><b>역사</b>수도원이 있던 자리에 지은 역으로, 1916년에 문을 열었습니다. 타일 약 2만 장은 화가 조르즈 콜라수가 그렸다고 알려져 있습니다.</p></article>
+    <article class="sight"><h4>포르투 대성당<span class="en">Sé do Porto</span></h4><p>언덕 위에 요새처럼 서 있는 성당입니다. 외관은 단단한 로마네스크, 안쪽 회랑은 고딕, 곳곳의 장식은 바로크가 섞여 있습니다.</p><p class="tip"><b>팁</b>성당 앞 광장에서 도루강과 구시가 지붕이 넓게 내려다보입니다. 회랑 벽의 아줄레주는 여유가 있을 때 가까이서 보세요.</p><p class="hist"><b>역사</b>12세기에 짓기 시작했습니다. 포르투갈 왕 주앙 1세가 1387년 이곳에서 혼례를 올렸고, 아들 엔히크 왕자(항해왕)도 포르투에서 태어난 것으로 알려져 있습니다.</p></article>
+    <article class="sight"><h4>클레리구스 탑<span class="en">Torre dos Clérigos</span></h4><p>포르투 어디서나 보이는 바로크 종탑입니다. 높이 약 76m, 계단은 225개로 알려져 있습니다.</p><p class="tip"><b>팁</b>일정에서는 외관 위주로 보면 충분합니다. 올라가려면 입장료와 대기가 따로 필요하고 계단이 좁습니다. 정면 계단 앞에서 탑 전체가 한 컷에 담기는 위치를 찾아보세요.</p><p class="hist"><b>역사</b>이탈리아 건축가 니콜라우 나소니가 1700년대 중반에 지었습니다. 한때 도루강으로 들어오는 배의 길잡이로도 쓰였다고 전해집니다.</p></article>
+    <article class="sight"><h4>파티마 (숙박지)<span class="en">Fátima</span></h4><p>1일 차 숙박 도시입니다. 가톨릭 성지로 유명하고, 큰 광장과 성당이 도시의 중심입니다. 일정표에는 호텔 투숙만 안내되어 있어 시간이 남으면 광장 주변을 산책하는 정도로 생각하세요.</p><p class="tip"><b>팁</b>성지라 광장에서는 조용히 이동하고, 반바지·민소매는 피하는 편이 좋습니다. 12월은 순례객이 적어 한산합니다.</p><p class="hist"><b>역사</b>1917년 5월부터 10월까지 양치기 세 아이가 성모를 만났다고 알린 일에서 시작되었습니다. 지금도 매년 5월 13일과 10월 13일에 순례객이 가장 많이 모입니다.</p></article>
+    </div>
+
+    <div class="sub">이동</div>
+    <ul class="legs">
+      <li><span>포르투 공항 → 시내</span><span class="t">약 20~30분 · 약 15km(추정)</span></li>
+      <li><span>포르투 → 파티마(버스)</span><span class="t">약 2시간 · 약 175km</span></li>
+    </ul>
+
+    <div class="sub">걷는 동선</div>
+    <ul class="l">
+      <li>상 벤투 역 → 포르투 대성당 → 동 루이스 1세 다리 순서로 이어지고, 구간마다 도보 5~10분 안팎입니다(추정).</li>
+      <li>클레리구스 탑은 상 벤투 역에서 도보 10분 안팎의 오르막입니다. 시간이 부족하면 외관만 봐도 충분합니다.</li>
+    </ul>
+
+    <div class="sub">먹을 곳 · 대표 메뉴와 가격</div>
+    <p class="small" style="margin:0 0 8px">포르투 자유시간에 들를 만한 곳. 점심은 일정에 포함이라 간식과 맛보기 위주로 보세요. 가격은 최근 자료의 대략값이라 현장 메뉴판과 다를 수 있습니다.</p>
+    <div class="rests">
+    <article class="rest"><div class="rest-h"><h4>타파벤토 (Tapabento)</h4><span class="area">상 벤투 역 옆</span></div><p>상 벤투 역 바로 옆의 작은 식당으로, 해산물 중심의 포르투갈식 소품 요리(페티스코)를 냅니다.</p><ul class="menu"><li><span class="ico" aria-hidden="true">🦪</span><span class="nm"><b>굴·홍합·죽합 등 해산물 소품 요리</b><small>메뉴판에서 확인하세요</small></span><span class="pr">가격 미확인</span></li></ul><div class="rest-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tapabento%20Porto" target="_blank" rel="noopener">📍 지도에서 보기</a><a href="https://www.google.com/search?tbm=isch&amp;q=petiscos%20seafood%20Porto" target="_blank" rel="noopener">🖼 음식 사진 검색</a></div></article>
+    <article class="rest"><div class="rest-h"><h4>카페 산티아고 (Café Santiago)</h4><span class="area">산타 카타리나 근처</span></div><p>프란세지냐로 가장 유명한 집으로 알려져 있습니다. 일요일은 쉽니다.</p><ul class="menu"><li><span class="ico" aria-hidden="true">🥪</span><span class="nm"><b>프란세지냐 에스페시알</b><small>포르투 관광청 자료상 1인 평균은 약 12.5유로입니다.</small></span><span class="pr">약 9.5유로</span></li></ul><div class="rest-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Caf%C3%A9%20Santiago%20Rua%20de%20Passos%20Manuel%20226%20Porto" target="_blank" rel="noopener">📍 지도에서 보기</a><a href="https://www.google.com/search?tbm=isch&amp;q=francesinha%20Porto" target="_blank" rel="noopener">🖼 음식 사진 검색</a></div></article>
+    <article class="rest"><div class="rest-h"><h4>라두 비 카페 (Lado B Café)</h4><span class="area">카페 산티아고 바로 옆</span></div><p>카페 산티아고와 가까워 비교해 먹기 좋습니다. 후기에는 프란세지냐가 9유로 안팎이라는 글이 있습니다.</p><ul class="menu"><li><span class="ico" aria-hidden="true">🥪</span><span class="nm"><b>프란세지냐</b><small>후기 기준이라 변동될 수 있습니다</small></span><span class="pr">약 9유로 안팎</span></li></ul><div class="rest-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Lado%20B%20Caf%C3%A9%20Porto%20Rua%20de%20Passos%20Manuel" target="_blank" rel="noopener">📍 지도에서 보기</a><a href="https://www.google.com/search?tbm=isch&amp;q=francesinha%20Lado%20B%20Porto" target="_blank" rel="noopener">🖼 음식 사진 검색</a></div></article>
+    <article class="rest"><div class="rest-h"><h4>카페 마제스틱 (Café Majestic)</h4><span class="area">산타 카타리나 거리</span></div><p>벨 에포크 양식의 유명 카페입니다. 분위기 값이 붙어 가격이 높은 편이라는 후기가 많습니다.</p><ul class="menu"><li><span class="ico" aria-hidden="true">☕</span><span class="nm"><b>커피와 파스텔 드 나타</b><small>관광지 가격이라 간단히 한 잔 정도로 보세요</small></span><span class="pr">가격 미확인</span></li></ul><div class="rest-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Majestic%20Caf%C3%A9%20Porto" target="_blank" rel="noopener">📍 지도에서 보기</a><a href="https://www.google.com/search?tbm=isch&amp;q=Majestic%20Caf%C3%A9%20Porto%20pastel%20de%20nata" target="_blank" rel="noopener">🖼 음식 사진 검색</a></div></article>
+    </div>
+    <p class="small" style="margin:6px 0 0">영업 여부와 휴무일은 방문 전에 구글맵에서 확인하세요.</p>
+
+    <div class="sub">호텔</div>
+    <div class="hotel"><b>에스트렐라 드 파티마</b> (Hotel Estrela de Fátima, 4성) · 예정 호텔이며 후보 4곳 중 출발 3일 전에 확정됩니다. 확정되면 일정표와 카카오 알림톡으로 안내됩니다.</div>
+
+    <div class="note"><b>팁.</b> 쉥겐 지역 첫 입국이 포르투라서 얼굴·지문 등록(EES) 심사 시간이 길어질 수 있습니다. 포르투는 언덕과 돌바닥이 많고 12월에는 비가 잦으니 방수되는 신발과 우산을 챙기세요. 포르투갈은 한국보다 9시간 늦습니다.</div>
+  </div>
+</section>
+
+<!-- DAY 2 -->
+<section class="block day" id="day2">
+  <div class="card">
+    <div class="day-head">
+      <div class="dnum"><small>DAY</small><strong>2</strong></div>
+      <div><h3>오비두스, 리스본</h3><div class="date">12/22(화) · 리스본 자유시간 있음</div></div>
+    </div>
+    <div class="meta" style="margin:0 0 4px"><span class="chip">버스 약 2시간</span><span class="chip">조식 호텔 · 중식 바깔라우 · 석식 현지식</span></div>
+
+    <div class="sub">이동 동선 지도</div>
+    <div class="maps"><div class="map"><svg viewBox="0 0 1000 667" role="img" aria-label="이동 경로 도식 지도" xmlns="http://www.w3.org/2000/svg"><polygon class="land" points="414.5,-785.0 536.2,-871.7 613.6,-877.4 772.8,-995.8 945.3,-935.2 1219.6,-929.4 1631.0,-903.4 1807.9,-886.1 2033.5,-863.0 2077.8,-877.4 2161.8,-770.6 2626.3,-712.9 2847.5,-626.2 3172.6,-608.9 3205.8,-574.3 3163.7,-438.6 2955.8,-300.0 2747.9,-222.0 2670.5,-112.3 2559.9,-8.4 2478.1,101.3 2400.7,254.4 2416.2,335.2 2522.3,462.2 2365.3,574.9 2321.1,681.7 2254.7,797.2 2122.0,846.3 2062.3,921.3 1987.1,1042.6 1927.4,1010.8 1692.9,1036.8 1493.9,1042.6 1392.1,1106.1 1288.2,1210.0 1232.9,1250.5 1080.3,1097.4 934.3,904.0 834.8,904.0 724.2,961.7 491.9,961.7 509.6,687.5 503.0,528.7 432.2,551.8 370.3,447.8 396.8,283.2 465.4,211.1 509.6,52.3 536.2,-92.1 547.2,-236.5 514.0,-395.3 536.2,-539.6 469.8,-707.1 421.2,-741.7"/><polyline class="route" points="553.9,202.1 446.1,280.1 450.1,464.6"/><circle class="dot" cx="553.9" cy="202.1" r="15"/><text class="num" x="553.9" y="203.1" font-size="18">1</text><text class="lbl" x="576.9" y="203.1" font-size="24" text-anchor="start" dominant-baseline="central">파티마</text><circle class="dot" cx="446.1" cy="280.1" r="15"/><text class="num" x="446.1" y="281.1" font-size="18">2</text><text class="lbl" x="469.1" y="281.1" font-size="24" text-anchor="start" dominant-baseline="central">오비두스</text><circle class="dot" cx="450.1" cy="464.6" r="15"/><text class="num" x="450.1" y="465.6" font-size="18">3</text><text class="lbl" x="473.1" y="465.6" font-size="24" text-anchor="start" dominant-baseline="central">리스본</text></svg><div class="cap">버스 이동 도식입니다. 해안선과 위치는 개략이고 실제 도로와 다릅니다. 아래 버튼으로 구글지도에서 실제 경로를 보세요.</div></div><div class="mbtns"><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Santu%C3%A1rio%20de%20F%C3%A1tima%2C%20Portugal&amp;destination=Lisboa%2C%20Portugal&amp;travelmode=driving&amp;waypoints=%C3%93bidos%2C%20Portugal" target="_blank" rel="noopener">🚌 파티마 → 오비두스 → 리스본</a><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Torre%20de%20Bel%C3%A9m%2C%20Lisboa&amp;destination=Past%C3%A9is%20de%20Bel%C3%A9m%2C%20Lisboa&amp;travelmode=walking&amp;waypoints=Padr%C3%A3o%20dos%20Descobrimentos%2C%20Lisboa%7CMosteiro%20dos%20Jer%C3%B3nimos%2C%20Lisboa" target="_blank" rel="noopener">🚶 벨렝 지구: 벨렘탑 → 발견기념비 → 제로니무스 수도원 → 파스테이스 드 벨렝</a><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Pra%C3%A7a%20do%20Rossio%2C%20Lisboa&amp;destination=Pra%C3%A7a%20do%20Com%C3%A9rcio%2C%20Lisboa&amp;travelmode=walking&amp;waypoints=Rua%20Augusta%2C%20Lisboa" target="_blank" rel="noopener">🚶 바이샤: 로시우 광장 → 아우구스타 거리 → 코메르시우 광장</a></div></div>
+    
+    <div class="sub">사진</div><div class="gal"><figure><img src="img/70.jpg" alt="오비두스 전경" width="400" height="300" loading="lazy"><figcaption>오비두스 전경</figcaption></figure><figure><img src="img/72.jpg" alt="오비두스 골목" width="400" height="300" loading="lazy"><figcaption>오비두스 골목</figcaption></figure><figure><img src="img/79.jpg" alt="벨렘탑" width="400" height="267" loading="lazy"><figcaption>벨렘탑</figcaption></figure><figure><img src="img/83.jpg" alt="발견기념비" width="400" height="267" loading="lazy"><figcaption>발견기념비</figcaption></figure><figure><img src="img/87.jpg" alt="제로니모스 수도원" width="400" height="225" loading="lazy"><figcaption>제로니모스 수도원</figcaption></figure><figure><img src="img/89.jpg" alt="리스본 크리스마스 마켓" width="400" height="266" loading="lazy"><figcaption>리스본 크리스마스 마켓</figcaption></figure><figure><img src="img/88.jpg" alt="로시우 광장" width="400" height="267" loading="lazy"><figcaption>로시우 광장</figcaption></figure><figure><img src="img/101.jpg" alt="산타 후스타 엘리베이터" width="400" height="300" loading="lazy"><figcaption>산타 후스타 엘리베이터</figcaption></figure><figure><img src="img/99.jpg" alt="아우구스타 거리" width="400" height="300" loading="lazy"><figcaption>아우구스타 거리</figcaption></figure><figure><img src="img/98.jpg" alt="코메르시우 광장" width="400" height="267" loading="lazy"><figcaption>코메르시우 광장</figcaption></figure><figure><img src="img/102.jpg" alt="리스본 툭툭 투어" width="400" height="267" loading="lazy"><figcaption>리스본 툭툭 투어</figcaption></figure><figure><img src="img/75.jpg" alt="알파마 전경" width="400" height="300" loading="lazy"><figcaption>알파마 전경</figcaption></figure><figure><img src="img/71.jpg" alt="오비두스 성벽 위" width="400" height="300" loading="lazy"><figcaption>오비두스 성벽 위</figcaption></figure><figure><img src="img/9.jpg" alt="알파마 전망" width="800" height="533" loading="lazy"><figcaption>알파마 전망</figcaption></figure><figure><img src="img/77.jpg" alt="리스본 언덕길의 푸니쿨라" width="400" height="300" loading="lazy"><figcaption>리스본 언덕길의 푸니쿨라</figcaption></figure><figure><img src="img/78.jpg" alt="코메르시우 광장과 트램" width="400" height="300" loading="lazy"><figcaption>코메르시우 광장과 트램</figcaption></figure><figure><img src="img/81.jpg" alt="벨렘탑(일몰 무렵)" width="400" height="270" loading="lazy"><figcaption>벨렘탑(일몰 무렵)</figcaption></figure><figure><img src="img/92.jpg" alt="리스본 크리스마스 마켓의 관람차" width="400" height="280" loading="lazy"><figcaption>리스본 크리스마스 마켓의 관람차</figcaption></figure><figure><img src="img/105.jpg" alt="리스본의 트램과 툭툭" width="400" height="295" loading="lazy"><figcaption>리스본의 트램과 툭툭</figcaption></figure></div><div class="sub">음식</div><div class="gal"><figure><img src="img/74.jpg" alt="바깔라우 요리" width="400" height="225" loading="lazy"><figcaption>바깔라우 요리</figcaption></figure><figure><img src="img/96.jpg" alt="파스테이스 드 벨렝 에그타르트" width="400" height="300" loading="lazy"><figcaption>파스테이스 드 벨렝 에그타르트</figcaption></figure><figure><img src="img/93.jpg" alt="파스테이스 드 벨렝 외관" width="400" height="292" loading="lazy"><figcaption>파스테이스 드 벨렝 외관</figcaption></figure></div><div class="sub">일정표 방문지</div>
+    <ul class="l">
+      <li>오비두스 성벽 마을</li>
+      <li>벨렘탑, 발견기념비, 제로니모스 수도원, 파스테이스 드 벨렝(에그타르트 1인 1개)</li>
+      <li>로시우 광장, 리스본 크리스마스 마켓(에두아르두 7세 공원). 방문이 어려우면 다른 도시 마켓으로 대체됩니다.</li>
+    </ul>
+
+    <div class="sub">방문지 이야기</div>
+    <div class="sights">
+    <article class="sight"><h4>오비두스<span class="en">Óbidos</span></h4><p>중세 성벽과 하얀 집, 파란 띠 장식의 골목이 이어지는 작은 마을입니다. 마을 전체가 하나의 장식 같아서 한 시간 정도 걸어 다니기 좋습니다.</p><p class="tip"><b>팁</b>성벽 위 산책로에는 난간이 없는 구간이 많습니다. 비가 오거나 바닥이 젖은 날은 올라가지 않는 편이 안전합니다. 체리 리큐어(진지냐)를 초콜릿 컵에 담아 파는 가게가 많습니다.</p><p class="hist"><b>역사</b>1282년 디니스 왕이 신부 이사벨 왕비에게 이 마을을 혼례 선물로 주었고, 이후 포르투갈 왕비들이 이어받는 전통이 1800년대까지 이어졌습니다. 그래서 &#x27;왕비들의 마을&#x27;이라고 불립니다.</p></article>
+    <article class="sight"><h4>벨렘탑<span class="en">Torre de Belém</span></h4><p>테주강 어귀에 서 있는 작은 요새 탑입니다. 밧줄, 산호, 십자가 같은 바다 무늬 장식이 돌에 새겨진 마누엘 양식의 대표작입니다.</p><p class="tip"><b>팁</b>일정에서는 외관 위주입니다. 내부는 입장 줄이 길고 계단이 좁습니다. 보통 월요일에 쉬는 곳이라 일정이 화요일인 이날은 문제없지만, 개별 방문은 휴관일을 확인하세요.</p><p class="hist"><b>역사</b>1514~1519년 무렵 항구를 지키고 배를 맞이하는 관문으로 지었습니다. 탑 장식 중에는 1515년 인도에서 온 코뿔소를 새긴 조각이 있다고 알려져 있습니다. 이 코뿔소는 뒤러의 유명한 판화로도 남았습니다.</p></article>
+    <article class="sight"><h4>발견기념비<span class="en">Padrão dos Descobrimentos</span></h4><p>배의 뱃머리 모양 기념비로, 대항해시대의 인물 30여 명이 바다를 향해 늘어서 있습니다. 맨 앞은 엔히크 왕자입니다.</p><p class="tip"><b>팁</b>광장 바닥에는 대항해 항로를 그린 큰 지도 무늬가 있습니다. 기념비는 광각으로 멀리서 찍어야 전체가 한 컷에 들어옵니다.</p><p class="hist"><b>역사</b>엔히크 왕자 사후 500주년인 1960년에 지금의 모습으로 세웠습니다. 처음 1940년 박람회 때는 임시 구조물이었습니다.</p></article>
+    <article class="sight"><h4>제로니무스 수도원<span class="en">Mosteiro dos Jerónimos</span></h4><p>마누엘 양식의 대표 건축으로, 회랑과 정문 조각이 매우 섬세합니다. 바스쿠 다 가마와 시인 카몽이스의 묘가 안에 있다고 알려져 있습니다.</p><p class="tip"><b>팁</b>일정은 외관 중심으로 안내됩니다. 내부는 관광객이 많은 날 줄이 길 수 있으니 가이드 안내에 따르세요. 바로 옆이 파스테이스 드 벨렝이라 동선이 이어집니다.</p><p class="hist"><b>역사</b>1502년에 짓기 시작했습니다. 바스쿠 다 가마의 인도 항로 개척과 향신료 무역으로 얻은 부가 건축 자금으로 쓰였다고 전해집니다.</p></article>
+    <article class="sight"><h4>파스테이스 드 벨렝<span class="en">Pastéis de Belém</span></h4><p>에그타르트(파스텔 드 나타)의 원조로 알려진 가게입니다. 일정에는 1인 1개가 포함되어 있습니다.</p><p class="tip"><b>팁</b>따뜻할 때 계피가루와 설탕을 뿌려 먹는 방식이 현지식입니다. 가게 안이 넓어서 줄이 길어 보여도 비교적 빨리 줄어듭니다.</p><p class="hist"><b>역사</b>1834년 수도원이 문을 닫은 뒤, 수도사들의 제법이 1837년 이 가게로 이어졌다고 알려져 있습니다. 레시피는 지금도 소수만 안다고 홍보합니다.</p></article>
+    <article class="sight"><h4>로시우 광장<span class="en">Praça do Rossio</span></h4><p>리스본 구시가 중심 광장입니다. 파도 무늬 돌바닥과 분수, 기둥 위 동상이 눈에 띕니다. 근처에 카페와 기념품 가게가 모여 있습니다.</p><p class="tip"><b>팁</b>돌바닥은 비 오는 날 미끄럽습니다. 신발 바닥을 확인하세요. 크리스마스 시즌에는 주변 가게가 일찍 닫을 수 있습니다.</p><p class="hist"><b>역사</b>1755년 11월 1일 대지진과 해일, 화재로 리스본 중심이 무너진 뒤 폼발 후작이 바둑판 모양 도심으로 다시 지었습니다. 지진에 강한 건물 구조를 시험했다는 이야기도 전해집니다.</p></article>
+    <article class="sight"><h4>산타 후스타 엘리베이터<span class="en">Elevador de Santa Justa</span></h4><p>저지대 바이샤 지구와 언덕 위 지구를 잇는 철제 엘리베이터입니다. 네오고딕 양식의 철 장식이 특징입니다.</p><p class="tip"><b>팁</b>줄이 길 때가 많습니다. 대기가 길면 건너뛰고 아우구스타 거리로 넘어가는 편이 시간 효율이 좋습니다. 위쪽 전망대는 별도 요금이 붙을 수 있습니다.</p><p class="hist"><b>역사</b>1902년 개통했습니다. 에펠의 제자였던 라울 메스니에 드 퐁사르가 설계했다고 알려져 있습니다.</p></article>
+    <article class="sight"><h4>아우구스타 거리와 코메르시우 광장<span class="en">Rua Augusta · Praça do Comércio</span></h4><p>아우구스타 거리는 보행자 전용 쇼핑 거리이고, 끝에 개선문이 서 있습니다. 문을 지나면 테주강을 향해 열린 노란색 광장이 나옵니다.</p><p class="tip"><b>팁</b>광장에는 바람이 잘 불고 그늘이 적습니다. 사진은 개선문 아래에서 광장 쪽으로 찍으면 균형이 좋습니다.</p><p class="hist"><b>역사</b>이곳에는 원래 왕궁이 있어 &#x27;궁전 앞마당(테레이루 두 파수)&#x27;이라고 불렸고, 1755년 지진으로 궁이 무너졌습니다. 1908년에는 국왕 카를루스 1세가 이 광장에서 암살당했습니다.</p></article>
+    <article class="sight"><h4>알파마와 툭툭 투어 (선택관광)<span class="en">Alfama</span></h4><p>리스본에서 가장 오래된 동네입니다. 좁은 골목과 계단이 얽혀 있어 걸어서는 헤매기 쉽고, 툭툭은 언덕 전망대 몇 곳을 짧게 도는 방식입니다.</p><p class="tip"><b>팁</b>28번 트램 구간은 소매치기가 많습니다. 파두 공연은 보통 저녁 시간에 하니 일정과 맞는지 가이드에게 물어보세요.</p><p class="hist"><b>역사</b>1755년 지진 피해가 상대적으로 덜했던 지역입니다. 슬픈 정서를 담은 노래 파두의 발상지로 꼽히고, 2011년 유네스코 무형유산으로 등재되었습니다.</p></article>
+    <article class="sight"><h4>리스본 크리스마스 마켓<span class="en">Wonderland Lisboa</span></h4><p>에두아르두 7세 공원에서 열리는 겨울 마켓입니다. 관람차와 크리스마스 트리, 먹거리 부스가 모여 있습니다. 일정에서는 방문이 어려우면 다른 도시 마켓으로 바뀔 수 있습니다.</p><p class="tip"><b>팁</b>저녁 조명이 켜진 뒤가 예쁘지만 일정 시간에 맞추기 어려울 수 있습니다. 소지품과 시간 약속을 먼저 챙기세요.</p><p class="hist"><b>역사</b>겨울 마켓은 독일 등 중부 유럽 전통에서 출발했고, 포르투갈에서는 비교적 최근에 큰 행사로 자리 잡았습니다.</p></article>
+    </div>
+
+    <div class="sub">이동</div>
+    <ul class="legs">
+      <li><span>파티마 → 오비두스</span><span class="t">약 1시간 · 약 100km(추정)</span></li>
+      <li><span>오비두스 → 리스본</span><span class="t">약 1시간 · 약 85km(추정)</span></li>
+    </ul>
+
+    <div class="sub">자유시간 추천 동선 (리스본, 약 1.5~2시간 기준)</div>
+    <ul class="l">
+      <li>로시우 광장에서 출발합니다. 엘레바도르 산타 후스타는 도보 3~4분 거리이고 줄이 길 수 있으니, 대기가 길면 건너뛰고 아우구스타 거리로 바로 가세요.</li>
+      <li>아우구스타 거리를 따라 내려가 개선문을 지나 코메르시우 광장까지 도보 10분 안팎입니다. 여기까지가 일정표의 추천 코스입니다.</li>
+      <li>시간이 남으면 코메르시우 광장에서 서쪽으로 약 1km(도보 15분)에 있는 타임아웃 마켓으로 가서 간식을 드세요.</li>
+      <li>집합 장소와 시간은 가이드가 알려줍니다. 인솔자는 동행하지 않으니 시간을 꼭 지키세요.</li>
+    </ul>
+
+    <div class="sub">선택관광</div>
+    <ul class="l"><li>리스본 툭툭 투어 50유로, 약 50분. 안 하면 도보 자유관광입니다. 최소 10명이 신청해야 진행됩니다.</li></ul>
+
+    <div class="sub">먹을 곳 · 대표 메뉴와 가격</div>
+    <p class="small" style="margin:0 0 8px">벨렝과 바이샤에서 길게 앉아 먹기보다 하나씩 맛보는 식으로 계획하세요. 에그타르트는 일정에 1인 1개가 포함됩니다. 가격은 최근 자료의 대략값이라 현장 메뉴판과 다를 수 있습니다.</p>
+    <div class="rests">
+    <article class="rest"><div class="rest-h"><h4>파스테이스 드 벨렝 (Pastéis de Belém)</h4><span class="area">벨렝</span></div><p>1837년부터 이어 온 원조 가게입니다. 일정에 1인 1개가 포함되고, 더 먹을 때 가격은 아래와 같습니다.</p><ul class="menu"><li><span class="ico" aria-hidden="true">🥧</span><span class="nm"><b>파스텔 드 벨렝</b><small>2026년 7월 안내 기준. 계피·설탕을 뿌려 먹습니다</small></span><span class="pr">약 1.6유로</span></li></ul><img src="img/96.jpg" alt="파스테이스 드 벨렝 (Pastéis de Belém) 대표 메뉴" width="400" height="300" loading="lazy"><div class="rest-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Past%C3%A9is%20de%20Bel%C3%A9m%20Lisboa" target="_blank" rel="noopener">📍 지도에서 보기</a><a href="https://www.google.com/search?tbm=isch&amp;q=Past%C3%A9is%20de%20Bel%C3%A9m" target="_blank" rel="noopener">🖼 음식 사진 검색</a></div></article>
+    <article class="rest"><div class="rest-h"><h4>타임아웃 마켓 (Time Out Market)</h4><span class="area">카이스 두 소드레</span></div><p>식당 40여 곳이 모인 푸드홀로, 각자 다른 메뉴를 골라 나눠 먹기 좋습니다.</p><ul class="menu"><li><span class="ico" aria-hidden="true">🍽️</span><span class="nm"><b>접시 요리 한 끼</b><small>2026년 안내 기준 대략 범위</small></span><span class="pr">약 8~15유로</span></li></ul><div class="rest-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Time%20Out%20Market%20Lisboa" target="_blank" rel="noopener">📍 지도에서 보기</a><a href="https://www.google.com/search?tbm=isch&amp;q=Time%20Out%20Market%20Lisboa%20food" target="_blank" rel="noopener">🖼 음식 사진 검색</a></div></article>
+    <article class="rest"><div class="rest-h"><h4>마니테이가리아 (Manteigaria)</h4><span class="area">타임아웃 마켓 등</span></div><p>벨렝의 대안으로 자주 꼽히는 에그타르트 가게입니다.</p><ul class="menu"><li><span class="ico" aria-hidden="true">🥧</span><span class="nm"><b>파스텔 드 나타</b><small>리스본 시내 평균 범위입니다</small></span><span class="pr">약 1.2~1.7유로</span></li></ul><div class="rest-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Manteigaria%20Lisboa" target="_blank" rel="noopener">📍 지도에서 보기</a><a href="https://www.google.com/search?tbm=isch&amp;q=Manteigaria%20pastel%20de%20nata" target="_blank" rel="noopener">🖼 음식 사진 검색</a></div></article>
+    <article class="rest"><div class="rest-h"><h4>아 징지냐 (A Ginjinha)</h4><span class="area">로시우 광장 근처</span></div><p>체리 리큐어 진지냐를 작은 잔으로 파는 가게입니다.</p><ul class="menu"><li><span class="ico" aria-hidden="true">🍒</span><span class="nm"><b>진지냐 한 잔</b><small>초콜릿 컵에 담아 주면 조금 더 냅니다</small></span><span class="pr">약 1.2~1.5유로</span></li></ul><div class="rest-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=A%20Ginjinha%20Lisboa%20Largo%20de%20S%C3%A3o%20Domingos" target="_blank" rel="noopener">📍 지도에서 보기</a><a href="https://www.google.com/search?tbm=isch&amp;q=ginjinha%20Lisboa%20chocolate%20cup" target="_blank" rel="noopener">🖼 음식 사진 검색</a></div></article>
+    <article class="rest"><div class="rest-h"><h4>콘페이타리아 나시오날 (Confeitaria Nacional)</h4><span class="area">피게이라 광장 쪽</span></div><p>오래된 제과점입니다. 크리스마스 시즌에는 전통 케이크 볼루 헤이를 파는 곳으로 알려져 있습니다.</p><ul class="menu"><li><span class="ico" aria-hidden="true">🍰</span><span class="nm"><b>볼루 헤이, 파스텔 드 나타</b><small>메뉴판에서 확인하세요</small></span><span class="pr">가격 미확인</span></li></ul><div class="rest-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Confeitaria%20Nacional%20Lisboa" target="_blank" rel="noopener">📍 지도에서 보기</a><a href="https://www.google.com/search?tbm=isch&amp;q=bolo%20rei%20Lisboa" target="_blank" rel="noopener">🖼 음식 사진 검색</a></div></article>
+    </div>
+    <p class="small" style="margin:6px 0 0">오비두스에서는 체리 리큐어 진지냐를 초콜릿 컵에 담아 파는 가게가 많습니다. 12월에 크리스마스 빌리지가 열리는 해가 많지만 올해 일정은 확인되지 않았습니다.</p>
+
+    <div class="sub">호텔</div>
+    <div class="hotel"><b>머큐어 리스보아 알마다</b> (Mercure Lisboa Almada, 4성) · 테주강 남쪽 알마다 지역으로, 리스본 시내와 떨어져 있는 예정 호텔입니다. 저녁에 시내로 다시 나가기보다 휴식하는 편이 현실적입니다.</div>
+
+    <div class="note"><b>팁.</b> 리스본은 언덕이 많고 28번 트램 같은 관광 노선에서 소매치기가 잦습니다. 가방은 앞으로 메고, 지갑과 여권은 지퍼 안쪽에 두세요.</div>
+  </div>
+</section>
+
+<!-- DAY 3 -->
+<section class="block day" id="day3">
+  <div class="card">
+    <div class="day-head">
+      <div class="dnum"><small>DAY</small><strong>3</strong></div>
+      <div><h3>바다호스, 세비야</h3><div class="date">12/23(수) · 이동이 가장 긴 날 중 하나</div></div>
+    </div>
+    <div class="meta" style="margin:0 0 4px"><span class="chip warn">버스 약 5시간 15분</span><span class="chip">중식 현지식 · 석식 한식 · 플라멩코 포함</span></div>
+
+    <div class="sub">이동 동선 지도</div>
+    <div class="maps"><div class="map"><svg viewBox="0 0 1000 667" role="img" aria-label="이동 경로 도식 지도" xmlns="http://www.w3.org/2000/svg"><polygon class="land" points="192.9,-800.7 290.1,-869.9 351.9,-874.5 479.1,-969.1 617.0,-920.6 836.1,-916.0 1164.8,-895.3 1306.2,-881.4 1486.4,-863.0 1521.7,-874.5 1588.9,-789.2 1960.0,-743.0 2136.7,-673.8 2396.5,-660.0 2423.0,-632.3 2389.4,-523.9 2223.3,-413.1 2057.2,-350.9 1995.3,-263.2 1907.0,-180.2 1841.6,-92.5 1779.7,29.8 1792.1,94.3 1876.9,195.8 1751.5,285.8 1716.1,371.2 1663.1,463.4 1557.1,502.7 1509.4,562.6 1449.3,659.5 1401.6,634.1 1214.3,654.9 1055.2,659.5 973.9,710.3 890.9,793.3 846.7,825.6 724.8,703.3 608.1,548.8 528.6,548.8 440.3,594.9 254.7,594.9 268.9,375.8 263.6,248.9 207.0,267.4 157.5,184.3 178.7,52.8 233.5,-4.8 268.9,-131.7 290.1,-247.1 298.9,-362.4 272.4,-489.3 290.1,-604.6 237.1,-738.4 198.2,-766.1"/><polyline class="route" points="221.3,197.7 604.4,161.5 778.7,505.2"/><circle class="dot" cx="221.3" cy="197.7" r="15"/><text class="num" x="221.3" y="198.7" font-size="18">1</text><text class="lbl" x="244.3" y="198.7" font-size="24" text-anchor="start" dominant-baseline="central">리스본</text><circle class="dot" cx="604.4" cy="161.5" r="15"/><text class="num" x="604.4" y="162.5" font-size="18">2</text><text class="lbl" x="627.4" y="162.5" font-size="24" text-anchor="start" dominant-baseline="central">바다호스</text><circle class="dot" cx="778.7" cy="505.2" r="15"/><text class="num" x="778.7" y="506.2" font-size="18">3</text><text class="lbl" x="755.7" y="506.2" font-size="24" text-anchor="end" dominant-baseline="central">세비야</text></svg><div class="cap">버스 이동 도식입니다. 해안선과 위치는 개략이고 실제 도로와 다릅니다. 아래 버튼으로 구글지도에서 실제 경로를 보세요.</div></div><div class="mbtns"><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Lisboa%2C%20Portugal&amp;destination=Sevilla%2C%20Spain&amp;travelmode=driving&amp;waypoints=Badajoz%2C%20Spain" target="_blank" rel="noopener">🚌 리스본 → 바다호스 → 세비야</a><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral%20de%20Sevilla&amp;destination=Plaza%20de%20Espa%C3%B1a%2C%20Sevilla&amp;travelmode=walking&amp;waypoints=Real%20Alc%C3%A1zar%20de%20Sevilla" target="_blank" rel="noopener">🚶 세비야: 대성당 → 알카사르 → 스페인 광장</a></div></div>
+    
+    <div class="sub">사진</div><div class="gal"><figure><img src="img/111.jpg" alt="세비야 알카사르" width="400" height="267" loading="lazy"><figcaption>세비야 알카사르</figcaption></figure><figure><img src="img/114.jpg" alt="알카사르 내부" width="400" height="300" loading="lazy"><figcaption>알카사르 내부</figcaption></figure><figure><img src="img/119.jpg" alt="세비야 대성당과 히랄다 탑" width="400" height="298" loading="lazy"><figcaption>세비야 대성당과 히랄다 탑</figcaption></figure><figure><img src="img/115.jpg" alt="스페인 광장" width="400" height="266" loading="lazy"><figcaption>스페인 광장</figcaption></figure><figure><img src="img/108.jpg" alt="스페인 광장 회랑" width="400" height="300" loading="lazy"><figcaption>스페인 광장 회랑</figcaption></figure><figure><img src="img/122.jpg" alt="플라멩코 공연" width="400" height="267" loading="lazy"><figcaption>플라멩코 공연</figcaption></figure><figure><img src="img/21.jpg" alt="세비야 대성당과 히랄다 탑" width="800" height="450" loading="lazy"><figcaption>세비야 대성당과 히랄다 탑</figcaption></figure><figure><img src="img/23.jpg" alt="대성당 안의 콜럼버스 묘" width="800" height="450" loading="lazy"><figcaption>대성당 안의 콜럼버스 묘</figcaption></figure><figure><img src="img/113.jpg" alt="알카사르 안뜰과 수로" width="400" height="533" loading="lazy"><figcaption>알카사르 안뜰과 수로</figcaption></figure><figure><img src="img/116.jpg" alt="스페인 광장의 지방 타일 알코브" width="400" height="265" loading="lazy"><figcaption>스페인 광장의 지방 타일 알코브</figcaption></figure><figure><img src="img/118.jpg" alt="스페인 광장과 마차" width="400" height="300" loading="lazy"><figcaption>스페인 광장과 마차</figcaption></figure></div><div class="sub">일정표 방문지</div>
+    <ul class="l">
+      <li>세비야 알카사르(내부), 스페인 광장, 세비야 대성당(내부), 히랄다 탑(외관)</li>
+      <li>플라멩코 공연: 음료, 왕복 차량, 현지 투어매니저 서비스 포함. 현지 사정에 따라 그라나다에서 진행될 수 있습니다.</li>
+      <li>휴관이나 예약 마감이 있으면 내부 관람지가 다른 곳으로 대체될 수 있습니다.</li>
+    </ul>
+
+    <div class="sub">방문지 이야기</div>
+    <div class="sights">
+    <article class="sight"><h4>바다호스와 국경<span class="en">Badajoz</span></h4><p>스페인 서쪽 엑스트레마두라 지방의 도시로, 포르투갈 국경과 가깝습니다. 이날은 국경을 넘으며 점심 휴식을 합니다.</p><p class="tip"><b>팁</b>쉥겐 지역이라 국경 검문은 없지만 시계는 1시간 앞당겨야 합니다. 집합 시간은 스페인 시간 기준인지 꼭 확인하세요.</p><p class="hist"><b>역사</b>오래전부터 포르투갈과 스페인 사이 국경 요새 도시로 여러 차례 전투를 겪었습니다.</p></article>
+    <article class="sight"><h4>세비야 알카사르<span class="en">Real Alcázar de Sevilla</span></h4><p>아랍식 아치와 타일 장식, 정원이 어우러진 왕궁입니다. 지금도 스페인 왕실이 쓰는 궁으로 알려져 있고, 안뜰과 수로의 모습이 특히 유명합니다.</p><p class="tip"><b>팁</b>내부는 예약 입장이고 줄이 길어질 수 있습니다. 정원 바닥이 젖으면 미끄럽습니다. 12/25에는 휴관합니다.</p><p class="hist"><b>역사</b>10세기 무어인 요새 터에 지은 궁입니다. 1364년 페드로 1세가 그라나다 나스르 장인의 도움을 받아 무데하르 양식으로 지었다고 알려져 있습니다. 드라마 &#x27;왕좌의 게임&#x27;의 촬영지로도 알려져 있습니다.</p></article>
+    <article class="sight"><h4>스페인 광장<span class="en">Plaza de España</span></h4><p>반원형으로 펼쳐진 큰 건물과 수로, 타일 벤치가 어우러진 광장입니다. 마리아 루이사 공원 가장자리에 있습니다.</p><p class="tip"><b>팁</b>벤치마다 스페인 각 지방(주)을 그린 타일 알코브가 있습니다. 가이드에게 자기 지방을 물어 찾아보는 재미가 있습니다. 마차 투어가 많으니 가격은 사전에 확인하세요.</p><p class="hist"><b>역사</b>1929년 이베로아메리카 박람회를 위해 건축가 아니발 곤살레스가 설계했고, 1928년에 완성되었습니다. 알코브는 당시 스페인의 48개 주를 나타냅니다.</p></article>
+    <article class="sight"><h4>세비야 대성당<span class="en">Catedral de Sevilla</span></h4><p>고딕 성당 중 세계 최대급으로 꼽힙니다. 안에는 콜럼버스의 묘가 있고, 네 왕이 관을 짊어진 모습의 조각이 인상적입니다.</p><p class="tip"><b>팁</b>내부와 히랄다 탑까지 보면 2시간은 잡아야 합니다. 어깨와 무릎을 가린 복장이 필요하고 실내에서는 모자를 벗습니다. 일정에서 탑은 외관만 봅니다.</p><p class="hist"><b>역사</b>1401년 성당 참사회가 &#x27;후세 사람들이 미쳤다고 여길 만큼 큰 성당을 짓자&#x27;고 결정했다는 이야기가 전해집니다. 콜럼버스 유해는 세비야와 도미니카공화국이 서로 자기 쪽이라 주장해 온 것으로도 알려져 있습니다.</p></article>
+    <article class="sight"><h4>히랄다 탑<span class="en">La Giralda</span></h4><p>세비야 대성당 옆의 종탑으로 높이는 약 100m입니다. 아랫부분은 이슬람 사원의 첨탑, 윗부분은 르네상스 종탑이라 두 시대가 한 탑에 있습니다.</p><p class="tip"><b>팁</b>성당 정원(오렌지 안뜰)에서 올려다보면 아랫부분과 윗부분의 차이가 잘 보입니다.</p><p class="hist"><b>역사</b>12세기 후반 알모하드 왕조가 모스크 첨탑으로 세웠고, 16세기에 종루를 얹었습니다. 계단 대신 경사로로 만들어 말을 타고 올랐다는 이야기가 전해집니다.</p></article>
+    <article class="sight"><h4>플라멩코<span class="en">Flamenco</span></h4><p>노래(칸테), 춤(바일레), 기타(토케), 손뼉(팔마스)이 한 무대에서 어우러지는 안달루시아의 공연입니다. 일정에는 음료와 왕복 차량이 포함되고, 현지 사정에 따라 그라나다에서 열릴 수 있습니다.</p><p class="tip"><b>팁</b>공연장에서 사진·영상은 제한될 수 있으니 안내를 따르세요. 중간에 관객이 &#x27;올레!&#x27; 하고 외치는 건 감탄의 표현입니다.</p><p class="hist"><b>역사</b>안달루시아의 집시 공동체 문화에서 발전한 것으로 알려져 있고, 2010년 유네스코 무형문화유산으로 등재되었습니다.</p></article>
+    </div>
+
+    <div class="sub">이동</div>
+    <ul class="legs">
+      <li><span>리스본 → 바다호스(국경)</span><span class="t">약 2시간 30분 · 약 230km</span></li>
+      <li><span>바다호스 → 세비야</span><span class="t">약 2시간 45분 · 약 210km</span></li>
+    </ul>
+    <div class="note"><b>시차.</b> 포르투갈에서 스페인으로 넘어가면 시계를 1시간 앞당겨야 합니다. 스페인은 한국보다 8시간 늦습니다. 집합 시간은 반드시 스페인 시간 기준으로 확인하세요.</div>
+
+    <div class="sub">걷는 동선</div>
+    <ul class="l">
+      <li>대성당과 알카사르는 바로 붙어 있어 이동이 거의 필요 없습니다.</li>
+      <li>스페인 광장은 대성당에서 남쪽으로 약 1.5km, 마리아 루이사 공원을 가로질러 도보 20분 안팎입니다.</li>
+      <li>대성당은 내부, 히랄다 탑, 교회까지 돌면 최소 2시간이 걸리고, 어깨와 무릎을 가린 복장이 필요하며 실내에서는 모자를 벗어야 합니다.</li>
+    </ul>
+
+    <div class="sub">먹을 곳 · 대표 메뉴와 가격</div>
+    <p class="small" style="margin:0 0 8px">이날은 한식 석식과 플라멩코 일정이 있어 자유 식사는 간식 정도입니다. 보데기타 로메로는 일·월 휴무로 알려져 있어 수요일인 12/23은 해당하지 않습니다. 가격은 최근 자료의 대략값이라 현장 메뉴판과 다를 수 있습니다.</p>
+    <div class="rests">
+    <article class="rest"><div class="rest-h"><h4>엘 린콘시요 (El Rinconcillo)</h4><span class="area">대성당 인근</span></div><p>1670년에 문을 연 세비야에서 가장 오래된 바로 알려져 있습니다. 시금치 병아리콩과 바깔라오 튀김이 대표 메뉴입니다.</p><ul class="menu"><li><span class="ico" aria-hidden="true">🥬</span><span class="nm"><b>시금치 병아리콩 (에스피나카스 콘 가르반소스)</b><small>대표 타파</small></span><span class="pr">가격 미확인</span></li><li><span class="ico" aria-hidden="true">🐟</span><span class="nm"><b>바깔라오 튀김 (파비아 데 바칼라오)</b></span><span class="pr">가격 미확인</span></li><li><span class="ico" aria-hidden="true">🍽️</span><span class="nm"><b>1인 예산</b><small>예약 사이트 표기 기준</small></span><span class="pr">약 30유로 이내</span></li></ul><div class="rest-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=El%20Rinconcillo%20Sevilla" target="_blank" rel="noopener">📍 지도에서 보기</a><a href="https://www.google.com/search?tbm=isch&amp;q=espinacas%20con%20garbanzos" target="_blank" rel="noopener">🖼 음식 사진 검색</a></div></article>
+    <article class="rest"><div class="rest-h"><h4>보데기타 로메로 (Bodeguita Romero)</h4><span class="area">대성당·투우장 근처</span></div><p>돼지고기 페이스트를 얹은 작은 샌드위치(프링가 몬타디토)로 유명합니다.</p><ul class="menu"><li><span class="ico" aria-hidden="true">🥪</span><span class="nm"><b>프링가 몬타디토</b><small>후기와 안내글 기준</small></span><span class="pr">약 3.5~4유로</span></li><li><span class="ico" aria-hidden="true">🍽️</span><span class="nm"><b>1인 예산</b></span><span class="pr">약 15~35유로</span></li></ul><div class="rest-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bodeguita%20Romero%20Calle%20Harinas%2010%20Sevilla" target="_blank" rel="noopener">📍 지도에서 보기</a><a href="https://www.google.com/search?tbm=isch&amp;q=montadito%20de%20pring%C3%A1" target="_blank" rel="noopener">🖼 음식 사진 검색</a></div></article>
+    <article class="rest"><div class="rest-h"><h4>에슬라바 (Eslava)</h4><span class="area">산 로렌소 지구</span></div><p>타파스로 유명하고 안달루시아 관광청은 가격이 매우 합리적이라고 소개합니다. 줄이 길 수 있습니다.</p><ul class="menu"><li><span class="ico" aria-hidden="true">🍳</span><span class="nm"><b>창작 타파스 (칠판 메뉴)</b><small>현장 메뉴에서 확인하세요</small></span><span class="pr">가격 미확인</span></li></ul><div class="rest-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Eslava%20Calle%20Eslava%203%20Sevilla" target="_blank" rel="noopener">📍 지도에서 보기</a><a href="https://www.google.com/search?tbm=isch&amp;q=Eslava%20Sevilla%20tapas" target="_blank" rel="noopener">🖼 음식 사진 검색</a></div></article>
+    </div>
+
+    <div class="sub">호텔</div>
+    <div class="hotel"><b>M.A. 세비야 콩그레소스</b> (Hotel M.A. Sevilla Congresos, 4성) · 후보 4곳 중 예정 호텔입니다. 컨벤션 지구에 있어 시내 중심과 거리가 있을 수 있으니 확정 후 지도에서 확인하세요.</div>
+
+    <div class="note"><b>운영일.</b> 세비야 알카사르는 12/25에 휴관합니다. 12/23은 정상 운영이 예상되지만 사전 예약이 마감되면 대체 관광지로 바뀝니다.</div>
+  </div>
+</section>
+
+<!-- DAY 4 -->
+<section class="block day" id="day4">
+  <div class="card">
+    <div class="day-head">
+      <div class="dnum"><small>DAY</small><strong>4</strong></div>
+      <div><h3>론다, 그라나다</h3><div class="date">12/24(목) · 크리스마스이브</div></div>
+    </div>
+    <div class="meta" style="margin:0 0 4px"><span class="chip">버스 약 4시간 30분</span><span class="chip">중식 라보 데 토로 · 석식 하몽 특식</span></div>
+
+    <div class="sub">이동 동선 지도</div>
+    <div class="maps"><div class="map"><svg viewBox="0 0 1000 564" role="img" aria-label="이동 경로 도식 지도" xmlns="http://www.w3.org/2000/svg"><polygon class="land" points="-451.9,-1367.5 -335.8,-1450.2 -261.9,-1455.7 -109.8,-1568.7 54.9,-1510.8 316.7,-1505.3 709.5,-1480.5 878.4,-1464.0 1093.8,-1441.9 1136.0,-1455.7 1216.3,-1353.7 1659.7,-1298.6 1870.9,-1215.9 2181.3,-1199.4 2212.9,-1166.3 2172.8,-1036.7 1974.3,-904.4 1775.8,-830.0 1701.9,-725.2 1596.3,-626.0 1518.2,-521.3 1444.3,-375.2 1459.1,-298.0 1560.4,-176.7 1410.5,-69.2 1368.3,32.8 1304.9,143.1 1178.2,189.9 1121.2,261.6 1049.4,377.4 992.4,347.0 768.6,371.9 578.6,377.4 481.4,438.0 382.2,537.2 329.4,575.8 183.7,429.7 44.3,245.1 -50.7,245.1 -156.3,300.2 -378.0,300.2 -361.1,38.3 -367.4,-113.3 -435.0,-91.2 -494.1,-190.5 -468.8,-347.6 -403.3,-416.5 -361.1,-568.1 -335.8,-705.9 -325.2,-843.8 -356.9,-995.4 -335.8,-1133.2 -399.1,-1293.1 -445.6,-1326.2"/><polyline class="route" points="248.1,193.0 420.8,371.0 751.9,251.4"/><circle class="dot" cx="248.1" cy="193.0" r="15"/><text class="num" x="248.1" y="194.0" font-size="18">1</text><text class="lbl" x="271.1" y="194.0" font-size="24" text-anchor="start" dominant-baseline="central">세비야</text><circle class="dot" cx="420.8" cy="371.0" r="15"/><text class="num" x="420.8" y="372.0" font-size="18">2</text><text class="lbl" x="443.8" y="372.0" font-size="24" text-anchor="start" dominant-baseline="central">론다</text><circle class="dot" cx="751.9" cy="251.4" r="15"/><text class="num" x="751.9" y="252.4" font-size="18">3</text><text class="lbl" x="774.9" y="252.4" font-size="24" text-anchor="start" dominant-baseline="central">그라나다</text></svg><div class="cap">버스 이동 도식입니다. 해안선과 위치는 개략이고 실제 도로와 다릅니다. 아래 버튼으로 구글지도에서 실제 경로를 보세요.</div></div><div class="mbtns"><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Sevilla%2C%20Spain&amp;destination=Granada%2C%20Spain&amp;travelmode=driving&amp;waypoints=Ronda%2C%20Spain" target="_blank" rel="noopener">🚌 세비야 → 론다 → 그라나다</a><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Plaza%20de%20Toros%20de%20Ronda&amp;destination=Puente%20Nuevo%2C%20Ronda&amp;travelmode=walking" target="_blank" rel="noopener">🚶 론다: 투우장 → 누에보 다리</a><a class="mbtn" href="https://www.google.com/maps/search/?api=1&amp;query=Alhambra%2C%20Granada" target="_blank" rel="noopener">📍 알함브라</a></div></div>
+    
+    <div class="sub">사진</div><div class="gal"><figure><img src="img/24.jpg" alt="론다 협곡" width="720" height="480" loading="lazy"><figcaption>론다 협곡</figcaption></figure><figure><img src="img/129.jpg" alt="누에보 다리" width="400" height="300" loading="lazy"><figcaption>누에보 다리</figcaption></figure><figure><img src="img/137.jpg" alt="론다 투우장" width="400" height="267" loading="lazy"><figcaption>론다 투우장</figcaption></figure><figure><img src="img/136.jpg" alt="론다 투우장 전경" width="400" height="300" loading="lazy"><figcaption>론다 투우장 전경</figcaption></figure><figure><img src="img/142.jpg" alt="그라나다 시내와 알함브라" width="400" height="267" loading="lazy"><figcaption>그라나다 시내와 알함브라</figcaption></figure><figure><img src="img/18.jpg" alt="알함브라 궁전" width="720" height="372" loading="lazy"><figcaption>알함브라 궁전</figcaption></figure><figure><img src="img/19.jpg" alt="헤네랄리페 정원" width="720" height="540" loading="lazy"><figcaption>헤네랄리페 정원</figcaption></figure><figure><img src="img/25.jpg" alt="론다 투우장(위에서 본 모습)" width="800" height="600" loading="lazy"><figcaption>론다 투우장(위에서 본 모습)</figcaption></figure><figure><img src="img/128.jpg" alt="론다 협곡 전망" width="400" height="266" loading="lazy"><figcaption>론다 협곡 전망</figcaption></figure><figure><img src="img/131.jpg" alt="누에보 다리와 절벽" width="400" height="267" loading="lazy"><figcaption>누에보 다리와 절벽</figcaption></figure><figure><img src="img/132.jpg" alt="협곡 아래에서 본 다리" width="400" height="300" loading="lazy"><figcaption>협곡 아래에서 본 다리</figcaption></figure><figure><img src="img/135.jpg" alt="투우장 앞 황소상" width="400" height="189" loading="lazy"><figcaption>투우장 앞 황소상</figcaption></figure></div><div class="sub">음식</div><div class="gal"><figure><img src="img/139.jpg" alt="라보 데 토로(소꼬리 스튜)" width="400" height="306" loading="lazy"><figcaption>라보 데 토로(소꼬리 스튜)</figcaption></figure><figure><img src="img/140.jpg" alt="상그리아" width="400" height="267" loading="lazy"><figcaption>상그리아</figcaption></figure></div><div class="sub">일정표 방문지</div>
+    <ul class="l">
+      <li>론다: 누에보 다리, 투우장(내부)</li>
+      <li>그라나다 알함브라: 헤네랄리페 정원, 카를로스 5세 궁전(내부), 알카사바, 알바이신 지구 조망</li>
+      <li><b>나자리에 궁(Nasrid Palaces)은 입장하지 않습니다.</b> 헤네랄리페 정원 수배가 어려우면 왕실 예배당으로 대체됩니다.</li>
+    </ul>
+
+    <div class="sub">방문지 이야기</div>
+    <div class="sights">
+    <article class="sight"><h4>론다 누에보 다리<span class="en">Puente Nuevo</span></h4><p>깊은 협곡 위에 놓인 석조 다리입니다. 협곡 양쪽으로 도시가 나뉘어 있고, 다리 옆 전망대에서 협곡 전체를 볼 수 있습니다.</p><p class="tip"><b>팁</b>다리에서 보는 풍경도 좋지만, 협곡 아래쪽 정원길로 내려가야 다리 전체가 보입니다. 시간이 짧으면 다리 옆 전망대만 보세요.</p><p class="hist"><b>역사</b>먼저 지은 다리가 무너져 사고가 난 뒤 다시 지어 1793년에 완성했습니다. 헤밍웨이와 오슨 웰스가 사랑한 도시로 알려져 있습니다.</p></article>
+    <article class="sight"><h4>론다 투우장<span class="en">Plaza de Toros de Ronda</span></h4><p>스페인에서 가장 오래된 투우장 중 하나로, 하얀 아치 회랑이 아름답습니다. 일정에는 내부 관람이 포함되어 있습니다.</p><p class="tip"><b>팁</b>투우에 대한 시각은 사람마다 다릅니다. 불편하면 건물과 박물관 전시 위주로 보세요. 실제 투우는 보통 가을 축제 때 열립니다.</p><p class="hist"><b>역사</b>1785년에 완공되었습니다. 걸어서 맞서는 현대 투우 방식이 론다의 로메로 가문에서 자리 잡았다고 알려져 있습니다.</p></article>
+    <article class="sight"><h4>알함브라<span class="en">Alhambra</span></h4><p>그라나다 언덕 위에 있는 궁전·요새 단지입니다. 이름은 아랍어로 &#x27;붉은 성&#x27;이라는 뜻으로, 성벽 색에서 왔다고 알려져 있습니다. 이번 일정은 나자리에 궁 내부를 보지 않습니다.</p><p class="tip"><b>팁</b>넓고 오르막이 많으니 편한 신발이 필수입니다. 12/25에는 휴관합니다. 겨울 운영시간은 보통 08:30~18:00이고 마지막 입장은 폐장 1시간 전입니다.</p><p class="hist"><b>역사</b>나스르 왕조가 13~15세기에 키운 왕궁 도시입니다. 1492년 1월 2일 마지막 왕 보압딜이 가톨릭 부부 왕에게 도시를 넘기며 이베리아 반도의 레콩키스타가 끝났습니다. 워싱턴 어빙의 『알함브라 이야기』가 이곳을 세계에 알린 것으로도 알려져 있습니다.</p></article>
+    <article class="sight"><h4>헤네랄리페 정원<span class="en">Generalife</span></h4><p>나스르 왕들의 여름 별궁과 정원입니다. 길쭉한 연못 둘레에 분수와 꽃밭이 이어지는 &#x27;아세키아 안뜰&#x27;이 대표적입니다.</p><p class="tip"><b>팁</b>12월은 꽃이 거의 없지만 물소리와 구조 자체가 볼거리입니다. 수배가 어려우면 왕실 예배당으로 바뀔 수 있습니다.</p><p class="hist"><b>역사</b>이름은 아랍어에서 왔고 &#x27;건축가(또는 감독관)의 정원&#x27;으로 풀이됩니다. 14세기 초 왕궁 옆 언덕에 만든 휴양지입니다.</p></article>
+    <article class="sight"><h4>카를로스 5세 궁전<span class="en">Palacio de Carlos V</span></h4><p>네모난 건물 안에 둥근 안뜰이 있는 르네상스 궁전입니다. 알함브라 안의 이슬람 건축과 대비를 이룹니다.</p><p class="tip"><b>팁</b>안뜰이 큰 원형이라 소리가 잘 울립니다. 가운데 서서 위를 올려다보세요.</p><p class="hist"><b>역사</b>1527년 신성로마제국 황제 카를 5세가 짓기 시작했습니다. 자금 문제와 반란 등으로 오랫동안 미완성 상태로 남았던 것으로 알려져 있습니다.</p></article>
+    <article class="sight"><h4>알카사바<span class="en">Alcazaba</span></h4><p>알함브라에서 가장 오래된 요새 구역입니다. 성탑에 오르면 그라나다 시내와 알바이신 지구가 내려다보입니다.</p><p class="tip"><b>팁</b>일부 안내에 12/24 휴장 표기가 있어 입장이 확정되지 않았습니다. 가이드에게 대체 장소를 확인하세요.</p><p class="hist"><b>역사</b>1492년 1월 2일 벨라 탑에 가톨릭 군주의 깃발이 걸렸다고 전해지고, 지금도 매년 이날 종을 울리는 행사가 열린다고 알려져 있습니다.</p></article>
+    <article class="sight"><h4>알바이신 지구<span class="en">Albaicín</span></h4><p>알함브라 맞은편 언덕의 옛 무어인 마을입니다. 좁은 골목과 흰 벽 집이 이어지고, 산 니콜라스 전망대에서 알함브라가 정면으로 보입니다.</p><p class="tip"><b>팁</b>오르막 골목이 길어서 직접 걸으면 시간이 꽤 걸립니다. 해 질 녘에는 알함브라가 붉게 물듭니다.</p><p class="hist"><b>역사</b>알함브라와 함께 1994년 유네스코 세계유산 범위에 포함되었습니다.</p></article>
+    <article class="sight"><h4>오늘의 음식 이야기<span class="en">라보 데 토로 · 하몽</span></h4><p>라보 데 토로는 소꼬리를 푹 삶은 스튜입니다. 저녁 특식은 이베리코 하몽으로, 도토리를 먹인 흑돼지 뒷다리를 오래 숙성한 햄입니다.</p><p class="tip"><b>팁</b>하몽은 아주 얇게 썰어 손으로 집어 먹는 것이 현지 방식입니다. 처음엔 짜게 느껴질 수 있으니 빵과 함께 드세요.</p><p class="hist"><b>역사</b>라보 데 토로는 코르도바 투우 문화와 관련해 생겼다고 알려져 있습니다.</p></article>
+    </div>
+
+    <div class="sub">이동</div>
+    <ul class="legs">
+      <li><span>세비야 → 론다</span><span class="t">약 2시간 · 약 130km</span></li>
+      <li><span>론다 → 그라나다</span><span class="t">약 2시간 30분 · 약 150km</span></li>
+    </ul>
+
+    <div class="sub">걷는 동선</div>
+    <ul class="l">
+      <li>론다에서는 투우장에서 누에보 다리까지 도보 5분 안팎입니다. 다리 옆 전망대에서 협곡을 보세요.</li>
+      <li>알함브라는 안쪽이 크고 오르막이 많습니다. 겨울 운영은 08:30~18:00이고 마지막 입장은 폐장 1시간 전입니다. 그라나다 도착이 늦으면 관람 시간이 짧아질 수 있습니다.</li>
+    </ul>
+
+    <div class="sub">선택관광</div>
+    <ul class="l"><li>그라나다 연장 투어 45유로, 약 1시간 20분. 알바이신 지구, 산 니콜라스 전망대, 타파스와 음료 1잔 포함. 안 하면 호텔로 이동해 개별 휴식합니다.</li></ul>
+    <p class="small" style="margin:6px 0 0">직접 간다면 플라사 누에바에서 알바이신 언덕을 올라 산 니콜라스 전망대까지 오르막 약 25~30분 정도로 보세요(추정).</p>
+
+    <div class="sub">먹을 곳 · 대표 메뉴와 가격</div>
+    <p class="small" style="margin:0 0 8px">그라나다는 음료를 시키면 타파스를 내주는 전통이 있습니다. 크리스마스이브 밤에는 일찍 닫는 가게가 많으니 영업 시간을 확인하세요. 가격은 최근 자료의 대략값이라 현장 메뉴판과 다를 수 있습니다.</p>
+    <div class="rests">
+    <article class="rest"><div class="rest-h"><h4>보데가스 카스타녜다 (Bodegas Castañeda)</h4><span class="area">알바이신 입구 쪽</span></div><p>술통과 하몽이 걸린 오래된 선술집입니다. 크로켓과 하몽, 타파스가 대표 메뉴입니다.</p><ul class="menu"><li><span class="ico" aria-hidden="true">🧆</span><span class="nm"><b>크로켓·하몽·타파스 모둠</b><small>안내글마다 15유로, 20유로로 차이가 있습니다</small></span><span class="pr">1인 약 15~20유로</span></li></ul><div class="rest-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bodegas%20Casta%C3%B1eda%20Granada" target="_blank" rel="noopener">📍 지도에서 보기</a><a href="https://www.google.com/search?tbm=isch&amp;q=tapas%20Granada%20Bodegas%20Casta%C3%B1eda" target="_blank" rel="noopener">🖼 음식 사진 검색</a></div></article>
+    <article class="rest"><div class="rest-h"><h4>로스 디아만테스 (Los Diamantes)</h4><span class="area">플라사 누에바·나바스 거리</span></div><p>1942년부터 생선튀김으로 유명한 집입니다. 플라사 누에바 지점이 예약 없이 가기 편합니다.</p><ul class="menu"><li><span class="ico" aria-hidden="true">🍤</span><span class="nm"><b>생선튀김 모둠 (프리투라)</b><small>후기에서 가격이 올랐다는 글이 있어 메뉴판 확인이 필요합니다</small></span><span class="pr">가격 미확인</span></li></ul><div class="rest-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Los%20Diamantes%20Plaza%20Nueva%20Granada" target="_blank" rel="noopener">📍 지도에서 보기</a><a href="https://www.google.com/search?tbm=isch&amp;q=fritura%20de%20pescado%20Granada" target="_blank" rel="noopener">🖼 음식 사진 검색</a></div></article>
+    </div>
+
+    <div class="sub">호텔</div>
+    <div class="hotel"><b>그란 호텔 루나 데 그라나다</b> (Gran Hotel Luna de Granada, 4성) · 시내 중심가에 있는 예정 호텔로, 대성당과 비브람블라 쪽까지 걸어서 갈 수 있는 거리로 알려져 있습니다.</div>
+
+    <div class="note warn"><b>운영일 확인.</b> 알함브라는 12/25에 휴관하고, 일부 안내에는 알카사바가 12/24에도 닫는다고 되어 있습니다. 일정표에는 12/24에 알카사바가 들어 있으므로 현지 가이드에게 입장 여부와 대체 장소를 물어보세요. 그라나다의 밤 기온은 0~5도까지 내려갑니다.</div>
+  </div>
+</section>
+
+<!-- DAY 5 -->
+<section class="block day" id="day5">
+  <div class="card">
+    <div class="day-head">
+      <div class="dnum"><small>DAY</small><strong>5</strong></div>
+      <div><h3>콘수에그라, 톨레도, 마드리드</h3><div class="date">12/25(금) · 크리스마스 당일</div></div>
+    </div>
+    <div class="meta" style="margin:0 0 4px"><span class="chip warn">버스 약 5시간 30분</span><span class="chip">중식 현지식 · 석식 뽈뽀</span></div>
+
+    <div class="sub">이동 동선 지도</div>
+    <div class="maps"><div class="map"><svg viewBox="0 0 1000 667" role="img" aria-label="이동 경로 도식 지도" xmlns="http://www.w3.org/2000/svg"><polygon class="land" points="-54.4,-227.6 1.2,-267.2 36.5,-269.8 109.3,-323.9 188.1,-296.2 313.4,-293.6 501.3,-281.7 582.1,-273.8 685.2,-263.2 705.4,-269.8 743.8,-221.0 956.0,-194.7 1057.0,-155.1 1205.6,-147.2 1220.7,-131.3 1201.5,-69.4 1106.5,-6.0 1011.6,29.6 976.2,79.7 925.7,127.2 888.3,177.3 852.9,247.2 860.0,284.1 908.5,342.2 836.8,393.6 816.6,442.4 786.2,495.2 725.6,517.6 698.3,551.9 664.0,607.3 636.7,592.8 529.6,604.6 438.7,607.3 392.2,636.3 344.7,683.8 319.4,702.3 249.7,632.3 183.0,544.0 137.6,544.0 87.0,570.4 -19.0,570.4 -11.0,445.1 -14.0,372.5 -46.3,383.1 -74.6,335.6 -62.5,260.4 -31.2,227.4 -11.0,154.9 1.2,88.9 6.2,23.0 -8.9,-49.6 1.2,-115.5 -29.1,-192.0 -51.4,-207.8"/><polyline class="route" points="521.6,547.0 521.0,246.0 478.4,192.7 511.0,119.7"/><circle class="dot" cx="521.6" cy="547.0" r="15"/><text class="num" x="521.6" y="548.0" font-size="18">1</text><text class="lbl" x="544.6" y="548.0" font-size="24" text-anchor="start" dominant-baseline="central">그라나다</text><circle class="dot" cx="521.0" cy="246.0" r="15"/><text class="num" x="521.0" y="247.0" font-size="18">2</text><text class="lbl" x="544.0" y="247.0" font-size="24" text-anchor="start" dominant-baseline="central">콘수에그라</text><circle class="dot" cx="478.4" cy="192.7" r="15"/><text class="num" x="478.4" y="193.7" font-size="18">3</text><text class="lbl" x="501.4" y="193.7" font-size="24" text-anchor="start" dominant-baseline="central">톨레도</text><circle class="dot" cx="511.0" cy="119.7" r="15"/><text class="num" x="511.0" y="120.7" font-size="18">4</text><text class="lbl" x="534.0" y="120.7" font-size="24" text-anchor="start" dominant-baseline="central">마드리드</text></svg><div class="cap">버스 이동 도식입니다. 해안선과 위치는 개략이고 실제 도로와 다릅니다. 아래 버튼으로 구글지도에서 실제 경로를 보세요.</div></div><div class="mbtns"><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Granada%2C%20Spain&amp;destination=Madrid%2C%20Spain&amp;travelmode=driving&amp;waypoints=Consuegra%2C%20Spain%7CToledo%2C%20Spain" target="_blank" rel="noopener">🚌 그라나다 → 콘수에그라 → 톨레도 → 마드리드</a><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Plaza%20de%20Zocodover%2C%20Toledo&amp;destination=Catedral%20de%20Toledo&amp;travelmode=walking" target="_blank" rel="noopener">🚶 톨레도: 소코도베르 광장 → 대성당</a></div></div>
+    
+    <div class="sub">일정표 방문지</div>
+    <ul class="l">
+      <li>콘수에그라 풍차 마을(돈키호테)</li>
+      <li>톨레도 대성당·산토 토메 교회는 외관만. 일정표에 크리스마스 당일은 관광객을 받지 않는다고 적혀 있습니다.</li>
+      <li>톨레도 파라도르에서 티타임</li>
+    </ul>
+
+    <div class="sub">방문지 이야기</div>
+    <div class="sights">
+    <article class="sight"><h4>콘수에그라 풍차 마을<span class="en">Consuegra</span></h4><p>라만차 평원 능선에 하얀 풍차가 줄지어 서 있는 마을입니다. 언덕 위에는 옛 성도 함께 있습니다.</p><p class="tip"><b>팁</b>능선이라 바람이 세고 춥습니다. 모자와 장갑이 있으면 좋습니다. 사진은 풍차와 성이 같이 나오는 각도를 찾아보세요.</p><p class="hist"><b>역사</b>세르반테스의 소설 『돈키호테』에서 주인공이 풍차를 거인으로 착각해 달려드는 장면의 무대가 이 지방입니다. 이 일대는 사프란 산지로도 알려져 있습니다.</p></article>
+    <article class="sight"><h4>톨레도<span class="en">Toledo</span></h4><p>타호강이 휘감은 언덕 위 중세 도시로, 도시 전체가 유네스코 세계유산입니다. 좁은 골목이 미로처럼 이어집니다.</p><p class="tip"><b>팁</b>오르막과 돌바닥이 많아 편한 신발이 필요합니다. 마사판(아몬드 과자)이 대표 선물이지만 12/25에는 문 닫은 가게가 많습니다.</p><p class="hist"><b>역사</b>한때 기독교·이슬람·유대 문화가 공존했다고 알려진 도시입니다. 1561년 펠리페 2세가 수도를 마드리드로 옮기기 전까지 스페인 정치의 중심이었습니다.</p></article>
+    <article class="sight"><h4>톨레도 대성당<span class="en">Catedral de Toledo</span></h4><p>스페인 가톨릭의 중심 성당으로 불리는 대형 고딕 성당입니다. 일정표에는 크리스마스 당일은 관광객을 받지 않아 외관만 본다고 되어 있습니다.</p><p class="tip"><b>팁</b>외관만 보니 정면 광장과 주변 골목에서 전체 모습을 담아 두세요.</p><p class="hist"><b>역사</b>1226년에 짓기 시작해 1493년 무렵 마무리되었습니다. 프랑스 고딕의 영향을 받았다고 알려져 있습니다.</p></article>
+    <article class="sight"><h4>산토 토메 교회<span class="en">Iglesia de Santo Tomé</span></h4><p>엘 그레코의 대표작 『오르가스 백작의 매장』이 있는 작은 교회로 유명합니다. 이번에는 외관만 봅니다.</p><p class="tip"><b>팁</b>이번 일정은 외관만 보니, 내부 작품은 나중에 다시 올 때의 즐길 거리로 남겨 두세요.</p><p class="hist"><b>역사</b>엘 그레코는 그리스 크레타 출신으로 1577년경 톨레도에 정착해 평생 작품 활동을 이어갔다고 알려져 있습니다.</p></article>
+    <article class="sight"><h4>톨레도 파라도르 (티타임)<span class="en">Parador de Toledo</span></h4><p>국가가 운영하는 역사 건물 호텔 체인 &#x27;파라도르&#x27; 중 하나로, 테라스에서 도시 전체를 내려다볼 수 있다고 알려져 있습니다.</p><p class="tip"><b>팁</b>티타임 시간이 짧을 수 있으니 도착하자마자 테라스 사진을 먼저 찍어 두세요.</p><p class="hist"><b>역사</b>스페인의 파라도르 제도는 20세기 초 왕실의 지원으로 옛 성과 수도원을 숙박 시설로 활용하며 시작되었습니다.</p></article>
+    <article class="sight"><h4>소코도베르 광장<span class="en">Plaza de Zocodover</span></h4><p>톨레도 구시가의 중심 광장입니다. 시내 이동의 기준점으로 삼기 좋습니다.</p><p class="tip"><b>팁</b>길을 잃으면 이 광장 이름을 기준으로 방향을 잡으세요.</p><p class="hist"><b>역사</b>이름은 아랍어에서 왔고 &#x27;가축 시장&#x27;을 뜻한다고 알려져 있습니다.</p></article>
+    </div>
+
+    <div class="sub">이동</div>
+    <ul class="legs">
+      <li><span>그라나다 → 콘수에그라</span><span class="t">약 3시간 30분 · 약 330km</span></li>
+      <li><span>콘수에그라 → 톨레도</span><span class="t">약 1시간 · 약 70km</span></li>
+      <li><span>톨레도 → 마드리드</span><span class="t">약 1시간 · 약 70km</span></li>
+    </ul>
+
+    <div class="sub">걷는 동선</div>
+    <ul class="l">
+      <li>톨레도는 언덕과 좁은 골목의 구시가입니다. 소코도베르 광장을 중심으로 대성당까지 도보 10분 안팎으로 잡으세요(추정).</li>
+      <li>파라도르 테라스는 톨레도 전체를 내려다보는 전망으로 유명합니다. 티타임에 사진을 먼저 찍어 두세요.</li>
+    </ul>
+
+    <div class="sub">먹을 곳</div>
+    <ul class="food">
+      <li><b>톨레도 마사판(마지팬)</b> 톨레도의 대표 선물입니다. 가게가 크리스마스 당일에 쉴 수 있으니 이날 사려면 영업 여부부터 확인하세요.</li>
+      <li><b>마드리드 크리스마스</b> 도시가 12/24 밤부터 12/26까지 거의 정지한다고 알려져 있습니다. 저녁은 일정에 포함이라 별도 식당을 찾을 필요가 없습니다.</li>
+    </ul>
+    <p class="small" style="margin:6px 0 0">마요르 광장 크리스마스 마켓은 보통 11월 말부터 12월 31일까지 열립니다(2025년 기준, 올해 확정 아님). 현지 안내에 따르면 일부 시장은 12/25에 특별 시간표로 영업합니다.</p>
+
+    <div class="sub">호텔</div>
+    <div class="hotel"><b>유로스타스 마드리드 콩그레스</b> (Eurostars Madrid Congress, 4성) · 예정 호텔입니다. 솔 광장 같은 중심가와 거리가 있을 수 있으니 확정 후 위치를 확인하세요.</div>
+
+    <div class="note"><b>팁.</b> 이날은 이동이 가장 긴 하루입니다. 간식과 물, 멀미약을 준비하고, 마드리드에 도착한 뒤에는 쉬는 쪽을 권합니다.</div>
+  </div>
+</section>
+
+<!-- DAY 6 -->
+<section class="block day" id="day6">
+  <div class="card">
+    <div class="day-head">
+      <div class="dnum"><small>DAY</small><strong>6</strong></div>
+      <div><h3>마드리드, 사라고사</h3><div class="date">12/26(토)</div></div>
+    </div>
+    <div class="meta" style="margin:0 0 4px"><span class="chip">버스 약 4시간</span><span class="chip">중식 루프탑 · 석식 크레마 카탈라냐</span></div>
+
+    <div class="sub">이동 동선 지도</div>
+    <div class="maps"><div class="map"><svg viewBox="0 0 1000 665" role="img" aria-label="이동 경로 도식 지도" xmlns="http://www.w3.org/2000/svg"><polygon class="land" points="-856.0,-177.2 -749.5,-253.0 -681.8,-258.1 -542.4,-361.7 -391.3,-308.6 -151.2,-303.6 208.9,-280.8 363.8,-265.6 561.3,-245.4 600.0,-258.1 673.6,-164.5 1080.2,-114.0 1273.8,-38.2 1558.4,-23.0 1587.5,7.3 1550.7,126.1 1368.7,247.4 1186.7,315.7 1118.9,411.7 1022.1,502.7 950.5,598.8 882.7,732.7 896.2,803.5 989.2,914.7 851.7,1013.3 813.0,1106.8 754.9,1207.9 638.7,1250.9 586.5,1316.6 520.6,1422.8 468.3,1394.9 263.1,1417.7 88.8,1422.8 -0.2,1478.4 -91.2,1569.3 -139.6,1604.7 -273.2,1470.8 -401.0,1301.4 -488.1,1301.4 -585.0,1352.0 -788.3,1352.0 -772.8,1111.9 -778.6,972.9 -840.5,993.1 -894.7,902.1 -871.5,758.0 -811.5,694.8 -772.8,555.8 -749.5,429.4 -739.9,303.1 -768.9,164.0 -749.5,37.7 -807.6,-108.9 -850.2,-139.3"/><polyline class="route" points="227.5,488.3 772.5,176.9"/><circle class="dot" cx="227.5" cy="488.3" r="15"/><text class="num" x="227.5" y="489.3" font-size="18">1</text><text class="lbl" x="250.5" y="489.3" font-size="24" text-anchor="start" dominant-baseline="central">마드리드</text><circle class="dot" cx="772.5" cy="176.9" r="15"/><text class="num" x="772.5" y="177.9" font-size="18">2</text><text class="lbl" x="749.5" y="177.9" font-size="24" text-anchor="end" dominant-baseline="central">사라고사</text></svg><div class="cap">버스 이동 도식입니다. 해안선과 위치는 개략이고 실제 도로와 다릅니다. 아래 버튼으로 구글지도에서 실제 경로를 보세요.</div></div><div class="mbtns"><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Madrid%2C%20Spain&amp;destination=Zaragoza%2C%20Spain&amp;travelmode=driving" target="_blank" rel="noopener">🚌 마드리드 → 사라고사</a><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museo%20del%20Prado%2C%20Madrid&amp;destination=Palacio%20Real%20de%20Madrid&amp;travelmode=walking&amp;waypoints=Puerta%20del%20Sol%2C%20Madrid%7CPlaza%20Mayor%2C%20Madrid" target="_blank" rel="noopener">🚶 마드리드: 프라도 → 솔 광장 → 마요르 광장 → 왕궁</a><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Bas%C3%ADlica%20del%20Pilar%2C%20Zaragoza&amp;destination=El%20Tubo%2C%20Zaragoza&amp;travelmode=walking" target="_blank" rel="noopener">🚶 사라고사: 필라르 광장 → 엘 투보</a></div></div>
+    
+    <div class="sub">사진</div><div class="gal"><figure><img src="img/26.jpg" alt="마요르 광장" width="720" height="480" loading="lazy"><figcaption>마요르 광장</figcaption></figure><figure><img src="img/28.jpg" alt="마드리드 왕궁" width="720" height="405" loading="lazy"><figcaption>마드리드 왕궁</figcaption></figure></div><div class="sub">일정표 방문지</div>
+    <ul class="l">
+      <li>프라도 미술관(내부). 예약이 일찍 마감되면 레이나 소피아 등으로 대체됩니다.</li>
+      <li>마요르 광장, 마드리드 왕궁(외관), 추로스</li>
+      <li>중식은 루프탑 레스토랑(엘라 스카이 바). 식당 사정에 따라 다른 도시에서 진행될 수 있습니다.</li>
+      <li>사라고사: 필라르 대성당, 필라르 광장</li>
+    </ul>
+
+    <div class="sub">방문지 이야기</div>
+    <div class="sights">
+    <article class="sight"><h4>프라도 미술관<span class="en">Museo del Prado</span></h4><p>스페인 왕실 수집품을 바탕으로 한 세계적 미술관입니다. 벨라스케스의 『시녀들』, 고야의 작품, 엘 그레코, 보스의 『쾌락의 정원』이 대표작으로 알려져 있습니다.</p><p class="tip"><b>팁</b>내부 사진 촬영은 금지입니다. 큰 가방은 보관소에 맡겨야 할 수 있습니다. 예약이 마감되면 레이나 소피아 등으로 바뀔 수 있습니다.</p><p class="hist"><b>역사</b>1819년에 문을 열었습니다. 『시녀들』에는 화가 벨라스케스 자신이 그림 속에 등장하고, 뒤쪽 거울에는 왕 부부가 비칩니다.</p></article>
+    <article class="sight"><h4>마요르 광장<span class="en">Plaza Mayor</span></h4><p>붉은 건물이 사방을 둘러싼 직사각형 광장으로, 중앙에 펠리페 3세 기마상이 있습니다.</p><p class="tip"><b>팁</b>광장 안 카페는 가격이 높은 편입니다. 커피 한 잔 정도로 분위기만 즐기고, 식사는 일정 식당에서 하세요.</p><p class="hist"><b>역사</b>현재 모습은 1619년 펠리페 3세 때 만들어졌습니다. 과거에는 시장, 축제, 투우, 종교 재판 행사가 열렸고 큰 화재도 여러 번 겪었습니다.</p></article>
+    <article class="sight"><h4>마드리드 왕궁<span class="en">Palacio Real</span></h4><p>유럽에서 큰 왕궁 중 하나로 꼽히며, 방이 3,000개가 넘는다고 알려져 있습니다. 지금도 공식 행사에 쓰이고, 일정에서는 외관을 봅니다.</p><p class="tip"><b>팁</b>바로 옆 알무데나 대성당과 함께 보면 효율적입니다. 왕궁 앞 광장은 바람이 셉니다.</p><p class="hist"><b>역사</b>1734년 크리스마스이브 화재로 옛 알카사르가 불탄 자리에 새로 지었습니다. 맞은편 알무데나 대성당은 짓는 데 100년 넘게 걸려 1993년에 봉헌되었다고 알려져 있습니다.</p></article>
+    <article class="sight"><h4>추로스와 핫초콜릿<span class="en">Chocolatería San Ginés</span></h4><p>튀긴 반죽을 걸쭉한 핫초콜릿에 찍어 먹는 마드리드의 간식입니다. 마요르 광장 근처의 산 히네스 가게가 대표적입니다.</p><p class="tip"><b>팁</b>한 잔을 나눠 마셔도 충분히 달고 진합니다. 줄이 길면 가까운 다른 가게도 괜찮습니다.</p><p class="hist"><b>역사</b>산 히네스는 1894년에 문을 열었다고 알려져 있습니다. 추로스의 이름은 뿔이 휘어진 추라 양에서 왔다는 양치기 설이 전해집니다.</p></article>
+    <article class="sight"><h4>사라고사 필라르 대성당<span class="en">Basílica del Pilar</span></h4><p>에브로강 가에 서 있는 바로크 대성당입니다. 타일을 입힌 여러 돔이 강 건너에서 특히 아름답습니다.</p><p class="tip"><b>팁</b>성모가 기둥에 나타났다는 전설의 &#x27;기둥&#x27;을 순례객들이 입을 맞추는 모습이 볼거리입니다. 성당 안에는 내전 때 터지지 않은 폭탄이 전시되어 있다고 알려져 있습니다. 실내에서는 복장과 조용한 태도가 필요합니다.</p><p class="hist"><b>역사</b>전설은 서기 40년경 사도 야고보에게 성모가 기둥 위에 나타났다는 이야기입니다. 1936년 8월 3일 공습으로 폭탄이 떨어졌지만 터지지 않았고, 그중 두 개가 성당 안에 전시된 것으로 알려져 있습니다.</p></article>
+    <article class="sight"><h4>사라고사 도시 이야기<span class="en">Zaragoza</span></h4><p>로마 시대 도시를 뿌리로 둔 아라곤 지방의 중심 도시입니다. 필라르 광장 주변이 가장 볼 만하고, 저녁에는 타파스 골목이 활기를 띱니다.</p><p class="tip"><b>팁</b>겨울 북서풍이 세고 춥습니다. 목도리와 장갑을 챙기세요.</p><p class="hist"><b>역사</b>도시 이름은 로마 황제 아우구스투스의 이름을 딴 &#x27;카이사라우구스타&#x27;에서 왔고, 이것이 변해 사라고사(Zaragoza)가 되었다고 알려져 있습니다.</p></article>
+    </div>
+
+    <div class="sub">이동</div>
+    <ul class="legs">
+      <li><span>마드리드 → 사라고사</span><span class="t">약 4시간 · 약 320km</span></li>
+    </ul>
+
+    <div class="sub">걷는 동선 (마드리드)</div>
+    <ul class="l">
+      <li>프라도 미술관 → 솔 광장은 약 1.5km(도보 20분), 솔 광장 → 마요르 광장은 도보 5분, 마요르 광장 → 왕궁은 도보 10분 안팎입니다(추정).</li>
+      <li>추로스는 마요르 광장에서 도보 5분 거리의 초콜라테리아 산 히네스가 유명합니다. 줄이 길 수 있습니다.</li>
+    </ul>
+
+    <div class="sub">먹을 곳 · 대표 메뉴와 가격</div>
+    <p class="small" style="margin:0 0 8px">프라도 관람 뒤 마요르 광장 근처에서 간식을 드시고, 사라고사는 저녁이 포함이라 가볍게만 맛보세요. 12/26은 토요일이라 대부분 영업합니다. 가격은 최근 자료의 대략값이라 현장 메뉴판과 다를 수 있습니다.</p>
+    <div class="rests">
+    <article class="rest"><div class="rest-h"><h4>초콜라테리아 산 히네스 (Chocolatería San Ginés)</h4><span class="area">마드리드 · 마요르 광장 근처</span></div><p>1894년에 문을 연 추로스 가게입니다. 밤늦게까지 영업하는 것으로 알려져 있습니다.</p><ul class="menu"><li><span class="ico" aria-hidden="true">🍫</span><span class="nm"><b>추로스와 핫초콜릿</b><small>2026년 안내 기준. 한 잔을 나눠 마셔도 진합니다</small></span><span class="pr">약 4~5유로</span></li></ul><div class="rest-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Chocolater%C3%ADa%20San%20Gin%C3%A9s%20Madrid" target="_blank" rel="noopener">📍 지도에서 보기</a><a href="https://www.google.com/search?tbm=isch&amp;q=churros%20con%20chocolate%20San%20Gin%C3%A9s" target="_blank" rel="noopener">🖼 음식 사진 검색</a></div></article>
+    <article class="rest"><div class="rest-h"><h4>엘 투보 (El Tubo)</h4><span class="area">사라고사 · 필라르 광장 바로 옆</span></div><p>구시가의 타파스 골목입니다. 술집마다 시그니처 한 접시가 있어 한 곳에서 한 가지씩 먹는 방식이 좋습니다.</p><ul class="menu"><li><span class="ico" aria-hidden="true">🍢</span><span class="nm"><b>타파스 1접시</b><small>메뉴마다 다릅니다</small></span><span class="pr">약 2~7유로</span></li></ul><div class="rest-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=El%20Tubo%20Zaragoza" target="_blank" rel="noopener">📍 지도에서 보기</a><a href="https://www.google.com/search?tbm=isch&amp;q=tapas%20El%20Tubo%20Zaragoza" target="_blank" rel="noopener">🖼 음식 사진 검색</a></div></article>
+    <article class="rest"><div class="rest-h"><h4>엘 참피 (El Champi)</h4><span class="area">엘 투보 · 리베르타드 거리 16</span></div><p>버섯구이 위에 새우를 올린 핀초 하나로 유명합니다. 다른 메뉴는 거의 없습니다.</p><ul class="menu"><li><span class="ico" aria-hidden="true">🍄</span><span class="nm"><b>버섯 새우 핀초</b><small>2026년 3월 후기 기준. 예전 글에는 2.2유로로 나옵니다</small></span><span class="pr">약 3유로</span></li></ul><div class="rest-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bar%20El%20Champi%20Calle%20de%20la%20Libertad%2016%20Zaragoza" target="_blank" rel="noopener">📍 지도에서 보기</a><a href="https://www.google.com/search?tbm=isch&amp;q=champi%C3%B1%C3%B3n%20gamba%20pincho%20Zaragoza" target="_blank" rel="noopener">🖼 음식 사진 검색</a></div></article>
+    </div>
+
+    <div class="sub">호텔</div>
+    <div class="hotel"><b>에우로스타스 레이 페르난도</b> (Hotel Eurostars Rey Fernando, 4성) · 예정 호텔입니다. 위치는 확정 후 지도에서 확인하세요.</div>
+
+    <div class="note"><b>팁.</b> 사라고사는 겨울 북서풍이 세고 춥습니다. 필라르 광장은 밤에 걸으면 기온이 더 내려가니 목도리와 장갑을 챙기세요.</div>
+  </div>
+</section>
+
+<!-- DAY 7 -->
+<section class="block day" id="day7">
+  <div class="card">
+    <div class="day-head">
+      <div class="dnum"><small>DAY</small><strong>7</strong></div>
+      <div><h3>몬세라트, 바르셀로나</h3><div class="date">12/27(일)</div></div>
+    </div>
+    <div class="meta" style="margin:0 0 4px"><span class="chip">버스 약 4시간 15분</span><span class="chip">중식 감바스 · 석식 해물 빠에야</span></div>
+
+    <div class="sub">이동 동선 지도</div>
+    <div class="maps"><div class="map"><svg viewBox="0 0 1000 417" role="img" aria-label="이동 경로 도식 지도" xmlns="http://www.w3.org/2000/svg"><polygon class="land" points="-1338.1,-161.5 -1236.4,-233.9 -1171.7,-238.7 -1038.5,-337.7 -894.3,-287.0 -665.0,-282.2 -321.0,-260.5 -173.1,-246.0 15.5,-226.7 52.5,-238.7 122.8,-149.4 511.1,-101.1 696.0,-28.7 967.8,-14.2 995.6,14.7 960.5,128.2 786.6,244.1 612.8,309.2 548.1,401.0 455.6,487.9 387.2,579.6 322.5,707.5 335.4,775.1 424.2,881.3 292.9,975.5 255.9,1064.8 200.4,1161.4 89.5,1202.4 39.5,1265.2 -23.3,1366.6 -73.3,1340.0 -269.3,1361.7 -435.7,1366.6 -520.8,1419.7 -607.7,1506.6 -653.9,1540.4 -781.5,1412.4 -903.5,1250.7 -986.8,1250.7 -1079.2,1299.0 -1273.4,1299.0 -1258.6,1069.6 -1264.1,936.9 -1323.3,956.2 -1375.1,869.3 -1352.9,731.7 -1295.6,671.3 -1258.6,538.6 -1236.4,417.9 -1227.2,297.2 -1254.9,164.4 -1236.4,43.7 -1291.9,-96.3 -1332.6,-125.3"/><polyline class="route" points="217.3,176.7 721.5,190.2 782.7,240.0"/><circle class="dot" cx="217.3" cy="176.7" r="15"/><text class="num" x="217.3" y="177.7" font-size="18">1</text><text class="lbl" x="240.3" y="177.7" font-size="24" text-anchor="start" dominant-baseline="central">사라고사</text><circle class="dot" cx="721.5" cy="190.2" r="15"/><text class="num" x="721.5" y="191.2" font-size="18">2</text><text class="lbl" x="744.5" y="191.2" font-size="24" text-anchor="start" dominant-baseline="central">몬세라트</text><circle class="dot" cx="782.7" cy="240.0" r="15"/><text class="num" x="782.7" y="241.0" font-size="18">3</text><text class="lbl" x="759.7" y="241.0" font-size="24" text-anchor="end" dominant-baseline="central">바르셀로나</text></svg><div class="cap">버스 이동 도식입니다. 해안선과 위치는 개략이고 실제 도로와 다릅니다. 아래 버튼으로 구글지도에서 실제 경로를 보세요.</div></div><div class="mbtns"><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Zaragoza%2C%20Spain&amp;destination=Barcelona%2C%20Spain&amp;travelmode=driving&amp;waypoints=Monasterio%20de%20Montserrat" target="_blank" rel="noopener">🚌 사라고사 → 몬세라트 → 바르셀로나</a><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Casa%20Batll%C3%B3%2C%20Barcelona&amp;destination=Casa%20Mil%C3%A0%2C%20Barcelona&amp;travelmode=walking" target="_blank" rel="noopener">🚶 카사 바트요 → 카사 밀라</a></div></div>
+    
+    <div class="sub">일정표 방문지</div>
+    <ul class="l">
+      <li>몬세라트 수도원(내부), 케이블카 편도 탑승. 점검 시 산악열차(편도)로 대체됩니다.</li>
+      <li>바르셀로나 시내: 카사 바트요, 카사 밀라(둘 다 외관)</li>
+    </ul>
+
+    <div class="sub">방문지 이야기</div>
+    <div class="sights">
+    <article class="sight"><h4>몬세라트 수도원<span class="en">Montserrat</span></h4><p>톱니 모양 바위산 중턱에 자리 잡은 베네딕토회 수도원입니다. 카탈루냐 사람들이 특별하게 여기는 성지로 알려져 있습니다. 케이블카로 오릅니다.</p><p class="tip"><b>팁</b>산 위는 시내보다 춥고 안개가 낄 수 있습니다. 케이블카 점검 시 산악열차로 바뀝니다. 검은 성모상은 줄이 길어질 수 있습니다.</p><p class="hist"><b>역사</b>이름은 카탈루냐어로 &#x27;톱니 모양 산&#x27;을 뜻합니다. 수도원은 11세기에 시작되었고, 소년 합창단 에스콜라니아는 유럽에서 오래된 합창단 중 하나로 알려져 있습니다.</p></article>
+    <article class="sight"><h4>검은 성모상<span class="en">La Moreneta</span></h4><p>수도원 성당 안에 모셔진 검은 얼굴의 성모상으로, 카탈루냐의 수호성인으로 여겨집니다.</p><p class="tip"><b>팁</b>순례객이 성모상이 든 구슬에 손을 대는 풍습이 있습니다. 줄을 서야 하니 시간을 보고 판단하세요.</p><p class="hist"><b>역사</b>12세기 로마네스크 양식의 목조상으로 알려져 있습니다. 프랑코 시대에도 이 수도원은 카탈루냐어 미사가 이어진 곳으로 알려져 있습니다.</p></article>
+    <article class="sight"><h4>카사 바트요<span class="en">Casa Batlló</span></h4><p>가우디가 개조한 건물로, 물결치는 정면과 뼈·해골 모양 발코니 때문에 &#x27;뼈의 집&#x27;이라는 별명이 있습니다. 일정에서는 외관을 봅니다.</p><p class="tip"><b>팁</b>옆에 카사 아마트예르, 카사 이에오 모레라 같은 모더니즘 건물이 이웃해 있어 &#x27;불화의 블록&#x27;이라 불립니다. 한 번에 세 건물을 비교해 보세요.</p><p class="hist"><b>역사</b>1904~1906년에 가우디가 기존 건물을 고쳐 지었습니다. 지붕은 용의 등 비늘을 닮았고, 십자가 탑은 용을 찌른 성 조르디의 창을 상징한다고 알려져 있습니다.</p></article>
+    <article class="sight"><h4>카사 밀라 (라 페드레라)<span class="en">Casa Milà</span></h4><p>돌덩이를 깎아 만든 듯한 곡선 외벽과 해초 모양 철제 발코니가 특징입니다. 일정에서는 외관을 봅니다.</p><p class="tip"><b>팁</b>옥상 굴뚝 조형은 내부 관람에서만 볼 수 있어 일정에서는 외관 사진으로 만족해야 합니다. 파세이그 데 그라시아 거리에서 바트요와 함께 이어서 보세요.</p><p class="hist"><b>역사</b>1906~1912년에 지었고, 별명 라 페드레라는 &#x27;채석장&#x27;이라는 뜻입니다. 당시 시민들이 낯선 모양을 놀리며 붙였다고 알려져 있습니다.</p></article>
+    </div>
+
+    <div class="sub">이동</div>
+    <ul class="legs">
+      <li><span>사라고사 → 몬세라트</span><span class="t">약 3시간 15분 · 약 290km</span></li>
+      <li><span>몬세라트 → 바르셀로나</span><span class="t">약 1시간 · 약 60km</span></li>
+    </ul>
+
+    <div class="sub">걷는 동선</div>
+    <ul class="l">
+      <li>몬세라트는 해발 700m대라 시내보다 쌀쌀하고 안개가 낄 수 있습니다. 검은 성모상(라 모레네타) 참배 줄이 길 수 있습니다.</li>
+      <li>카사 바트요와 카사 밀라는 둘 다 파세이그 데 그라시아 거리에 있고, 사이는 도보 10분 안팎입니다.</li>
+    </ul>
+
+    <div class="sub">저녁 이후 (시간이 되면)</div>
+    <ul class="l">
+      <li>파세이그 데 그라시아를 따라 크리스마스 조명을 볼 수 있습니다. 2025년에는 12/24~25 기준 17:30~02:00로 켰고, 올해 시간은 확인하세요.</li>
+      <li>일요일이라 상점과 시장 대부분이 쉽니다.</li>
+    </ul>
+
+    <div class="sub">호텔</div>
+    <div class="hotel"><b>HCC 산 모리츠</b> (HCC St. Moritz, 4성) · 이번 일정의 시내 호텔 1박입니다. 에이샴플레 지구에 있어 파세이그 데 그라시아까지 걸어서 갈 수 있는 거리로 알려져 있습니다.</div>
+
+    <div class="note"><b>팁.</b> 호텔이 시내라 저녁 식사 후 산책하기 좋습니다. 다음 날은 성가족 성당 예약 시간과 귀국 비행이 이어지니 너무 늦지 않게 들어와 짐을 미리 싸 두세요.</div>
+  </div>
+</section>
+
+<!-- DAY 8 -->
+<section class="block day" id="day8">
+  <div class="card">
+    <div class="day-head">
+      <div class="dnum"><small>DAY</small><strong>8</strong></div>
+      <div><h3>바르셀로나, 귀국</h3><div class="date">12/28(월) · 18:30 출발</div></div>
+    </div>
+    <div class="meta" style="margin:0 0 4px"><span class="chip">중식 한식</span><span class="chip warn">자유시간 시간대 변동</span></div>
+
+    <div class="sub">이동 동선 지도</div>
+    <div class="maps"><div class="mbtns"><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Sagrada%20Fam%C3%ADlia%2C%20Barcelona&amp;destination=Park%20G%C3%BCell%2C%20Barcelona&amp;travelmode=transit" target="_blank" rel="noopener">🚇 성가족 성당 → 구엘 공원</a><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Pla%C3%A7a%20de%20Catalunya%2C%20Barcelona&amp;destination=Mercat%20de%20la%20Boqueria%2C%20Barcelona&amp;travelmode=walking&amp;waypoints=La%20Rambla%2C%20Barcelona" target="_blank" rel="noopener">🚶 카탈루냐 광장 → 람블라스 → 보케리아 시장</a><a class="mbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=Barcelona%2C%20Spain&amp;destination=Aeroport%20de%20Barcelona-El%20Prat&amp;travelmode=driving" target="_blank" rel="noopener">✈️ 바르셀로나 시내 → 공항</a></div></div>
+    
+    <div class="sub">사진</div><div class="gal"><figure><img src="img/13.jpg" alt="성 가족 성당" width="720" height="481" loading="lazy"><figcaption>성 가족 성당</figcaption></figure><figure><img src="img/14.jpg" alt="성 가족 성당 내부" width="720" height="405" loading="lazy"><figcaption>성 가족 성당 내부</figcaption></figure><figure><img src="img/15.jpg" alt="구엘 공원" width="720" height="481" loading="lazy"><figcaption>구엘 공원</figcaption></figure><figure><img src="img/16.jpg" alt="구엘 공원 전경" width="720" height="526" loading="lazy"><figcaption>구엘 공원 전경</figcaption></figure></div><div class="sub">일정표 방문지</div>
+    <ul class="l">
+      <li>성가족 성당(내부), 구엘 공원(내부)</li>
+      <li>2026년은 가우디 서거 100주년이라 입장이 제한되거나 매우 어려울 수 있고, 그 경우 카사 밀라·바트요 같은 다른 내부 관람지로 대체됩니다.</li>
+      <li>자유시간: 카탈루냐 광장, 람블라스 거리, 보케리아 시장. 성가족·구엘 공원 예약 시간에 따라 오전에 하거나 다른 날로 옮길 수 있습니다.</li>
+    </ul>
+
+    <div class="sub">방문지 이야기</div>
+    <div class="sights">
+    <article class="sight"><h4>성가족 성당<span class="en">Sagrada Família</span></h4><p>가우디의 대표작으로, 숲처럼 뻗은 기둥과 스테인드글라스가 내부의 핵심입니다. 일정에는 내부 관람이 포함되어 있고 대체될 수도 있습니다.</p><p class="tip"><b>팁</b>오전에는 동쪽 창의 푸른·초록빛, 오후에는 서쪽 창의 붉은·주황빛이 들어옵니다. 시간 지정 입장이 일반적이라 가이드 안내 시각을 지키세요.</p><p class="hist"><b>역사</b>1882년 착공 후 1883년 가우디가 이어받았고, 그는 1926년 전차 사고로 세상을 떠났습니다. 2026년 2월에 중앙 &#x27;예수의 탑&#x27; 십자가가 설치되어 높이 172.5m로 세계에서 가장 높은 성당이 되었다고 보도되었습니다. 전체 공사는 이후에도 이어질 것으로 알려져 있습니다.</p></article>
+    <article class="sight"><h4>구엘 공원<span class="en">Park Güell</span></h4><p>도마뱀 조형과 물결 모양 벤치, 조각 타일(트렌카디스) 모자이크로 유명한 공원입니다. 바르셀로나 시내가 내려다보이는 전망도 좋습니다.</p><p class="tip"><b>팁</b>기념물 구역은 시간 지정 입장입니다. 2026년은 가우디 서거 100주년이라 입장이 어려울 수 있고, 그럴 때는 다른 내부 관람지로 바뀝니다.</p><p class="hist"><b>역사</b>구엘 백작이 영국식 전원도시로 계획했으나 분양이 거의 되지 않았고, 1926년 시립공원이 되었다고 알려져 있습니다. 가우디는 공원 안 집에서 한동안 살았습니다.</p></article>
+    <article class="sight"><h4>람블라스 거리<span class="en">La Rambla</span></h4><p>카탈루냐 광장에서 항구 쪽으로 이어지는 넓은 보행자 거리입니다. 길거리 공연과 꽃·기념품 가게가 이어집니다.</p><p class="tip"><b>팁</b>소매치기가 가장 많은 곳 중 하나입니다. 가방은 앞으로 메고 휴대폰은 주머니 깊숙이 두세요.</p><p class="hist"><b>역사</b>&#x27;람블라(rambla)&#x27;는 아랍어로 모래 하천(마른 강바닥)을 뜻하는 말에서 왔다고 알려져 있습니다.</p></article>
+    <article class="sight"><h4>보케리아 시장<span class="en">Mercat de la Boqueria</span></h4><p>과일, 해산물, 하몽, 간식이 빼곡한 큰 시장입니다. 월요일인 12/28에는 열립니다.</p><p class="tip"><b>팁</b>입구 쪽 과일컵은 비싼 편이라, 안쪽 가게에서 사는 것이 낫다는 후기가 많습니다. 소매치기에 주의하세요.</p><p class="hist"><b>역사</b>시장 자리는 중세부터 장터로 쓰였고, 현재 건물은 1840년 무렵 자리를 잡았다고 알려져 있습니다.</p></article>
+    <article class="sight"><h4>고딕 지구<span class="en">Barri Gòtic</span></h4><p>좁은 골목과 중세 성당, 광장이 모여 있는 바르셀로나의 가장 오래된 동네입니다. 시장 뒤쪽에서 이어집니다.</p><p class="tip"><b>팁</b>골목이 복잡해 길을 잃기 쉽습니다. 집합 시간 30분 전에는 큰 길로 돌아오세요.</p><p class="hist"><b>역사</b>로마 시대 도시 &#x27;바르키노&#x27;의 흔적이 남아 있습니다. 도시 이름이 카르타고의 바르카 가문에서 왔다는 설도 전해집니다.</p></article>
+    </div>
+
+    <div class="sub">이동</div>
+    <ul class="legs">
+      <li><span>성가족 성당 → 구엘 공원</span><span class="t">약 3km · 차량 15~20분(추정)</span></li>
+      <li><span>시내 → 공항</span><span class="t">약 20~40분(추정)</span></li>
+    </ul>
+
+    <div class="sub">자유시간 추천 동선</div>
+    <ul class="l">
+      <li>카탈루냐 광장에서 람블라스를 따라 내려가면 보케리아 시장이 도보 10분 안팎입니다(추정). 월요일이라 시장은 열립니다.</li>
+      <li>시간이 남으면 시장 뒤쪽 고딕 지구의 골목을 걷고, 늦지 않게 집합 장소로 돌아오세요.</li>
+      <li>람블라스와 보케리아는 소매치기가 가장 많은 곳입니다. 인솔자가 동행하지 않으니 소지품과 시간을 직접 챙기세요.</li>
+    </ul>
+
+    <div class="sub">먹을 곳 · 대표 메뉴와 가격</div>
+    <p class="small" style="margin:0 0 8px">바르셀로나 자유시간은 점심 한식과 귀국 일정 사이에 짧습니다. 12/28은 월요일이라 문 닫는 가게가 있어 아래 주의를 확인하세요. 가격은 최근 자료의 대략값이라 현장 메뉴판과 다를 수 있습니다.</p>
+    <div class="rests">
+    <article class="rest"><div class="rest-h"><h4>바 피노초 (Bar Pinotxo)</h4><span class="area">산트 안토니 시장</span></div><p>보케리아 시장의 명소로 알려졌지만, 최근 자료에는 보케리아에서 산트 안토니 시장으로 옮겼다고 나옵니다. 보케리아 매장은 폐업으로 표시한 곳도 있어 위치부터 확인하세요.</p><ul class="menu"><li><span class="ico" aria-hidden="true">🍲</span><span class="nm"><b>병아리콩과 순대, 오징어와 흰콩</b><small>자료마다 편차가 큽니다</small></span><span class="pr">1인 약 12~25유로</span></li></ul><div class="rest-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bar%20Pinotxo%20Mercat%20de%20Sant%20Antoni%20Barcelona" target="_blank" rel="noopener">📍 지도에서 보기</a><a href="https://www.google.com/search?tbm=isch&amp;q=Pinotxo%20Barcelona%20garbanzos" target="_blank" rel="noopener">🖼 음식 사진 검색</a></div></article>
+    <article class="rest"><div class="rest-h"><h4>세르베세리아 카탈라나 (Cervecería Catalana)</h4><span class="area">에이샴플레 · 마요르카 거리 236</span></div><p>몬타디토와 핀초가 다양한 인기 타파스 바입니다. 줄이 길 수 있습니다. 안내글에 크리스마스 시즌 휴무가 적혀 있으니 12/28 영업 여부를 확인하세요.</p><ul class="menu"><li><span class="ico" aria-hidden="true">🥪</span><span class="nm"><b>몬타디토, 문어 카르파초</b><small>음료 제외 25유로, 30유로 등 자료마다 다릅니다</small></span><span class="pr">1인 약 20~30유로</span></li></ul><div class="rest-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Cervecer%C3%ADa%20Catalana%20Carrer%20de%20Mallorca%20236%20Barcelona" target="_blank" rel="noopener">📍 지도에서 보기</a><a href="https://www.google.com/search?tbm=isch&amp;q=montaditos%20Cervecer%C3%ADa%20Catalana" target="_blank" rel="noopener">🖼 음식 사진 검색</a></div></article>
+    <article class="rest"><div class="rest-h"><h4>그란하 비아데르 (Granja M. Viader)</h4><span class="area">라발 · 엔 쿨라 거리 4</span></div><p>1870년부터 이어 온 우유·초콜릿 가게로, 카카올라트가 태어난 곳으로 알려져 있습니다. 한 자료에는 월요일 휴무로 나오니 12/28은 문을 닫을 수 있습니다.</p><ul class="menu"><li><span class="ico" aria-hidden="true">🥛</span><span class="nm"><b>카카올라트, 수이소(휘핑크림 핫초콜릿)</b><small>월요일 휴무라면 고딕 지구의 그란하 둘시네아도 대안으로 소개됩니다</small></span><span class="pr">가격 미확인</span></li></ul><div class="rest-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Granja%20M.%20Viader%20Barcelona" target="_blank" rel="noopener">📍 지도에서 보기</a><a href="https://www.google.com/search?tbm=isch&amp;q=suizo%20chocolate%20Granja%20Viader%20Cacaolat" target="_blank" rel="noopener">🖼 음식 사진 검색</a></div></article>
+    </div>
+
+    <div class="sub">항공 마무리</div>
+    <ul class="l">
+      <li>18:30 출발이면 공항에 15:30 전후에 도착하는 일정으로 보입니다(출발 3시간 전 기준, 추정). 오후 2시 전에는 관광을 끝내는 편이 안전합니다.</li>
+      <li>이스탄불에서 새벽 환승 대기가 2시간 25분입니다. 얇은 담요나 목베개를 챙기세요.</li>
+      <li>인천에는 12/29(화) 18:20에 도착합니다.</li>
+    </ul>
+
+    <div class="note warn"><b>예약 확인.</b> 성가족 성당과 구엘 공원은 시간 지정 입장이 일반적이고 인기 시간대는 며칠 전에 마감됩니다. 하나투어가 단체 예약을 해 두었는지, 안 되면 어떤 곳으로 대체되는지 출발 전에 물어보세요.</div>
+  </div>
+</section>
+
+<section class="block" id="prep">
+  <h2>준비와 팁</h2>
+  <div class="two">
+    <div class="card">
+      <h3 style="font-size:17px;margin-bottom:8px">날씨와 복장</h3>
+      <ul class="l">
+        <li>포르투·리스본: 8~15도, 비가 잦음</li>
+        <li>세비야: 낮 15도 안팎, 아침저녁 쌀쌀</li>
+        <li>그라나다·마드리드·사라고사: 낮 10도 안팎, 밤 0~5도</li>
+        <li>바르셀로나: 7~14도</li>
+        <li>위 기온은 일반적인 12월 평균을 바탕으로 한 추정입니다. 출발 전에 예보를 확인하세요.</li>
+        <li>해가 짧아 오후 5시 30분~6시면 어두워집니다. 야외 일정은 낮에 몰려 있습니다.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="font-size:17px;margin-bottom:8px">돈과 통신</h3>
+      <ul class="l">
+        <li>통화는 유로입니다. 대부분 카드 터치 결제가 되고, 화장실과 팁용 소액 현금만 있으면 됩니다.</li>
+        <li>전압 230V, 플러그는 C·F형(둥근 2핀)입니다.</li>
+        <li>매너팁은 불포함이며 룸 팁, 포터, 식당 소액 정도입니다.</li>
+        <li>택스 리펀드가 가능한지는 매장에서 확인하세요.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:17px;margin-bottom:10px">출발 전 체크</h3>
+    <ul class="check">
+      <li>여권 유효기간과 사본, 여행자보험</li>
+      <li>쉥겐 입출국 디지털 심사(얼굴·지문 등록, EES) 안내 확인</li>
+      <li>스페인 여행자 정보 등록 안내(일정표 공지) 확인</li>
+      <li>호텔 확정 안내(출발 3일 전, 카카오 알림톡) 확인</li>
+      <li>선택관광 신청 여부와 마감(출발 7일 전)</li>
+      <li>방수 신발, 우산, 방한 겉옷, 보조배터리, 멀티 어댑터</li>
+      <li>앞으로 메는 가방, 지퍼 주머니(소매치기 대비)</li>
+      <li>멀미약, 소화제, 개인 상비약</li>
+      <li>12/24~26 입장지·식당 운영 여부를 가이드에게 확인</li>
+      <li>싱글룸 추가 요금과 룸 구성 확인</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:17px;margin-bottom:8px">간단한 현지어</h3>
+    <ul class="l">
+      <li>포르투갈어: 올라(안녕하세요), 오브리가두/오브리가다(고맙습니다, 남/여), 우마 콘타 포르 파보르(계산서 주세요)</li>
+      <li>스페인어: 올라(안녕하세요), 그라시아스(고맙습니다), 라 쿠엔타 포르 파보르(계산서 주세요)</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer id="src">
+  <div class="wrap">
+    <p><b>이 페이지에 대해</b><br>일정, 식사, 호텔, 선택관광, 항공 정보는 하나투어 상품 페이지에서 가져왔습니다. 도로 거리와 도보 시간은 직접 계산한 추정값이고, 호텔은 예정 호텔이라 출발 3일 전에 바뀔 수 있습니다. 가게와 관광지의 영업 여부는 방문 전에 확인하세요.</p>
+    <p><b>사진</b><br>하나투어 상품 페이지에 실린 사진 중 쓸 수 있는 것만 골라 넣었습니다. 공개 배포용이 아니므로 공유 범위에 유의하세요. 호텔과 톨레도, 마드리드, 사라고사, 몬세라트, 바르셀로나 시내는 원본 페이지에서 사진이 내려받아지지 않아 아직 넣지 못했습니다.</p>
+    <p><b>지도와 식당 가격</b><br>지도는 개략 도식과 구글지도 링크입니다. 링크는 눌러야 열리고, 실제 경로와 소요 시간은 구글지도 기준으로 달라질 수 있습니다. 식당 가격은 2026년 안내글과 후기에서 모은 대략값이고 가격을 찾지 못한 곳은 '가격 미확인'으로 두었습니다. 음식 사진은 이 환경에서 내려받을 수 없어 이모지와 사진 검색 링크로 대신했습니다. 영업 여부는 12/24~26 연휴 기간을 특히 확인하세요.</p>
+    <p><b>방문지 이야기</b><br>설명, 팁, 역사는 일반적으로 알려진 내용을 정리한 것이고, 연도와 수치는 자료마다 조금 다를 수 있습니다. 성가족 성당 현황, 필라르 대성당의 불발탄, 오비두스의 혼례 선물 전통, 스페인 광장의 48개 주 알코브는 아래 자료로 확인했습니다. 현재 운영 여부는 출발 전에 가이드에게 확인하세요.</p>
+    <p><b>참고한 자료</b></p>
+    <ul class="l">
+      <li><a href="https://vacatis.com/ko/alhambra-hours">알함브라 운영 시간 (Vacatis)</a></li>
+      <li><a href="https://andalucia.org/en/sevilla-visitas-real-alcazar-de-sevilla">세비야 알카사르 운영 안내 (Andalucía.org)</a></li>
+      <li><a href="https://www.tiqets.com/ko/seville-cathedral-tickets-l146312/">세비야 대성당 관람 안내 (Tiqets)</a></li>
+      <li><a href="https://turismo.granada.org/en/christmas-granada">그라나다 크리스마스 (그라나다 관광청)</a></li>
+      <li><a href="https://devourtours.com/blog/what-to-do-on-christmas-and-new-years-day-in-madrid/">마드리드 크리스마스 운영 (Devour Tours)</a></li>
+      <li><a href="https://www.idealista.com/en/news/node/873675">마드리드 크리스마스 2025 행사 (Idealista)</a></li>
+      <li><a href="https://www.barcelona-tourist-guide.com/ko/haengsa/keuriseumaseu/barcelona-keuriseumaseu-lights.html">바르셀로나 크리스마스 조명 (Barcelona Tourist Guide)</a></li>
+      <li><a href="https://www.timeout.com/porto/restaurants/the-best-porto-restaurants">포르투 맛집 (Time Out)</a></li>
+      <li><a href="https://www.trvlogue.com/ko/porto-tapabento-restaurant-review">포르투 타파벤토 후기</a></li>
+      <li><a href="https://www.aaa.com/tripcanvas/attraction/el-tubo-VA100167">사라고사 엘 투보 (AAA)</a></li>
+      <li><a href="https://www.findingtheuniverse.com/a-recommended-itinerary-for-day-in/">바르셀로나 시간 지정 입장 안내 (Finding the Universe)</a></li>
+      <li><a href="https://www.aleteia.org/2026/02/21/spains-sagrada-familia-reaches-its-full-height/">성가족 성당 최종 높이 172.5m (Aleteia)</a></li>
+      <li><a href="https://zaragoza.es/sede/portal/turismo/post/el-pilar">필라르 대성당 (사라고사 관광청)</a></li>
+      <li><a href="https://turismo.obidos.pt/en/the-town/">오비두스 역사 연표 (오비두스 관광청)</a></li>
+      <li><a href="https://www.aaa.com/tripcanvas/attraction/plaza-de-espana-VA823">세비야 스페인 광장 (AAA)</a></li>
+      <li><a href="https://thebettervacation.com/lisbon/cheap-eats-in-lisbon/amp/">리스본 먹거리 가격 (The Better Vacation)</a></li>
+      <li><a href="https://www.portugalthings.com/best-pastel-de-nata-lisbon/">파스텔 드 벨렝 가격 (Portugal Things)</a></li>
+      <li><a href="https://porto.travel/best-restaurants-porto-2-2/">포르투 프란세지냐 (Porto Travel)</a></li>
+      <li><a href="https://visitporto.travel/poi/5ff5e2da9296f500018d0904">카페 산티아고 (Visit Porto)</a></li>
+      <li><a href="https://doeatbetterexperience.com/es/blog/mejores-bares-tapas-historicos-sevilla/">보데기타 로메로 (Do Eat Better)</a></li>
+      <li><a href="https://destinia.com/guides/en/best-traditional-restaurants-in-granada/">보데가스 카스타녜다 (Destinia)</a></li>
+      <li><a href="https://thebettervacation.com/madrid/best-churros-in-madrid/">마드리드 추로스 가격 (The Better Vacation)</a></li>
+      <li><a href="https://www.viajeroscallejeros.com/donde-comer-en-zaragoza/amp/">사라고사 엘 투보 (Viajeros Callejeros)</a></li>
+      <li><a href="https://www.falstaff.com/en/restaurants/pinotxo-bar">바 피노초 이전 안내 (Falstaff)</a></li>
+      <li><a href="https://tablejourney.com/spain/barcelona/cheap-eats/">그란하 비아데르 영업일 (Table Journey)</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
