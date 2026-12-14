@@ -267,6 +267,16 @@ figcaption small{font-size:10.5px;color:var(--muted);line-height:1.3}details ul.
 .allmap .dbtns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .allmap button.csvbtn { padding: 8px 14px; font-size: 14px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; }
 @media print { .smaps, .allmap { display: none; } }
+
+.atm figure { margin: 8px 0; }
+.atm figure img { display: block; max-width: 260px; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+.atm figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+.atm h4 { margin: 14px 0 6px; font-size: 15px; }
+.atm .tb td small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.atm .warnbox { border-left: 4px solid var(--warn); background: var(--sun-soft); padding: 8px 10px; border-radius: 6px; margin: 8px 0; font-size: 14px; line-height: 1.6; }
+.atm .nearbtns { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.atm .nearbtns .smap.big { background: var(--accent); color: #fff; border-color: var(--accent); font-size: 14px; padding: 7px 14px; }
+@media print { .atm .nearbtns { display: none; } .atm figure img { max-width: 160px; } }
 </style>
 </head>
 <body>
@@ -921,6 +931,79 @@ derivative wor · Public domain</small></div></div>
   </div>
 
 
+
+  <div class="card atm" id="atm" data-src="extra">
+    <h3 style="font-size:17px;margin-bottom:6px">ATM 이용 가이드 <span class="tag extra">추가 정보</span></h3>
+
+    <h4>📍 내 주변 ATM 찾기 (구글지도)</h4>
+    <div class="nearbtns">
+      <a class="smap big" href="https://www.google.com/maps/search/?api=1&amp;query=ATM" target="_blank" rel="noopener">📍 내 위치 주변 ATM</a>
+      <a class="smap" href="https://www.google.com/maps/search/?api=1&amp;query=caixa%20Multibanco" target="_blank" rel="noopener">🇵🇹 Multibanco</a>
+      <a class="smap" href="https://www.google.com/maps/search/?api=1&amp;query=Unicaja%20cajero%20autom%C3%A1tico" target="_blank" rel="noopener">🇪🇸 Unicaja</a>
+      <a class="smap" href="https://www.google.com/maps/search/?api=1&amp;query=Ibercaja%20cajero%20autom%C3%A1tico" target="_blank" rel="noopener">🇪🇸 Ibercaja</a>
+      <a class="smap" href="https://www.google.com/maps/search/?api=1&amp;query=Kutxabank%20cajero%20autom%C3%A1tico" target="_blank" rel="noopener">🇪🇸 Kutxabank</a>
+    </div>
+    <p class="sm" style="font-size:12.5px;color:var(--muted);margin:0 0 6px">구글지도 앱에서 열고 위치 권한을 허용하면 지금 있는 곳 근처가 검색됩니다. 지도 위 이름이 아래 목록과 같은 은행인지 확인하고 가세요.</p>
+
+    <h4>🇵🇹 포르투갈: Multibanco (멀티방코)</h4>
+    <figure><img src="img/atm_multibanco.jpg" alt="포르투 캄파냥 역의 멀티방코 ATM" width="560" height="996" loading="lazy"><figcaption>멀티방코 ATM 예시(포르투 캄파냥 역, BPI 은행). 사진: Joehawkins · CC BY-SA 4.0</figcaption></figure>
+    <ul class="l">
+      <li>멀티방코는 포르투갈 은행들이 함께 쓰는 ATM 망입니다. 기계에는 은행 이름(CGD, BPI, Millennium bcp, Santander 등)이 붙어 있고 <b>Multibanco 또는 MB 표시</b>를 확인하세요.</li>
+      <li>멀티방코망 ATM은 법적으로 무료 이용으로 알려져 있고, 유로넷 같은 독립형 ATM은 수수료를 받습니다.</li>
+      <li>은행 지점 벽에 붙은 ATM이나 지점 안 ATM이 안전하고 수수료 걱정이 적습니다.</li>
+    </ul>
+
+    <h4>🇪🇸 스페인: 이 세 은행</h4>
+    <table class="tb"><thead><tr><th>은행</th><th>알아둘 점</th></tr></thead><tbody>
+      <tr><td class="k">Unicaja<br>유니카하</td><td>말라가 기반의 안달루시아 은행입니다. 세비야·론다·그라나다 일정에서 찾기 쉽습니다.</td></tr>
+      <tr><td class="k">Ibercaja<br>이베르카하</td><td>본점이 사라고사입니다. 사라고사 일정(Day 6~7)에서 찾기 좋습니다.</td></tr>
+      <tr><td class="k">Kutxabank<br>쿠차방크</td><td>바스크(빌바오) 기반이라 여행 경로에는 지점이 적을 수 있습니다. 보이면 이용하세요.</td></tr>
+    </tbody></table>
+    <p class="sm" style="font-size:12.5px;color:var(--muted);margin:6px 0">이 은행들 사진은 출처를 확인한 무료 이용 사진을 찾지 못해 넣지 못했습니다. 아래에서 간판을 검색해 보세요.
+      <a class="smap" href="https://www.google.com/search?tbm=isch&amp;q=Unicaja%20cajero" target="_blank" rel="noopener">🖼 Unicaja 사진 검색</a>
+      <a class="smap" href="https://www.google.com/search?tbm=isch&amp;q=Ibercaja%20cajero" target="_blank" rel="noopener">🖼 Ibercaja 사진 검색</a>
+      <a class="smap" href="https://www.google.com/search?tbm=isch&amp;q=Kutxabank%20cajero" target="_blank" rel="noopener">🖼 Kutxabank 사진 검색</a></p>
+    <ul class="l">
+      <li>스페인 ATM은 은행이 자체 수수료를 매기기도 하며, 이 수수료를 인출 전에 화면에 보여주고 동의를 받는 것이 원칙입니다. 일부 자료에는 이 세 은행의 수수료가 1.0~1.2유로로 적혀 있으니, <b>화면에 뜬 금액을 확인하고 진행하세요.</b></li>
+    </ul>
+
+    <h4>⚠️ 주의사항</h4>
+    <div class="warnbox">
+      <b>1. 원화 결제 거절.</b> "KRW로 결제할까요?" 같은 화면이 나오면 거절하고 <b>유로(EUR)</b>로 하세요. 원화로 하면 ATM이 정한 불리한 환율이 적용됩니다.<br>
+      <b>2. 독립형 ATM 피하기.</b> Euronet(유로넷), Express(익스프레스), Cardtronics 같은 간판이 붙은 ATM은 수수료가 높습니다. 공항, 관광지 거리, 편의점·환전소 앞에 많습니다.<br>
+      <b>3. 수수료 화면 확인.</b> 스페인은 수수료가 뜨면 보고 승인하세요. 마음에 안 들면 Cancel(취소) 후 다른 ATM을 찾으세요.<br>
+      <b>4. 한 번에 넉넉히.</b> 건당 수수료가 붙는 ATM이라면 여러 번 소액으로 뽑는 것이 손해입니다. 이미 수수료가 없는 ATM이면 상관없습니다.<br>
+      <b>5. 안전.</b> 비밀번호는 손으로 가리고, 주변에서 말을 거는 사람이 있으면 취소하고 카드를 빼서 자리를 뜨세요. 은행 영업시간 중 지점 안이 가장 안전합니다.<br>
+      <b>6. 카드·현금 챙기기.</b> 카드가 먼저 나오는 기계도 있고 현금이 먼저 나오는 기계도 있습니다. 둘 다 챙긴 뒤에 떠나세요.<br>
+      <b>7. 카드가 안 나오면.</b> 기계에 적힌 은행 연락처나 지점에 알리고, 트래블월렛 앱에서 카드를 일시 정지하세요.
+    </div>
+
+    <h4>🏧 인출 과정과 화면 문구</h4>
+    <table class="tb"><thead><tr><th>단계와 화면 문구</th><th>뜻과 할 일</th></tr></thead><tbody>
+      <tr><td><b>1</b> Insert your card<small>PT: Introduza o cartão · ES: Introduzca su tarjeta</small></td><td>카드를 넣습니다. 칩 쪽을 앞으로 밀어 넣으세요.</td></tr>
+      <tr><td><b>2</b> Select language / English<small>PT: Escolha o idioma · ES: Seleccione idioma</small></td><td>언어 선택. <b>English</b>를 누르세요.</td></tr>
+      <tr><td><b>3</b> Enter your PIN<small>PT: Introduza o PIN · ES: Introduzca su PIN</small></td><td>카드 비밀번호를 누르고 Confirm / Enter(확인)를 누릅니다. 틀리면 Correct(정정)로 지웁니다.</td></tr>
+      <tr><td><b>4</b> Cash withdrawal / Withdrawal<small>PT: Levantamentos · ES: Retirar efectivo / Reintegro</small></td><td><b>현금 인출</b> 메뉴를 고르세요. Balance(잔액 조회), Payments(결제)와 헷갈리지 마세요.</td></tr>
+      <tr><td><b>5</b> Select account: Checking / Savings / Credit</td><td>나오면 <b>Checking(체크·입출금)</b>을 고릅니다. 안 나오는 기계도 많습니다.</td></tr>
+      <tr><td><b>6</b> Select amount / Other amount<small>PT: Outro montante · ES: Otra cantidad</small></td><td>금액을 고릅니다. 목록에 없으면 Other amount(다른 금액)로 직접 입력하고, 보통 10유로나 20유로 단위입니다.</td></tr>
+      <tr><td><b>7</b> A fee of €X.XX applies. Do you accept?</td><td><b>수수료 안내</b>입니다. 금액을 보고 Accept / Yes(동의) 또는 Cancel(취소)을 누릅니다.</td></tr>
+      <tr><td><b>8</b> Charge in KRW? / Accept conversion / Decline conversion / Continue without conversion</td><td><b>원화 환산 거절</b>입니다. <b>Decline conversion</b> 또는 <b>Charge in EUR</b>(유로로 결제)를 누르세요. 문구는 기계마다 다릅니다.</td></tr>
+      <tr><td><b>9</b> Do you want a receipt? Yes / No<small>PT: Deseja talão? · ES: ¿Desea recibo?</small></td><td>영수증 여부입니다. 필요하면 Yes. 거래가 의심스러우면 받아 두세요.</td></tr>
+      <tr><td><b>10</b> Please take your card / Please take your cash<small>PT: Retire o cartão / o dinheiro · ES: Retire su tarjeta / el dinero</small></td><td>카드와 현금을 모두 챙깁니다. 몇십 초 안에 안 가져가면 기계가 도로 삼킬 수 있습니다.</td></tr>
+    </tbody></table>
+
+    <h4>❗ 오류가 났을 때 화면 문구</h4>
+    <table class="tb"><thead><tr><th>문구</th><th>뜻과 대처</th></tr></thead><tbody>
+      <tr><td>Insufficient funds</td><td>잔액 부족. 앱에서 충전한 뒤 다시 하세요. 금액을 줄여 보세요.</td></tr>
+      <tr><td>Daily limit exceeded / Amount not available</td><td>일일 한도 초과 또는 그 금액이 안 되는 기계입니다. 더 작은 금액으로 하세요.</td></tr>
+      <tr><td>Card not supported / Card cannot be processed</td><td>이 기계가 카드를 못 읽습니다. 다른 ATM으로 가세요.</td></tr>
+      <tr><td>Incorrect PIN</td><td>비밀번호 오류입니다. 3번 틀리면 카드가 막히거나 회수될 수 있어, 확실치 않으면 중단하세요.</td></tr>
+      <tr><td>Transaction declined / Contact your bank</td><td>카드사 거절입니다. 앱에서 해외 사용 설정, 일시 정지 여부, 한도를 확인하세요.</td></tr>
+      <tr><td>Temporarily out of service</td><td>점검 중입니다. 근처 다른 ATM으로 가세요.</td></tr>
+    </tbody></table>
+    <p class="sm" style="font-size:12.5px;color:var(--muted);margin:6px 0 0">화면 문구와 단계 순서는 기계와 은행마다 조금씩 다릅니다. 위 내용은 일반적인 흐름이며, 한도와 수수료는 출발 전에 트래블월렛 앱에서 확인하세요.</p>
+  </div>
+
   <div class="card fx" data-src="extra" id="fx">
     <h3 style="font-size:17px;margin-bottom:6px">환율 계산기 <span class="tag extra">추가 정보</span></h3>
     <div class="fx-tabs"><button type="button" class="on" data-cur="EUR">🇪🇸🇵🇹 스페인·포르투갈 (유로)</button><button type="button" data-cur="TRY">🇹🇷 튀르키예 환승 (리라)</button></div>
@@ -1068,7 +1151,7 @@ derivative wor · Public domain</small></div></div>
     <p><b>이 페이지에 대해</b><br>일정, 식사, 호텔, 선택관광, 항공 정보는 하나투어 상품 페이지에서 가져왔습니다. 도로 거리와 도보 시간은 직접 계산한 추정값이고, 호텔은 예정 호텔이라 출발 3일 전에 바뀔 수 있습니다. 가게와 관광지의 영업 여부는 방문 전에 확인하세요.</p>
     <p><b>사진</b><br>하나투어 상품 페이지에 실린 사진과 위키미디어 커먼즈의 자유 이용 사진(CC BY, CC BY-SA, CC0)을 함께 넣었습니다. 위키미디어 사진은 사진 아래에 저작자와 라이선스를 적었고, 아래에 원본 페이지 링크를 모았습니다. 호텔 사진은 아직 넣지 못했습니다.</p>
     <details><summary>위키미디어 사진 출처 보기</summary><ul class="small"><li>파티마 성지 대성당: <a href="https://commons.wikimedia.org/wiki/File%3AExterior_of_Bas%C3%ADlica_de_Nossa_Senhora_do_Ros%C3%A1rio_%28F%C3%A1tima%29_22.jpg">Exterior of Basílica de Nossa Senhora do Rosário (Fátima) 22.jpg</a>, Kent Wang, CC BY 4.0</li><li>알함브라 알카사바: <a href="https://commons.wikimedia.org/wiki/File%3AAlcazaba%2C_Alhambra%2C_Granada%2C_Spain.jpg">Alcazaba, Alhambra, Granada, Spain.jpg</a>, Jebulon, CC0</li><li>알바이신 지구: <a href="https://commons.wikimedia.org/wiki/File%3AView_of_Albaic%C3%ADn_from_Alhambra._Granada%2C_Spain.jpg">View of Albaicín from Alhambra. Granada, Spain.jpg</a>, Ввласенко, CC BY-SA 3.0</li><li>콘수에그라 풍차: <a href="https://commons.wikimedia.org/wiki/File%3ACampos_de_molinos_de_viento._Consuegra%2C_Toledo.JPG">Campos de molinos de viento. Consuegra, Toledo.JPG</a>, Feranza, CC BY-SA 3.0</li><li>톨레도 전경: <a href="https://commons.wikimedia.org/wiki/File%3AToledo_and_the_Tagus_River%2C_Spain_%E2%80%94_photograph_by_Pierre_Toutain-Dorbec.jpg">Toledo and the Tagus River, Spain — photograph by Pierre Toutain-Dorbec.jpg</a>, TriXthebest, CC BY-SA 4.0</li><li>톨레도 대성당: <a href="https://commons.wikimedia.org/wiki/File%3AVista_de_una_parte_exterior_de_la_Catedral_de_Toledo.JPG">Vista de una parte exterior de la Catedral de Toledo.JPG</a>, Mabel1973, CC BY-SA 3.0</li><li>엘 그레코 「오르가스 백작의 매장」(산토 토메 교회 소장): <a href="https://commons.wikimedia.org/wiki/File%3ADetalle_de_la_pintura_El_entierro_del_conde_de_Orgaz%2C_Iglesia_de_Santo_Tom%C3%A9_%28Toledo%2C_Espa%C3%B1a%29.jpg">Detalle de la pintura El entierro del conde de Orgaz, Iglesia de Santo Tomé (Toledo, España).jpg</a>, CARLOS TEIXIDOR CADENAS, CC BY-SA 4.0</li><li>소코도베르 광장: <a href="https://commons.wikimedia.org/wiki/File%3AToledo%2C_Plaza_Zocodover_01.jpg">Toledo, Plaza Zocodover 01.jpg</a>, Palickap, CC BY-SA 4.0</li><li>프라도 미술관: <a href="https://commons.wikimedia.org/wiki/File%3AMuseo_del_Prado_00_Fachada_1d.jpg">Museo del Prado 00 Fachada 1d.jpg</a>, Oilisab, CC BY-SA 4.0</li><li>솔 광장(0km 표지 인근): <a href="https://commons.wikimedia.org/wiki/File%3APuerta_del_Sol_-_02.jpg">Puerta del Sol - 02.jpg</a>, Carlos Delgado, CC BY-SA 3.0</li><li>사라고사 필라르 대성당과 에브로 강: <a href="https://commons.wikimedia.org/wiki/File%3AZaragoza_Rio_Ebro_and_Catedral-Bas%C3%ADlica_del_Pilar_upstream_from_Puente_de_Piedra.jpg">Zaragoza Rio Ebro and Catedral-Basílica del Pilar upstream from Puente de Piedra.jpg</a>, Ymblanter, CC BY-SA 4.0</li><li>몬세라트 수도원: <a href="https://commons.wikimedia.org/wiki/File%3AMontserrat_Monastery_from_above.jpg">Montserrat Monastery from above.jpg</a>, Wikimedia Commons 기여자, CC BY-SA 3.0</li><li>몬세라트 검은 성모상: <a href="https://commons.wikimedia.org/wiki/File%3ALa_Moreneta_-_Bas%C3%ADlica_de_Montserrat_-_Montserrat_2014.jpg">La Moreneta - Basílica de Montserrat - Montserrat 2014.jpg</a>, José Luiz, CC BY-SA 3.0</li><li>카사 아마트예르와 카사 바트요: <a href="https://commons.wikimedia.org/wiki/File%3ACasa_Batll%C3%B3%2C_Barcelona_02.jpg">Casa Batlló, Barcelona 02.jpg</a>, Simon Burchell, CC BY-SA 4.0</li><li>카사 밀라: <a href="https://commons.wikimedia.org/wiki/File%3ACasa_Mil%C3%A0%2C_general_view.jpg">Casa Milà, general view.jpg</a>, Thomas Ledl, CC BY-SA 4.0</li><li>보케리아 시장: <a href="https://commons.wikimedia.org/wiki/File%3AMercat_de_la_Boqueria_20171227.jpg">Mercat de la Boqueria 20171227.jpg</a>, Suicasmo, CC BY-SA 4.0</li><li>에르메스 버킨: <a href="https://commons.wikimedia.org/wiki/File%3AHermes_Birkin-4.JPG">Hermes Birkin-4.JPG</a>, Theorb
-derivative wor, Public domain</li><li>에르메스 켈리: <a href="https://commons.wikimedia.org/wiki/File%3AKelly_Bag.jpg">Kelly Bag.jpg</a>, Wen-Cheng Liu, CC BY-SA 2.0</li></ul></details>
+derivative wor, Public domain</li><li>에르메스 켈리: <a href="https://commons.wikimedia.org/wiki/File%3AKelly_Bag.jpg">Kelly Bag.jpg</a>, Wen-Cheng Liu, CC BY-SA 2.0</li><li>ATM 사진: <a href="https://commons.wikimedia.org/wiki/File:Multibanco,_Porto-Campanh%C3%A3.jpg">Multibanco, Porto-Campanhã.jpg</a>, Joehawkins, CC BY-SA 4.0</li></ul></details>
     <p><b>지도와 식당 가격</b><br>지도는 개략 도식과 구글지도 링크입니다. 링크는 눌러야 열리고, 실제 경로와 소요 시간은 구글지도 기준으로 달라질 수 있습니다. 식당 가격은 2026년 안내글과 후기에서 모은 대략값이고 가격을 찾지 못한 곳은 '가격 미확인'으로 두었습니다. 음식 사진은 이 환경에서 내려받을 수 없어 이모지와 사진 검색 링크로 대신했습니다. 영업 여부는 12/24~26 연휴 기간을 특히 확인하세요.</p>
     <p><b>방문지 이야기</b><br>설명, 팁, 역사는 일반적으로 알려진 내용을 정리한 것이고, 연도와 수치는 자료마다 조금 다를 수 있습니다. 성가족 성당 현황, 필라르 대성당의 불발탄, 오비두스의 혼례 선물 전통, 스페인 광장의 48개 주 알코브는 아래 자료로 확인했습니다. 현재 운영 여부는 출발 전에 가이드에게 확인하세요.</p>
     <p><b>참고한 자료</b></p>
