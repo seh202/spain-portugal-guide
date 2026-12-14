@@ -908,7 +908,7 @@ derivative wor · Public domain</small></div></div>
     <h3 style="font-size:17px;margin-bottom:6px">환율 계산기 <span class="tag extra">추가 정보</span></h3>
     <div class="fx-tabs"><button type="button" class="on" data-cur="EUR">🇪🇸🇵🇹 스페인·포르투갈 (유로)</button><button type="button" data-cur="TRY">🇹🇷 튀르키예 환승 (리라)</button></div>
     <div class="fx-rate" id="fxRate">환율을 불러오는 중이에요…</div>
-    <div class="fx-row"><div><label id="fxL1">유로 (EUR)</label><input id="fxA" type="number" inputmode="decimal" value="100" min="0"></div><div class="eq">=</div><div><label>원화 (KRW)</label><input id="fxB" type="number" inputmode="decimal" min="0"></div></div>
+    <div class="fx-row"><div><label id="fxL1">유로 (EUR)</label><input id="fxA" type="text" inputmode="decimal" value="100" autocomplete="off"></div><div class="eq">=</div><div><label>원화 (KRW)</label><input id="fxB" type="text" inputmode="decimal" autocomplete="off"></div></div>
     <div class="fx-rate" id="fxQuick"></div>
     <p class="sm" style="font-size:12.5px;color:var(--muted);margin:6px 0 0">접속하는 날의 유럽중앙은행(ECB) 기준 환율입니다. 실제 환전·카드 결제는 수수료와 스프레드가 붙어 보통 1~3% 더 비쌉니다. 불러오지 못하면 환율 칸을 직접 고칠 수 있습니다.</p>
   </div>
@@ -988,12 +988,15 @@ derivative wor · Public domain</small></div></div>
     var q=[10,50,100,500].map(function(v){return r?(v+' '+cur+' ≈ '+fmt(v*r)+'원'):'';}).filter(Boolean).join(' · ');
     Q.textContent=q;
   }
+  function num(s){var v=parseFloat(String(s).replace(/,/g,''));return isNaN(v)?null:v;}
+  function comma(s){s=String(s).replace(/[^0-9.]/g,'');var p=s.split('.');var i=p[0].replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+(?!\d))/g,',');return p.length>1?i+'.'+p.slice(1).join('').slice(0,2):i;}
+  function fmtIn(el){var pos=el.selectionStart,old=el.value,digits=old.slice(0,pos).replace(/,/g,'').length;var nv=comma(old);el.value=nv;var n=0,np=nv.length;for(var k=0;k<nv.length;k++){if(n===digits){np=k;break;}if(nv[k]!==',')n++;}try{el.setSelectionRange(np,np);}catch(e){}}
   function calc(from){
     var r=rates[cur]; if(!r) return;
-    if(from==='A'){B.value=A.value===''?'':Math.round(parseFloat(A.value)*r);}
-    else {A.value=B.value===''?'':(parseFloat(B.value)/r).toFixed(2);}
+    if(from==='A'){var a=num(A.value);B.value=a===null?'':comma(Math.round(a*r));}
+    else {var b=num(B.value);A.value=b===null?'':comma((b/r).toFixed(2));}
   }
-  A.addEventListener('input',function(){calc('A')}); B.addEventListener('input',function(){calc('B')});
+  A.addEventListener('input',function(){fmtIn(A);calc('A')}); B.addEventListener('input',function(){fmtIn(B);calc('B')});
   box.querySelectorAll('.fx-tabs button').forEach(function(b){b.addEventListener('click',function(){
     box.querySelectorAll('.fx-tabs button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on'); cur=b.getAttribute('data-cur'); render();});});
   function done(krw,try_,date){rates.EUR=krw; rates.TRY=(krw&&try_)?krw/try_:null; asof=date||''; render();}
