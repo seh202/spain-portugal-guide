@@ -13,132 +13,161 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.7; }
-.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
-header.top { background: var(--accent); color: #fff; padding: 28px 0 22px; }
-header.top h1 { font-family: var(--font-display); font-size: 26px; margin: 6px 0 4px; }
-header.top p { margin: 0; opacity: .92; font-size: 15px; }
-.backbtn, .revbtn { display: inline-block; padding: 9px 16px; border-radius: 999px; font-size: 14px; text-decoration: none; font-weight: 600; }
-.backbtn { background: #fff; color: var(--accent); margin-bottom: 10px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px; margin: 16px 0; }
-.card h2 { font-size: 18px; margin: 0 0 10px; color: var(--accent); }
-.draft { background: var(--sun-soft); border-left: 4px solid var(--sun); padding: 10px 12px; border-radius: 8px; font-size: 14px; }
-.stop { border-top: 1px dashed var(--line); padding: 12px 0; }
-.stop:first-of-type { border-top: 0; }
-.stop .no { display: inline-block; min-width: 26px; height: 26px; line-height: 26px; text-align: center; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; margin-right: 6px; }
-.stop h3 { display: inline; font-size: 16px; margin: 0; }
-.tag { font-size: 12px; color: var(--sun); margin-left: 4px; }
-.stop p { margin: 6px 0 8px; font-size: 14.5px; color: #2b3a4a; }
-.gmap { display: inline-block; padding: 5px 12px; font-size: 13px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); text-decoration: none; background: var(--card); }
-.gmap.big { background: var(--accent); color: #fff; font-size: 14px; padding: 8px 16px; }
-.mapframe { width: 100%; height: 340px; border: 0; border-radius: 10px; margin-top: 8px; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+.topbar { background: var(--accent); color: #fff; padding: 22px 0 18px; }
+.topbar h1 { font-family: var(--font-display); font-size: 24px; margin: 8px 0 2px; }
+.topbar p { margin: 0; font-size: 14.5px; opacity: .92; }
+.btn { display: inline-block; padding: 8px 15px; border-radius: 999px; font-size: 14px; text-decoration: none; font-weight: 600; }
+.btn.white { background: #fff; color: var(--accent); }
+.btn.solid { background: var(--accent); color: #fff; }
+.btn.line { border: 1px solid var(--accent); color: var(--accent); background: #fff; }
+
+/* 지역 배너 */
+.banner { border-radius: 16px; overflow: hidden; margin: 26px 0 0; background: var(--card); border: 1px solid var(--line); }
+.banner-head { padding: 26px 22px; color: #fff; }
+.banner-head.porto { background: linear-gradient(120deg, #1d4f91 0%, #3b7bc4 60%, #7fb0e0 100%); }
+.banner-head.fatima { background: linear-gradient(120deg, #7a2e2e 0%, #b04a3a 60%, #e0a16a 100%); }
+.banner-head .eyebrow { font-size: 12.5px; letter-spacing: .04em; opacity: .9; }
+.banner-head h2 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 4px; }
+.banner-head p { margin: 0; font-size: 15px; opacity: .95; }
+.banner-body { padding: 18px 20px 22px; }
+.banner-body h3 { font-size: 16px; margin: 16px 0 6px; color: var(--accent); }
+.banner-body h3:first-child { margin-top: 0; }
+.banner-body p, .banner-body li { font-size: 14.5px; color: #2b3a4a; }
+.banner-body ul { margin: 4px 0 0; padding-left: 20px; }
+.hist { background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; }
+.fatima .hist { background: var(--sun-soft); }
+
+/* 사진 + 설명 */
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 14px; }
+.shot { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.shot img { display: block; width: 100%; height: 210px; object-fit: cover; }
+.shot figcaption { padding: 9px 11px 11px; font-size: 13.5px; line-height: 1.6; color: #2b3a4a; }
+.shot figcaption b { display: block; color: var(--accent); font-size: 14px; margin-bottom: 2px; }
+.shot figcaption .tag { color: var(--sun); font-size: 12px; }
+.placeholder-box { margin-top: 14px; border: 2px dashed var(--line); border-radius: 12px; padding: 30px 16px; text-align: center; color: var(--muted); font-size: 14px; background: #fbfcfe; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+.draftnote { background: var(--sun-soft); border-left: 4px solid var(--sun); padding: 9px 12px; border-radius: 8px; font-size: 13.5px; margin-top: 14px; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 22px 0 0; }
+.card h2 { font-size: 18px; margin: 0 0 8px; color: var(--accent); }
+.card p { font-size: 14.5px; margin: 0 0 6px; }
 .placeholder { color: var(--muted); font-style: italic; font-size: 14px; }
-footer { padding: 16px 0 40px; text-align: center; }
+footer { padding: 20px 0 44px; text-align: center; }
+@media (max-width: 560px) { .shot img { height: 180px; } .banner-head h2 { font-size: 24px; } }
 </style>
 </head>
 <body>
 
-<header class="top">
+<header class="topbar">
   <div class="wrap">
-    <a class="backbtn" href="index.html">← 일정 가이드로 돌아가기</a>
+    <a class="btn white" href="index.html">← 일정 가이드로 돌아가기</a>
     <h1>스페인·포르투갈 여행 후기 (초안)</h1>
-    <p>12/21 포르투 하루 동선을 사진 순서대로 정리했습니다. 장소와 소감은 이어서 채워 주세요.</p>
+    <p>지역별로 사진을 먼저 보고, 아래에 설명과 역사를 붙였습니다. 소감 칸은 직접 채워 주세요.</p>
   </div>
 </header>
 
 <main class="wrap">
 
+  <!-- ============ 포르투 ============ -->
+  <section class="banner" id="porto">
+    <div class="banner-head porto">
+      <div class="eyebrow">포르투갈 · 12/21 (월)</div>
+      <h2>포르투 (Porto)</h2>
+      <p>도우루 강변 언덕 위에 붉은 지붕이 겹겹이 쌓인 도시입니다. 1996년 구시가지가 유네스코 세계유산으로 등재되었습니다.</p>
+    </div>
+    <div class="banner-body">
+      <h3>이 지역 소개</h3>
+      <ul>
+        <li>포르투갈 제2의 도시이고, 포트 와인의 본고장으로 알려져 있습니다. 와인 숙성 창고(로디스)는 맞은편 가이아 쪽에 있습니다.</li>
+        <li>구시가 골목에는 바로크 성당과 석조 건물, 아줄레주(푸른 타일) 장식이 많습니다.</li>
+      </ul>
+
+      <h3>간단한 역사</h3>
+      <div class="hist">
+        <ul>
+          <li>로마 시대 이 일대는 "포르투스 칼레"라는 항구 마을이었고, 포르투갈(Portugal)이라는 나라 이름도 여기서 유래했다고 알려져 있습니다.</li>
+          <li>중세에는 교역 항구로 성장했고, 대항해시대에는 와인과 향신료 무역의 중심지였습니다.</li>
+          <li>카르모 성당, 클레리구스 탑, 상벤투 역처럼 17~20세기에 세운 건물이 지금도 도시 풍경을 이룹니다.</li>
+        </ul>
+      </div>
+
+      <h3>방문 사진과 설명 (사진 순서)</h3>
+      <div class="shots">
+        <figure class="shot"><img loading="lazy" src="img/review/p01.jpg" alt="Típico do Breiner 간판"><figcaption><b>점심 식당 · Típico do Breiner</b>Buondi caffè 간판이 달린 식당입니다. 좁은 골목 건물 1층에 있습니다. <span class="tag">[맛 소감 적기]</span></figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="img/review/p02.jpg" alt="식당 앞 골목"><figcaption><b>식당 앞 골목</b>발코니 난간과 오래된 아파트가 이어지는 언덕길입니다. 골목 끝에 노란 건물과 돔이 보입니다.</figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="img/review/p03.jpg" alt="카르모 성당 정면"><figcaption><b>카르모 성당 · Igreja do Carmo</b>바로크 양식 석조 정면입니다. 간판에 "Ordem do Carmo 1736"이라고 적혀 있습니다. <span class="tag">[관람 소감]</span></figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="img/review/p04.jpg" alt="카르모 성당 정면 가까이"><figcaption><b>카르모 성당 정면 (가까이)</b>조각 장식과 성인 조각상이 입구 양옆 벽감에 있습니다.</figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="img/review/p05.jpg" alt="카르모 성당 전경"><figcaption><b>카르모 성당 입구</b>입구 앞에 매표소(Bilheteira) 안내판이 있습니다.</figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="img/review/p06.jpg" alt="카르모 성당과 종탑"><figcaption><b>카르모 성당과 옆 종탑</b>타일을 붙인 둥근 지붕의 종탑과 정면이 나란히 보입니다.</figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="img/review/p07.jpg" alt="분수대"><figcaption><b>분수대 <span class="tag">위치 추정</span></b>청동 사자와 날개 달린 그리핀 조각이 받치는 분수입니다. 뒤에 "Armazéns Cunha" 간판이 보입니다.</figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="img/review/p08.jpg" alt="클레리구스 탑"><figcaption><b>클레리구스 탑 · Torre dos Clérigos</b>멀리서 본 석조 탑입니다. 포르투 어디서나 눈에 띄는 랜드마크입니다. <span class="tag">[전망 소감]</span></figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="img/review/p09.jpg" alt="보행자 거리"><figcaption><b>보행자 거리 <span class="tag">위치 추정</span></b>가로수가 늘어선 거리입니다. 가로등에 CCTV와 기상 장비가 함께 달려 있습니다.</figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="img/review/p10.jpg" alt="Starbucks 골목과 성당"><figcaption><b>Starbucks 골목과 성당 <span class="tag">위치 추정</span></b>파란 타일 건물 1층의 스타벅스 옆으로 석조 성당 정면이 보입니다.</figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="img/review/p11.jpg" alt="시청 탑과 아르누보 건물"><figcaption><b>시청 탑과 아르누보 건물 <span class="tag">위치 추정</span></b>녹색 돔 시계탑이 시청(Câmara Municipal)으로 보입니다. 앞쪽은 원형 탑이 있는 흰 건물입니다.</figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="img/review/p12.jpg" alt="시청 주변 광장"><figcaption><b>시청 주변 광장 <span class="tag">위치 추정</span></b>"BOAS FESTAS" 현수막과 연말 장식이 보입니다. 공사 중 가설 울타리도 함께 있습니다.</figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="img/review/p13.jpg" alt="상벤투 역 외관"><figcaption><b>상벤투 역 · Estação de São Bento</b>신고전주의 석조 건물이고, 정면 시계탑이 특징입니다.</figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="img/review/p14.jpg" alt="상벤투 역 아줄레주 벽화"><figcaption><b>상벤투 역 내부 벽화</b>푸른 아줄레주 벽면에 옛 생활 장면이 그려져 있습니다. <span class="tag">[벽화 소감]</span></figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="img/review/p15.jpg" alt="상벤투 역 시계와 전광판"><figcaption><b>상벤투 역 시계와 열차 안내</b>"PORTO" 시계 아래 전광판에 Braga, Guimarães 등 열차 목적지가 보입니다.</figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="img/review/p16.jpg" alt="상벤투 역 천장"><figcaption><b>상벤투 역 천장</b>노란 천장과 "MINHO", "DOURO" 지방 이름 장식이 있습니다.</figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="img/review/p17.jpg" alt="대성당과 스테인드글라스 박물관"><figcaption><b>대성당 일대 · Museu do Vitral</b>스테인드글라스 박물관 건물 옆으로 대성당의 측면과 탑이 보입니다.</figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="img/review/p18.jpg" alt="구시가 전경"><figcaption><b>구시가 전경 <span class="tag">위치 추정</span></b>언덕 아래에서 본 도시입니다. 높은 탑이 클레리구스 탑입니다.</figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="img/review/p19.jpg" alt="비마라 페레스 동상"><figcaption><b>비마라 페레스 동상 <span class="tag">위치 추정</span></b>말 탄 기사 동상입니다. 받침대에 "Vimara Peres"라고 적혀 있고, 포르투를 세운 인물로 알려져 있습니다.</figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="img/review/p20.jpg" alt="붉은 지붕 전망"><figcaption><b>붉은 지붕 전망 <span class="tag">위치 추정</span></b>빽빽한 주황 지붕 너머로 클레리구스 탑이 솟아 있습니다. <span class="tag">[전망 소감]</span></figcaption></figure>
+      </div>
+      <div class="actions">
+        <a class="btn solid" href="https://www.google.com/maps/dir/?api=1&origin=Tipico+do+Breiner+Porto&destination=Se+do+Porto&waypoints=Igreja+do+Carmo+Porto%7CTorre+dos+Clerigos+Porto%7CEstacao+de+Sao+Bento+Porto&travelmode=walking" target="_blank" rel="noopener">포르투 동선 구글 지도로 보기</a>
+        <a class="btn line" href="https://www.google.com/maps?q=Porto,+Portugal" target="_blank" rel="noopener">포르투 지도 보기</a>
+      </div>
+      <p class="draftnote">사진의 장소 이름은 간판과 건물 모양으로 판단했습니다. "위치 추정" 표시는 지도에서 한 번 확인해 주세요.</p>
+    </div>
+  </section>
+
+  <!-- ============ 파티마 ============ -->
+  <section class="banner fatima" id="fatima">
+    <div class="banner-head fatima">
+      <div class="eyebrow">포르투갈 · 파티마 (Fátima)</div>
+      <h2>파티마 성지 (Santuário de Fátima)</h2>
+      <p>1917년 세 명의 목동 아이에게 성모 발현이 있었다고 전해지는 가톨릭 순례지입니다. 매년 5월과 10월에 많은 순례자가 찾습니다.</p>
+    </div>
+    <div class="banner-body">
+      <h3>이 지역 소개</h3>
+      <ul>
+        <li>포르투갈 중부 레이리아 지역에 있는 작은 마을입니다. 성지 주변에 기념 성당, 기도실, 기념품 가게가 모여 있습니다.</li>
+        <li>성지 안에 발현이 있었던 "코바 다 이리아(Cova da Iria)" 땅과 발현 기념 예배당이 있습니다.</li>
+      </ul>
+
+      <h3>간단한 역사</h3>
+      <div class="hist">
+        <ul>
+          <li>1917년 5월 13일부터 10월 13일까지 목동 루시아 두 산투스, 프란시스코, 자신타 마르토 세 어린이가 성모를 보았다고 전해집니다.</li>
+          <li>1917년 10월 13일에는 수천 명이 모여 "태양의 기적"을 목격했다고 기록되어 있습니다.</li>
+          <li>1981년 5월 13일 교황 요한 바오로 2세가 암살 시도에서 살아남은 뒤, 이 사건을 성모 발현과 연결해 파티마를 찾았습니다.</li>
+          <li>2000년 세 번째 비밀이 공개되었고, 2017년 프란시스코와 자신타가 시성되었습니다.</li>
+        </ul>
+      </div>
+
+      <h3>사진과 설명</h3>
+      <div class="placeholder-box">
+        파티마 사진이 아직 없습니다.<br>
+        사진을 보내 주시면 이 자리에 같은 형식(사진 + 설명)으로 넣겠습니다.
+      </div>
+
+      <h3>방문 소감</h3>
+      <p class="placeholder">[미사 참석 여부, 기도 장소 분위기, 기념품 구매 등 소감을 적어 주세요.]</p>
+    </div>
+  </section>
+
   <div class="card">
-    <h2>여행 한눈에</h2>
-    <p style="margin:0 0 6px;font-size:14.5px">인천 → 이스탄불(환승) → 포르투 → 이후 일정 육로 이동. 탑승권 기준으로 TK91 인천→이스탄불(00:05 출발), TK1449 이스탄불→포르투(07:55 출발)를 탔습니다.</p>
-    <p class="draft" style="margin:8px 0 0">초안 안내: 장소 이름은 사진의 간판과 건물로 판단했습니다. "추정"으로 표시한 곳은 확인이 필요합니다. 방문 순서는 사진을 보내 주신 순서입니다.</p>
-  </div>
-
-  <div class="card">
-    <h2>이동 동선 (포르투 시내)</h2>
-    <p style="margin:0 0 6px;font-size:14px;color:var(--muted)">지도 하나에는 한 장소만 표시됩니다. 전체 동선은 아래 버튼으로 구글 지도 길찾기에서 확인하세요.</p>
-    <a class="gmap big" href="https://www.google.com/maps/dir/?api=1&origin=Tipico+do+Breiner+Porto&destination=Se+do+Porto&waypoints=Igreja+do+Carmo+Porto%7CTorre+dos+Clerigos+Porto%7CEstacao+de+Sao+Bento+Porto&travelmode=walking" target="_blank" rel="noopener">포르투 전체 동선 구글 지도로 보기</a>
-    <iframe class="mapframe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Porto,+Portugal&output=embed" title="포르투 시내 지도"></iframe>
-  </div>
-
-  <div class="card">
-    <h2>방문 포인트 (사진 순서)</h2>
-
-    <div class="stop">
-      <span class="no">1</span><h3>점심 식당 · Típico do Breiner</h3>
-      <p>Buondi caffè 간판이 달린 식당입니다. 좁은 골목 건물 1층에 있습니다. <span class="placeholder">[메뉴와 맛 소감 적기]</span></p>
-      <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Tipico+do+Breiner+Porto" target="_blank" rel="noopener">이 장소 지도 보기</a>
-    </div>
-
-    <div class="stop">
-      <span class="no">2</span><h3>카르모 성당 · Igreja do Carmo</h3>
-      <p>1736년에 세워진 카르모 교회입니다. 바로크 양식 석조 외벽과 정면의 조각상이 인상적이었습니다. 입구에는 매표소(Bilheteira) 안내판이 있습니다. <span class="placeholder">[관람 소감 적기]</span></p>
-      <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Igreja+do+Carmo+Porto" target="_blank" rel="noopener">이 장소 지도 보기</a>
-    </div>
-
-    <div class="stop">
-      <span class="no">3</span><h3>클레리구스 탑 · Torre dos Clérigos</h3>
-      <p>포르투 시내 어디서나 보이는 높은 석조 탑입니다. 멀리서 찍은 사진이 여러 장 있습니다. <span class="placeholder">[올라가 봤는지, 전망 소감 적기]</span></p>
-      <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Torre+dos+Clerigos+Porto" target="_blank" rel="noopener">이 장소 지도 보기</a>
-    </div>
-
-    <div class="stop">
-      <span class="no">4</span><h3>분수대 · Armazéns Cunha 앞 <span class="tag">위치 추정</span></h3>
-      <p>청동 사자와 날개 달린 그리핀 조각이 받치고 있는 분수입니다. 뒤 건물 간판에 "Armazéns Cunha"가 보입니다.</p>
-      <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Armazens+Cunha+Porto" target="_blank" rel="noopener">이 장소 지도 보기</a>
-    </div>
-
-    <div class="stop">
-      <span class="no">5</span><h3>보행자 거리 <span class="tag">위치 추정</span></h3>
-      <p>가로수가 줄지어 선 보행자 거리입니다. 가로등에 CCTV와 기상 장비가 함께 달려 있습니다. 카페 테라스가 있습니다.</p>
-      <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Rua+de+Santa+Catarina+Porto" target="_blank" rel="noopener">이 장소 지도 보기</a>
-    </div>
-
-    <div class="stop">
-      <span class="no">6</span><h3>시청 주변 광장 <span class="tag">위치 추정</span></h3>
-      <p>"BOAS FESTAS" 현수막과 크리스마스 장식이 있었습니다. 시청(Câmara Municipal) 탑이 뒤로 보입니다. 아르누보풍 흰 건물과 공사 중 가설 울타리도 함께 찍혔습니다.</p>
-      <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Camara+Municipal+do+Porto" target="_blank" rel="noopener">이 장소 지도 보기</a>
-    </div>
-
-    <div class="stop">
-      <span class="no">7</span><h3>상벤투 역 · Estação de São Bento</h3>
-      <p>신고전주의 석조 건물입니다. 역 내부 벽면에 푸른 아줄레주 벽화가 가득합니다. 천장에는 "MINHO", "DOURO" 지방 이름이 적혀 있습니다. <span class="placeholder">[벽화 소감 적기]</span></p>
-      <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Estacao+de+Sao+Bento+Porto" target="_blank" rel="noopener">이 장소 지도 보기</a>
-    </div>
-
-    <div class="stop">
-      <span class="no">8</span><h3>포르투 대성당 · Sé do Porto</h3>
-      <p>성벽처럼 생긴 상단 난간과 두 개의 종탑이 있는 고딕 성당입니다. 장미창이 정면 가운데에 있습니다.</p>
-      <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Se+do+Porto" target="_blank" rel="noopener">이 장소 지도 보기</a>
-    </div>
-
-    <div class="stop">
-      <span class="no">9</span><h3>비마라 페레스 동상 <span class="tag">위치 추정</span></h3>
-      <p>말을 탄 기사 동상입니다. 받침대에 "Vimara Peres"라고 적혀 있습니다. 포르투를 세운 인물로 알려져 있습니다. 대성당 근처에 있습니다.</p>
-      <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Estatua+Vimara+Peres+Porto" target="_blank" rel="noopener">이 장소 지도 보기</a>
-    </div>
-
-    <div class="stop">
-      <span class="no">10</span><h3>언덕 위 전망 <span class="tag">위치 추정</span></h3>
-      <p>붉은 지붕이 빽빽하게 깔린 구시가 전경입니다. 가장 높은 탑이 클레리구스 탑입니다. <span class="placeholder">[전망 소감 적기]</span></p>
-      <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Miradouro+da+Vitoria+Porto" target="_blank" rel="noopener">이 장소 지도 보기</a>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>이동 기록 (이스탄불 환승)</h2>
-    <p style="font-size:14.5px;margin:0 0 6px">이스탄불 공항 환승 구역에서 찍은 사진이 있습니다. A·B, C·D 게이트 안내판과 터키 디라이트, 바클라바 가게가 보입니다.</p>
-    <a class="gmap" href="https://www.google.com/maps/search/?api=1&query=Istanbul+Airport" target="_blank" rel="noopener">이스탄불 공항 지도 보기</a>
-  </div>
-
-  <div class="card">
-    <h2>전체 후기</h2>
-    <p class="placeholder" style="margin:0">[하루 전체 느낌, 날씨, 걸은 거리, 좋았던 점과 아쉬웠던 점을 적어 주세요.]</p>
+    <h2>여행 전체 한 줄 소감</h2>
+    <p class="placeholder">[하루 전체 느낌과 좋았던 점, 아쉬웠던 점을 적어 주세요.]</p>
   </div>
 
 </main>
 
 <footer>
-  <a class="backbtn" href="index.html" style="background:var(--accent);color:#fff">← 일정 가이드로 돌아가기</a>
+  <a class="btn solid" href="index.html">← 일정 가이드로 돌아가기</a>
 </footer>
 
 </body>
