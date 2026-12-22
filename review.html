@@ -110,15 +110,15 @@ footer { padding: 26px 0 50px; text-align: center; }
 
 /* 세로 사진: 옆에 설명 */
 .shots { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
-.shot.tall { display: flex; gap: 14px; align-items: flex-start; }
-.shot.tall img { width: 44%; flex: 0 0 44%; }
-.shot.tall figcaption { flex: 1; margin: 14px 0 0 0; }
-.shot.tall::before { left: 22%; }
+.shot.side { display: flex; gap: 14px; align-items: flex-start; }
+.shot.side img { width: 44%; flex: 0 0 44%; }
+.shot.side figcaption { flex: 1; margin: 14px 0 0 0; }
+.shot.side::before { left: 22%; }
 @media (max-width: 620px) {
-  .shot.tall { flex-direction: column; }
-  .shot.tall img { width: 100%; flex: none; }
-  .shot.tall figcaption { margin: -6px 10px 0; }
-  .shot.tall::before { left: 50%; }
+  .shot.side { flex-direction: column; }
+  .shot.side img { width: 100%; flex: none; }
+  .shot.side figcaption { margin: -6px 10px 0; }
+  .shot.side::before { left: 50%; }
 }
 /* 스티커 */
 .sticker {
@@ -208,7 +208,7 @@ footer { padding: 26px 0 50px; text-align: center; }
 
       <h3>방문 사진과 설명 (사진 순서)</h3>
       <div class="shots">
-        <figure class="shot tall"><img loading="lazy" src="img/review/p01.jpg" alt="Típico do Breiner 간판"><figcaption><b>점심 식당 · Típico do Breiner</b>Buondi caffè 간판이 달린 점심 식당입니다. 앞 골목에 우편번호 표지가 보입니다. <span class="tag">[맛 소감]</span></figcaption></figure>
+        <figure class="shot tall side"><img loading="lazy" src="img/review/p01.jpg" alt="Típico do Breiner 간판"><figcaption><b>점심 식당 · Típico do Breiner</b>Buondi caffè 간판이 달린 점심 식당입니다. 앞 골목에 우편번호 표지가 보입니다. <span class="tag">[맛 소감]</span></figcaption></figure>
         <figure class="shot wide"><img loading="lazy" src="img/review/p02.jpg" alt="좁은 주택가 골목"><figcaption><b>좁은 주택가 골목</b>'PARAÍSO' 골목 표지판이 있고, 골목 끝에 돔이 얹힌 노란 건물이 보입니다.</figcaption></figure>
         <figure class="shot tall"><img loading="lazy" src="img/review/p03.jpg" alt="카르모 성당 정면"><figcaption><b>카르모 성당 · Igreja do Carmo</b>붉은 간판 'ORDEM DO CARMO 1736'이 걸린 바로크 정면입니다. <span class="tag">[관람 소감]</span></figcaption></figure>
         <figure class="shot tall"><img loading="lazy" src="img/review/p04.jpg" alt="카르모 성당 입구 매표소"><figcaption><b>카르모 성당 입구 · 매표소</b>'BILHETEIRA / TICKET OFFICE' 표지가 있고, 왼쪽에 사람들이 서 있습니다.</figcaption></figure>
@@ -226,9 +226,9 @@ footer { padding: 26px 0 50px; text-align: center; }
         <figure class="shot wide"><img loading="lazy" src="img/review/p15.jpg" alt="상벤투 역 천장 MINHO DOURO"><figcaption><b>상벤투 역 천장</b>노란 천장에 'MINHO'와 'DOURO' 지방 이름 표지가 있습니다.</figcaption></figure>
         <figure class="shot wide"><img loading="lazy" src="img/review/p16.jpg" alt="Sé 대성당과 Museu do Vitral"><figcaption><b>Sé do Porto 주변 · Museu do Vitral</b>Museu do Vitral 건물 옆으로 대성당의 측면과 탑이 보입니다.</figcaption></figure>
         <figure class="shot wide"><img loading="lazy" src="img/review/p17.jpg" alt="도시 전망 클레리구스 탑"><figcaption><b>도시 전망 · 클레리구스 탑</b>전망에서 본 도시입니다. 멀리 클레리구스 탑과 교회 정면, 공사용 크레인이 보입니다. <span class="tag">[전망 소감]</span></figcaption></figure>
-        <figure class="shot tall"><img loading="lazy" src="img/review/p18.jpg" alt="비마라 페레스 동상"><figcaption><b>비마라 페레스 동상</b>말 탄 기사 동상입니다. 받침대 명판에 'VIMARA PERES'라고 적혀 있습니다.</figcaption></figure>
+        <figure class="shot tall side"><img loading="lazy" src="img/review/p18.jpg" alt="비마라 페레스 동상"><figcaption><b>비마라 페레스 동상</b>말 탄 기사 동상입니다. 받침대 명판에 'VIMARA PERES'라고 적혀 있습니다.</figcaption></figure>
         <figure class="shot wide"><img loading="lazy" src="img/review/p19.jpg" alt="붉은 지붕 전망"><figcaption><b>붉은 지붕 전망</b>빽빽한 주황 지붕 너머로 클레리구스 탑이 솟아 있습니다.</figcaption></figure>
-        <figure class="shot tall"><img loading="lazy" src="img/review/p20.jpg" alt="포르투 대성당 정면"><figcaption><b>포르투 대성당 · Sé do Porto</b>장미창과 두 개의 탑이 있는 대성당 정면입니다.</figcaption></figure>
+        <figure class="shot tall side"><img loading="lazy" src="img/review/p20.jpg" alt="포르투 대성당 정면"><figcaption><b>포르투 대성당 · Sé do Porto</b>장미창과 두 개의 탑이 있는 대성당 정면입니다.</figcaption></figure>
       </div>
       <div class="actions">
         <a class="btn solid" href="https://www.google.com/maps/dir/?api=1&origin=Tipico+do+Breiner+Porto&destination=Se+do+Porto&waypoints=Igreja+do+Carmo+Porto%7CTorre+dos+Clerigos+Porto%7CEstacao+de+Sao+Bento+Porto&travelmode=walking" target="_blank" rel="noopener">포르투 동선 구글 지도로 보기</a>
