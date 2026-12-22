@@ -107,6 +107,28 @@ footer { padding: 26px 0 50px; text-align: center; }
   .banner-head h2 { font-size: 34px; }
   .topbar h1 { font-size: 38px; }
 }
+
+/* 세로 사진: 옆에 설명 */
+.shots { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+.shot.tall { display: flex; gap: 14px; align-items: flex-start; }
+.shot.tall img { width: 44%; flex: 0 0 44%; }
+.shot.tall figcaption { flex: 1; margin: 14px 0 0 0; }
+.shot.tall::before { left: 22%; }
+@media (max-width: 620px) {
+  .shot.tall { flex-direction: column; }
+  .shot.tall img { width: 100%; flex: none; }
+  .shot.tall figcaption { margin: -6px 10px 0; }
+  .shot.tall::before { left: 50%; }
+}
+/* 스티커 */
+.sticker {
+  position: absolute; z-index: 3; width: 58px; height: 58px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 30px; line-height: 1;
+  background: #fff; border: 3px dotted #f4a7b9; box-shadow: 2px 3px 6px rgba(90,70,40,.2);
+  pointer-events: none;
+}
+.sticker.sq { border-radius: 8px; border-style: solid; border-color: #fff; background: #fffbe9; }
+.topbar .sticker { position: relative; display: inline-flex; vertical-align: middle; margin: 0 6px; }
 </style>
 </head>
 <body>
@@ -114,7 +136,7 @@ footer { padding: 26px 0 50px; text-align: center; }
 <header class="topbar">
   <div class="wrap">
     <a class="btn white" href="index.html">← 일정 가이드로 돌아가기</a>
-    <h1>스페인·포르투갈 여행 후기 (초안)</h1>
+    <span class="sticker" aria-hidden="true">🗺️</span><h1>스페인·포르투갈 여행 후기 (초안)</h1><span class="sticker sq" aria-hidden="true">🌷</span>
     <p>비행, 포르투, 파티마 순서로 사진을 먼저 보고 아래에 설명을 붙였습니다. 소감 칸은 직접 채워 주세요.</p>
   </div>
 </header>
@@ -122,7 +144,7 @@ footer { padding: 26px 0 50px; text-align: center; }
 <main class="wrap">
 
   <!-- ============ 비행 ============ -->
-  <section class="banner" id="flight">
+  <section class="banner" id="flight"><span class="sticker" style="right:14px;top:-22px;transform:rotate(12deg)" aria-hidden="true">✈️</span><span class="sticker sq" style="left:-22px;top:38%;transform:rotate(-14deg)" aria-hidden="true">🎫</span><span class="sticker" style="right:-20px;top:62%;transform:rotate(8deg)" aria-hidden="true">🍬</span>
     <div class="banner-head flight">
       <div class="eyebrow">12/20~21 · 첫 비행</div>
       <h2>인천 → 이스탄불 → 포르투</h2>
@@ -150,7 +172,7 @@ footer { padding: 26px 0 50px; text-align: center; }
   </section>
 
   <!-- ============ 포르투 ============ -->
-  <section class="banner" id="porto">
+  <section class="banner" id="porto"><span class="sticker" style="right:16px;top:-22px;transform:rotate(-10deg)" aria-hidden="true">🍷</span><span class="sticker sq" style="left:-22px;top:34%;transform:rotate(10deg)" aria-hidden="true">🚋</span><span class="sticker" style="right:-20px;top:70%;transform:rotate(-8deg)" aria-hidden="true">🍯</span><span class="sticker" style="left:-20px;top:88%;transform:rotate(6deg)" aria-hidden="true">⛪</span>
     <div class="banner-head porto">
       <div class="eyebrow">포르투갈 · 12/21 (월)</div>
       <h2>포르투 (Porto)</h2>
@@ -217,7 +239,7 @@ footer { padding: 26px 0 50px; text-align: center; }
   </section>
 
   <!-- ============ 파티마 ============ -->
-  <section class="banner" id="fatima">
+  <section class="banner" id="fatima"><span class="sticker" style="right:16px;top:-22px;transform:rotate(8deg)" aria-hidden="true">🙏</span><span class="sticker" style="left:-22px;top:36%;transform:rotate(-10deg)" aria-hidden="true">🌹</span><span class="sticker sq" style="right:-20px;top:66%;transform:rotate(12deg)" aria-hidden="true">🕊️</span><span class="sticker" style="left:-22px;top:84%;transform:rotate(-6deg)" aria-hidden="true">📿</span>
     <div class="banner-head fatima">
       <div class="eyebrow">포르투갈 · 파티마 (Fátima)</div>
       <h2>파티마 성지 (Santuário de Fátima)</h2>
