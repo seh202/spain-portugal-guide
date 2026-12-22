@@ -110,12 +110,12 @@ footer { padding: 26px 0 50px; text-align: center; }
 
 /* 세로 사진: 옆에 설명 */
 .shots { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
-.shot.side { display: flex; gap: 14px; align-items: flex-start; }
-.shot.side img { width: 44%; flex: 0 0 44%; }
+.shot.side { display: flex; gap: 16px; align-items: flex-start; grid-column: span 2; }
+.shot.side img { width: 46%; flex: 0 0 46%; }
 .shot.side figcaption { flex: 1; margin: 14px 0 0 0; }
 .shot.side::before { left: 22%; }
 @media (max-width: 620px) {
-  .shot.side { flex-direction: column; }
+  .shot.side { flex-direction: column; grid-column: span 1; }
   .shot.side img { width: 100%; flex: none; }
   .shot.side figcaption { margin: -6px 10px 0; }
   .shot.side::before { left: 50%; }
@@ -162,10 +162,10 @@ footer { padding: 26px 0 50px; text-align: center; }
 
       <h3>사진과 설명 (사진 순서)</h3>
       <div class="shots">
-        <figure class="shot wide"><img loading="lazy" src="img/review/f01.jpg" alt="탑승권"><figcaption><b>탑승권 (TK91, TK1449)</b>인천 출발 편과 이스탄불 → 포르투 편 탑승권입니다. 탑승 시각과 게이트, 좌석이 적혀 있습니다.</figcaption></figure>
-        <figure class="shot wide"><img loading="lazy" src="img/review/f02.jpg" alt="기내 비행 지도 TK91"><figcaption><b>기내 화면 · TK91</b>이스탄불 도착 직전 화면입니다. 도착까지 남은 시간이 00:00으로 표시되었고, 이스탄불은 05:43, 인천은 11:43이었습니다.</figcaption></figure>
-        <figure class="shot wide"><img loading="lazy" src="img/review/f03.jpg" alt="이스탄불 공항 환승 구역"><figcaption><b>이스탄불 공항 환승 구역</b>A·B, C·D 게이트 안내판과 터키 디라이트, 바클라바 가게가 보입니다. <span class="tag">[환승 소감]</span></figcaption></figure>
-        <figure class="shot wide"><img loading="lazy" src="img/review/f04.jpg" alt="기내 비행 지도 TK1449"><figcaption><b>기내 화면 · TK1449</b>포르투까지 4시간 26분 남은 화면입니다. 포르투 도착 시각은 04:44로 표시되었습니다.</figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="img/review/f01.jpg" alt="탑승권"><figcaption><b>탑승권 (TK91, TK1449)</b>인천 출발 편과 이스탄불 → 포르투 편 탑승권입니다. 탑승 시각과 게이트, 좌석이 적혀 있습니다.</figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="img/review/f02.jpg" alt="기내 비행 지도 TK91"><figcaption><b>기내 화면 · TK91</b>이스탄불 도착 직전 화면입니다. 도착까지 남은 시간이 00:00으로 표시되었고, 이스탄불은 05:43, 인천은 11:43이었습니다.</figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="img/review/f03.jpg" alt="이스탄불 공항 환승 구역"><figcaption><b>이스탄불 공항 환승 구역</b>A·B, C·D 게이트 안내판과 터키 디라이트, 바클라바 가게가 보입니다. <span class="tag">[환승 소감]</span></figcaption></figure>
+        <figure class="shot"><img loading="lazy" src="img/review/f04.jpg" alt="기내 비행 지도 TK1449"><figcaption><b>기내 화면 · TK1449</b>포르투까지 4시간 26분 남은 화면입니다. 포르투 도착 시각은 04:44로 표시되었습니다.</figcaption></figure>
       </div>
       <p class="draftnote">탑승권과 기내 화면 시각은 현지 시각 기준입니다. 소감은 직접 적어 주세요.</p>
     </div>
@@ -218,8 +218,7 @@ footer { padding: 26px 0 50px; text-align: center; }
         <figure class="shot tall"><img loading="lazy" src="img/review/p07.jpg" alt="올리브 나무 사이의 클레리구스 탑"><figcaption><b>클레리구스 탑 · Torre dos Clérigos</b>올리브 나무 사이로 멀리서 본 탑입니다. 포르투에서 가장 눈에 띄는 탑입니다. <span class="tag">[전망 소감]</span></figcaption></figure>
         <figure class="shot tall side"><img loading="lazy" src="img/review/p08.jpg" alt="가로수 보행자 거리"><figcaption><b>가로수 보행자 거리</b>가로수가 늘어선 거리입니다. 가로등에 CCTV와 기상 장비가 함께 달려 있습니다.</figcaption></figure>
         <figure class="shot wide"><img loading="lazy" src="img/review/p09.jpg" alt="스타벅스 모서리와 바로크 성당"><figcaption><b>스타벅스 모서리 · 바로크 성당</b>파란 타일 건물 1층의 STARBUCKS와 계단이 있는 바로크 성당이 보입니다.</figcaption></figure>
-        <figure class="shot tall"><img loading="lazy" src="img/review/p10.jpg" alt="시청 탑과 공사 현장"><figcaption><b>시청 탑과 공사 현장</b>녹색 돔 시청 탑이 뒤에 보이고, 앞쪽에는 공사 울타리와 노점 장비가 있습니다.</figcaption></figure>
-        <figure class="shot tall"><img loading="lazy" src="img/review/p11.jpg" alt="아르누보 탑과 시청 탑"><figcaption><b>아르누보 탑과 시청 탑</b>흰색 돔의 아르누보 탑 뒤로 녹색 돔의 시청 탑이 보입니다.</figcaption></figure>
+        <figure class="shot tall side"><img loading="lazy" src="img/review/p11.jpg" alt="아르누보 탑과 시청 탑"><figcaption><b>아르누보 탑과 시청 탑</b>흰색 돔의 아르누보 탑 뒤로 녹색 돔의 시청 탑이 보입니다.</figcaption></figure>
         <figure class="shot wide"><img loading="lazy" src="img/review/p12.jpg" alt="상벤투 역 외관"><figcaption><b>상벤투 역 · Estação de São Bento</b>시계탑이 있는 석조 역사 건물입니다. 앞에 사람들이 모여 있습니다.</figcaption></figure>
         <figure class="shot wide"><img loading="lazy" src="img/review/p13.jpg" alt="상벤투 역 내부 아줄레주"><figcaption><b>상벤투 역 내부 · 아줄레주</b>푸른 아줄레주 벽화가 넓게 덮여 있고, 'ENTRADA' 표지와 출발 전광판이 보입니다. <span class="tag">[벽화 소감]</span></figcaption></figure>
         <figure class="shot wide"><img loading="lazy" src="img/review/p14.jpg" alt="상벤투 역 시계와 출발 안내"><figcaption><b>상벤투 역 시계와 출발 안내</b>'PORTO' 시계 아래 출발 안내판에 Braga, Marco Canaveses 행 열차가 보입니다.</figcaption></figure>
