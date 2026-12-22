@@ -129,6 +129,12 @@ footer { padding: 26px 0 50px; text-align: center; }
 }
 .sticker.sq { border-radius: 8px; border-style: solid; border-color: #fff; background: #fffbe9; }
 .topbar .sticker { position: relative; display: inline-flex; vertical-align: middle; margin: 0 6px; }
+
+/* 비행 사진: 휴대폰에서도 한 줄에 두 장 */
+#flight .shots { grid-template-columns: 1fr 1fr; gap: 22px 14px; }
+#flight .shot figcaption { font-size: 15px; padding: 8px 9px 10px; }
+#flight .shot figcaption b { font-size: 19px; }
+#flight .shot img { padding: 5px 5px 0; }
 </style>
 </head>
 <body>
