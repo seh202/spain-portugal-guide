@@ -4,60 +4,108 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>스페인·포르투갈 여행 후기 (초안)</title>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #f2f5f9; --card: #ffffff; --ink: #16212e; --muted: #5a6b7c; --line: #d8e0e9;
-  --accent: #1d4f91; --accent-soft: #e2ecf8; --sun: #9a5f0c; --sun-soft: #fbeed6;
-  --font-display: "Gowun Batang", "Noto Serif KR", serif;
-  --font-body: "Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --paper: #fffdf7; --ink: #3d3a46; --muted: #7a7487;
+  --pink: #ffd6e0; --mint: #d4f5e4; --sky: #d6ebff; --lemon: #fff3a3; --peach: #ffe0c7; --lav: #e6dcff;
+  --line: #e9e4f0;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.7; }
-.wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
-.topbar { background: var(--accent); color: #fff; padding: 22px 0 18px; }
-.topbar h1 { font-family: var(--font-display); font-size: 24px; margin: 8px 0 2px; }
-.topbar p { margin: 0; font-size: 14.5px; opacity: .92; }
-.btn { display: inline-block; padding: 8px 15px; border-radius: 999px; font-size: 14px; text-decoration: none; font-weight: 600; }
-.btn.white { background: #fff; color: var(--accent); }
-.btn.solid { background: var(--accent); color: #fff; }
-.btn.line { border: 1px solid var(--accent); color: var(--accent); background: #fff; }
+body {
+  margin: 0; color: var(--ink); font-family: "Gaegu", "Nanum Pen Script", cursive; font-size: 18px; line-height: 1.6;
+  background-color: #fff6e9;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, #f3dfd0 31px 32px);
+}
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+.topbar { padding: 26px 0 14px; text-align: center; }
+.topbar .stamp { display: inline-block; background: var(--pink); padding: 2px 14px; border-radius: 6px; transform: rotate(-2deg); font-size: 17px; }
+.topbar h1 { font-family: "Nanum Pen Script", cursive; font-size: 46px; font-weight: 400; margin: 10px 0 4px; color: #5b4b8a; }
+.topbar p { margin: 0; font-size: 19px; color: var(--muted); }
+.btn { display: inline-block; padding: 6px 18px; border-radius: 22px; font-family: "Gaegu", cursive; font-size: 18px; font-weight: 700; text-decoration: none; color: #5b4b8a; background: #fff; border: 2px dashed #b9a9e6; transform: rotate(-1deg); }
+.btn.solid { background: var(--lav); border-style: solid; }
+.btn.line { background: #fff; }
+.btn.white { background: #fff; }
 
-/* 지역 배너 */
-.banner { border-radius: 16px; overflow: hidden; margin: 26px 0 0; background: var(--card); border: 1px solid var(--line); }
-.banner-head { padding: 26px 22px; color: #fff; }
-.banner-head.flight { background: linear-gradient(120deg, #2c3e55 0%, #4a6583 60%, #8aa3bf 100%); }
-.banner-head.porto { background: linear-gradient(120deg, #1d4f91 0%, #3b7bc4 60%, #7fb0e0 100%); }
-.banner-head.fatima { background: linear-gradient(120deg, #7a2e2e 0%, #b04a3a 60%, #e0a16a 100%); }
-.banner-head .eyebrow { font-size: 12.5px; letter-spacing: .04em; opacity: .9; }
-.banner-head h2 { font-family: var(--font-display); font-size: 28px; margin: 4px 0 4px; }
-.banner-head p { margin: 0; font-size: 15px; opacity: .95; }
-.banner-body { padding: 18px 20px 22px; }
-.banner-body h3 { font-size: 16px; margin: 18px 0 6px; color: var(--accent); }
-.banner-body h3:first-child { margin-top: 0; }
-.banner-body p, .banner-body li { font-size: 14.5px; color: #2b3a4a; }
-.banner-body ul { margin: 4px 0 0; padding-left: 20px; }
-.hist { background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; }
-.fatima .hist, .fatima .tipbox { background: var(--sun-soft); }
-.tipbox { background: #f4f7fb; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-top: 4px; }
-.tipbox b { color: var(--accent); }
-.tag { font-size: 12px; color: var(--sun); }
+/* 페이지(지역) */
+.banner {
+  position: relative; margin: 34px 0 0; padding: 0 0 22px; background: var(--paper);
+  border-radius: 10px; box-shadow: 0 4px 0 #efe6d6, 0 10px 22px rgba(120,90,60,.12);
+  border-left: 3px solid #f4a7b9; overflow: visible;
+}
+.banner::before { /* 공책 구멍 */
+  content: ""; position: absolute; left: -14px; top: 22px; width: 22px; height: calc(100% - 44px);
+  background: radial-gradient(circle at 50% 12px, #fff6e9 6px, transparent 7px) 0 0 / 22px 44px repeat-y;
+}
+.banner-head { margin: 0; padding: 22px 24px 18px; border-radius: 10px 10px 0 0; }
+.banner-head.flight { background: var(--sky); }
+.banner-head.porto { background: var(--mint); }
+.banner-head.fatima { background: var(--peach); }
+.banner-head .eyebrow { display: inline-block; font-size: 17px; background: #fff; padding: 0 12px; border-radius: 12px; }
+.banner-head h2 { font-family: "Nanum Pen Script", cursive; font-weight: 400; font-size: 42px; margin: 6px 0 4px; color: var(--ink); }
+.banner-head p { margin: 0; font-size: 19px; color: #54506a; }
+.banner-body { padding: 14px 24px 0; }
+.banner-body h3 {
+  display: inline-block; font-family: "Nanum Pen Script", cursive; font-weight: 400; font-size: 28px; margin: 22px 0 6px; color: #5b4b8a;
+  border-bottom: 3px wavy #f4a7b9;
+}
+.banner-body h3:first-child { margin-top: 6px; }
+.banner-body p, .banner-body li { font-size: 18px; color: var(--ink); }
+.banner-body ul { margin: 4px 0 0; padding-left: 22px; }
+.banner-body li { margin-bottom: 4px; }
 
-/* 사진 + 설명 */
-.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 14px; }
-.shot { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.shot img { display: block; width: 100%; height: 210px; object-fit: cover; }
-.shot figcaption { padding: 9px 11px 11px; font-size: 13.5px; line-height: 1.6; color: #2b3a4a; }
-.shot figcaption b { display: block; color: var(--accent); font-size: 14px; margin-bottom: 2px; }
-.placeholder-box { margin-top: 14px; border: 2px dashed var(--line); border-radius: 12px; padding: 30px 16px; text-align: center; color: var(--muted); font-size: 14px; background: #fbfcfe; }
-.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.draftnote { background: var(--sun-soft); border-left: 4px solid var(--sun); padding: 9px 12px; border-radius: 8px; font-size: 13.5px; margin-top: 14px; }
-.placeholder { color: var(--muted); font-style: italic; font-size: 14px; }
+/* 포스트잇 */
+.hist, .tipbox, .draftnote, .placeholder-box, .card {
+  position: relative; padding: 14px 18px; margin-top: 6px; border-radius: 4px;
+  box-shadow: 2px 4px 8px rgba(90,70,40,.15);
+}
+.hist { background: var(--lemon); transform: rotate(-0.6deg); }
+.tipbox { background: #fff0f5; transform: rotate(0.5deg); }
+.draftnote { background: var(--lemon); font-size: 17px; transform: rotate(-0.4deg); }
+.tipbox b, .hist b { color: #b0467a; }
+.placeholder-box { background: #f6f4ff; border: 2px dashed #b9a9e6; box-shadow: none; text-align: center; color: var(--muted); }
+.placeholder { color: var(--muted); font-size: 18px; }
+.tag { display: inline-block; font-size: 15px; color: #d6507d; background: #fff; border-radius: 10px; padding: 0 8px; transform: rotate(-3deg); margin-left: 4px; }
 
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 22px 0 0; }
-.card h2 { font-size: 18px; margin: 0 0 8px; color: var(--accent); }
-.card p { font-size: 14.5px; margin: 0 0 6px; }
-footer { padding: 20px 0 44px; text-align: center; }
-@media (max-width: 560px) { .shot img { height: 180px; } .banner-head h2 { font-size: 24px; } }
+/* 사진: 포스트잇 + 폴라로이드 */
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 26px 20px; margin-top: 18px; padding-top: 6px; }
+.shot { position: relative; margin: 0; }
+.shot:nth-child(odd) { transform: rotate(-1.6deg); }
+.shot:nth-child(even) { transform: rotate(1.3deg); }
+.shot:nth-child(3n) { transform: rotate(-0.4deg); }
+.shot:hover { transform: rotate(0deg) scale(1.02); }
+.shot::before { /* 마스킹 테이프 */
+  content: ""; position: absolute; top: -12px; left: 50%; width: 92px; height: 28px; z-index: 2;
+  transform: translateX(-50%) rotate(-4deg); background: rgba(255, 236, 160, .8);
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
+}
+.shot:nth-child(4n+2)::before { background: rgba(190, 235, 255, .8); }
+.shot:nth-child(4n+3)::before { background: rgba(255, 190, 210, .8); }
+.shot img {
+  display: block; width: 100%; height: 200px; object-fit: cover; background: #fff;
+  padding: 8px 8px 0; border-radius: 2px; background-color: #fff;
+  box-shadow: 0 3px 8px rgba(60,40,20,.2);
+}
+.shot figcaption {
+  position: relative; margin: -6px 10px 0; padding: 10px 12px 12px; z-index: 1;
+  background: var(--lemon); font-size: 17px; line-height: 1.45; color: var(--ink);
+  box-shadow: 2px 3px 6px rgba(90,70,40,.18);
+  clip-path: polygon(0 0, 100% 0, 100% 92%, 96% 100%, 90% 94%, 84% 100%, 0 100%);
+}
+.shot:nth-child(3n+2) figcaption { background: #ffe3ec; }
+.shot:nth-child(3n) figcaption { background: #e4f8ec; }
+.shot figcaption b { display: block; font-family: "Nanum Pen Script", cursive; font-weight: 400; font-size: 23px; color: #5b4b8a; margin-bottom: 2px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 0; }
+.card { background: var(--lemon); margin: 34px 0 0; }
+.card h2 { font-family: "Nanum Pen Script", cursive; font-weight: 400; font-size: 30px; margin: 0 0 6px; color: #5b4b8a; }
+.card p { font-size: 18px; margin: 0; }
+footer { padding: 26px 0 50px; text-align: center; }
+@media (max-width: 560px) {
+  .shot img { height: 170px; }
+  .banner-head h2 { font-size: 34px; }
+  .topbar h1 { font-size: 38px; }
+}
 </style>
 </head>
 <body>
